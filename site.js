@@ -41,17 +41,19 @@ document.querySelectorAll('[data-filters]').forEach((filters) => {
   const buttons = [...filters.querySelectorAll('button[data-filter]')];
   const cards = [...grid.querySelectorAll('[data-genre]')];
   const status = document.getElementById(grid.id + '-empty');
-  filters.hidden = false;
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const genre = button.dataset.filter;
-      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-      let visible = 0;
-      for (const card of cards) {
-        card.hidden = genre !== 'all' && !card.dataset.genre.split(' ').includes(genre);
-        if (!card.hidden) visible++;
-      }
-      if (status) status.hidden = visible !== 0;
-    });
+  function showGenre(button) {
+    const genre = button.dataset.filter;
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = genre !== 'all' && !card.dataset.genre.split(' ').includes(genre);
+      if (!card.hidden) visible++;
+    }
+    if (status) status.hidden = visible !== 0;
   }
+
+  for (const button of buttons) button.addEventListener('click', () => showGenre(button));
+  const initial = buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
+  if (initial) showGenre(initial);
+  filters.hidden = false;
 });
