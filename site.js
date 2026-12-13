@@ -68,3 +68,11 @@ document.querySelectorAll('[data-filters]').forEach((filters) => {
 }
 initFilters();
 document.addEventListener('news:loaded',initFilters);
+
+document.querySelectorAll('footer .footer-nav').forEach(nav=>{
+  const link=document.createElement('a');
+  link.href='legal.html';
+  link.textContent='Mentions légales et confidentialité / Legal & Privacy';
+  link.style.whiteSpace='normal';
+  nav.append(link);
+});
