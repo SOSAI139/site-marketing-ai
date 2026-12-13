@@ -17,21 +17,25 @@ if (menu && navigation) {
   });
 }
 
-document.querySelectorAll('[data-video]').forEach((link) => {
+const djPlayer = document.getElementById('dj-main-player');
+const djPlayerTitle = document.getElementById('dj-now-title');
+const djPlayerPlaceholder = document.getElementById('dj-player-placeholder');
+document.querySelectorAll('#mixes [data-video]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const id = link.dataset.video;
-    if (!/^[\w-]{11}$/.test(id)) return;
+    if (!djPlayer || !/^[\w-]{11}$/.test(id)) return;
     event.preventDefault();
-    const frame = document.createElement('iframe');
-    frame.className = 'media-frame';
-    frame.title = link.dataset.title;
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    link.replaceWith(frame);
-    frame.focus();
+    djPlayer.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+    djPlayer.title = link.dataset.title || 'DJ mix';
+    djPlayer.hidden = false;
+    if (djPlayerPlaceholder) djPlayerPlaceholder.hidden = true;
+    if (djPlayerTitle) djPlayerTitle.textContent = link.dataset.title || 'Selected DJ mix';
+    document.querySelectorAll('#mixes [data-video]').forEach((item) => {
+      item.closest('.card')?.classList.toggle('is-playing', item === link);
+      if (item === link) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
   });
 });
 
