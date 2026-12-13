@@ -54,6 +54,8 @@ document.querySelectorAll('[data-filters]').forEach((filters) => {
 
   for (const button of buttons) button.addEventListener('click', () => showGenre(button));
   const initial = buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
-  if (initial) showGenre(initial);
+  const dance = buttons.find(button => button.dataset.filter === 'dance');
+  if (dance && location.hash === '#dance') showGenre(dance);
+  else if (initial) showGenre(initial);
   filters.hidden = false;
 });
