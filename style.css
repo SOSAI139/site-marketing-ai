@@ -181,3 +181,16 @@ article:has(.bk-player) h1{font-size:clamp(1.85rem,4.6vw,3.65rem)!important;line
 @media(max-width:960px){.bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.bk-grid{grid-template-columns:minmax(0,1fr);gap:24px}.bk-news input{width:100%}#bk-topics button{padding:7px 12px}.bk-read .bk-play:not([hidden]){gap:7px;padding:3%}.bk-read .bk-play strong{font-size:1rem}.bk-read .bk-play small{font-size:.67rem}.bk-news,.bk-read{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){.bk-art i{transition:none}}
+
+.bk-tile,.bk-desc,.bk-read article{min-width:0}
+.bk-tile{container-type:inline-size}
+.bk-art b{font-size:clamp(1rem,8.2cqw,3.3rem);max-width:77%;line-height:1.04;text-wrap:balance;overflow-wrap:normal}
+.bk-art b.long-word{font-size:clamp(.96rem,6.8cqw,2.75rem)}
+.bk-desc h2{font-size:clamp(1.4rem,7.5cqw,1.95rem);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+.bk-news h1,.bk-read h1,.bk-copy h2,.bk-read aside strong{overflow-wrap:anywhere;text-wrap:balance}
+.bk-read article:has(.bk-player) h1{font-size:clamp(1.7rem,4.1vw,3.18rem)!important;line-height:1.07!important}
+.bk-read .bk-play{container-type:inline-size}
+.bk-read .bk-player .bk-play strong{font-size:clamp(.93rem,4.4cqw,1.7rem);line-height:1.16;text-wrap:balance;overflow-wrap:anywhere}
+.bk-art span,.bk-read .bk-play span{font-size:0}
+.bk-art span:after,.bk-read .bk-play span:after{content:"";border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.bk-art span:after{border-width:5px 0 5px 8px}
