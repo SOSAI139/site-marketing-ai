@@ -114,3 +114,8 @@ p{max-width:64ch}
 #mixes .card.is-playing{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 #mixes .card.is-playing .poster:after{content:"Now playing";color:var(--accent);border-color:var(--accent)}
 @media(max-width:680px){.dj-now-playing{top:4px;margin-block:12px 20px;padding:10px}.dj-player-heading h2{font-size:2rem}.dj-live{font-size:.62rem}.dj-player-screen{max-height:none}}
+
+/* DJ TV usability fix: keep the player in document flow so it never covers mix cards */
+.dj-now-playing{position:relative;top:auto;z-index:auto}
+#mixes{position:relative;z-index:1}
+#mixes .poster{cursor:pointer;touch-action:manipulation}
