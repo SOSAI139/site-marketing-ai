@@ -95,3 +95,21 @@ document.querySelectorAll('.bk-player [data-clip]').forEach(button=>{
     frame.scrollIntoView({block:'center',behavior:'instant'});
   },{once:true});
 });
+
+const topics=document.querySelector('#bk-topics'),queryField=document.querySelector('#bk-search');
+if(topics&&queryField){
+ const cards=[...document.querySelectorAll('.bk-tile')],buttons=[...topics.querySelectorAll('button')];
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ function filter(){
+ const tab=topics.querySelector('[aria-pressed=true]').dataset.tab;
+ const terms=norm(queryField.value.trim()).split(/\s+/);
+ let count=0;
+ for(const card of cards){
+ card.hidden=(tab!=='0'&&card.dataset.topic!==tab)||!terms.every(word=>norm(card.textContent).includes(word));
+ if(!card.hidden)count++;
+ }
+ topics.querySelector('span').textContent=count?count+(count===1?' story':' stories'):'No matches. Try All stories or clear your search.';
+ }
+ buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
+ queryField.oninput=filter;topics.hidden=queryField.hidden=false;filter();
+}
