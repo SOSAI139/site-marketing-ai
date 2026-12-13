@@ -39,6 +39,7 @@ document.querySelectorAll('#mixes [data-video]').forEach((link) => {
   });
 });
 
+function initFilters(){
 document.querySelectorAll('[data-filters]').forEach((filters) => {
   const grid = document.getElementById(filters.getAttribute('aria-controls'));
   if (!grid) return;
@@ -63,3 +64,7 @@ document.querySelectorAll('[data-filters]').forEach((filters) => {
   else if (initial) showGenre(initial);
   filters.hidden = false;
 });
+
+}
+initFilters();
+document.addEventListener('news:loaded',initFilters);
