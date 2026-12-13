@@ -98,3 +98,19 @@ p{max-width:64ch}
 .card .video-cover strong{font:800 clamp(1.8rem,4vw,3rem)/.92 var(--display);text-transform:uppercase}
 .card .video-cover span{color:var(--muted);font-size:.9rem}
 .content-note{margin-block:14px 18px;padding:12px 16px;border-left:3px solid var(--accent);background:var(--panel);color:var(--muted);font-size:.94rem}
+
+/* Persistent DJ TV player */
+.dj-now-playing{position:sticky;top:10px;z-index:4;margin-block:18px 24px;padding:clamp(14px,2.5vw,24px);border:1px solid #7352a5;background:#17131f;box-shadow:0 12px 34px #0008}
+.dj-player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:12px}
+.dj-player-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-block:3px}
+.dj-player-heading p:not(.kicker){color:var(--muted);font-size:.9rem}
+.dj-live{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.dj-live span{width:8px;height:8px;border-radius:50%;background:#e85b70;box-shadow:0 0 12px #e85b70}
+.dj-player-screen{position:relative;aspect-ratio:16/9;max-height:70vh;background:#08070c;overflow:hidden}
+.dj-player-screen iframe{width:100%;height:100%;border:0}
+.dj-player-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 50% 35%,#492378,#111018 70%);color:var(--muted);text-align:center}
+.dj-player-placeholder strong{font:800 clamp(3rem,10vw,7rem)/.9 var(--display);color:var(--accent)}
+.dj-player-hint{margin-block-start:9px;color:var(--muted);font-size:.82rem}
+#mixes .card.is-playing{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#mixes .card.is-playing .poster:after{content:"Now playing";color:var(--accent);border-color:var(--accent)}
+@media(max-width:680px){.dj-now-playing{top:4px;margin-block:12px 20px;padding:10px}.dj-player-heading h2{font-size:2rem}.dj-live{font-size:.62rem}.dj-player-screen{max-height:none}}
