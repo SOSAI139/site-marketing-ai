@@ -65,7 +65,12 @@ async function start() {
       report("");
       document.title = (story.querySelector("h1,h2")?.textContent || "News")+" | Babe Killa";
     }catch(error){
-      const reason = /^[a-z-]+(?:\/[a-z-]+)?$/.test(error.code) ? error.code : error.name;
+      const code = String(error.code || "").toLowerCase().replace(/_/g,"-");
+      const reason = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(code) ? code : "unknown";
+      if (/api-key|referer|referrer|configuration-not-found|operation-not-allowed|service-blocked/.test(reason)) {
+        report("Google sign-in needs a site configuration update ("+reason+"). Contact contact@babekilla.com.");
+        return;
+      }
       report(error.code==="auth/popup-closed-by-user" ? "Sign-in cancelled." :
         error.code==="auth/popup-blocked" ? "Allow pop-ups to sign in." :
         error.code==="auth/unauthorized-domain" ? "Google sign-in is unavailable for this domain. Open www.babekilla.com." :
