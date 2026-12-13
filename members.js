@@ -65,9 +65,12 @@ async function start() {
       report("");
       document.title = (story.querySelector("h1,h2")?.textContent || "News")+" | Babe Killa";
     }catch(error){
+      const reason = /^[a-z-]+(?:\/[a-z-]+)?$/.test(error.code) ? error.code : error.name;
       report(error.code==="auth/popup-closed-by-user" ? "Sign-in cancelled." :
         error.code==="auth/popup-blocked" ? "Allow pop-ups to sign in." :
-        "Unable to open this page. Try again or email contact@babekilla.com.");
+        error.code==="auth/unauthorized-domain" ? "Google sign-in is unavailable for this domain. Open www.babekilla.com." :
+        error.code==="auth/network-request-failed" ? "Google sign-in couldn’t connect. Check your connection and retry." :
+        (auth.currentUser ? "Article unavailable" : "Google sign-in failed")+" ("+reason+"). Retry or email contact@babekilla.com.");
     }finally{ signed(); }
   }
   login.onclick=()=>{
