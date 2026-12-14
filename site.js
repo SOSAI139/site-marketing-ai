@@ -133,6 +133,9 @@ if(topics&&queryField){
 })();
 
 
+/* Hide redundant article language selectors; keep their buttons in the DOM so the header switcher still controls translations. */
+(function(){const style=document.createElement('style');style.textContent='.bk-language:has(button[data-lang]), .languages:has(button[data-lang]){display:none!important}';document.head.append(style)})();
+
 /* Global bilingual navigation and interface; preserve existing article layouts. */
 (function(){
  const translations={
