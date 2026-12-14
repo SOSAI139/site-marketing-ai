@@ -118,8 +118,9 @@ if(topics&&queryField){
 /* Shared language preference for Babe Killa Magazine. */
 (function(){
   const key='bk-site-language';
-  const get=()=>{try{return localStorage.getItem(key)||sessionStorage.getItem('bk-article-language')||'en'}catch(e){return 'en'}};
-  const set=(lang)=>{try{localStorage.setItem(key,lang);sessionStorage.setItem('bk-article-language',lang)}catch(e){};document.documentElement.lang=lang;document.dispatchEvent(new CustomEvent('bk:language',{detail:{lang}}));};
+  let fallback='en';
+  const get=()=>{try{return localStorage.getItem(key)||sessionStorage.getItem('bk-article-language')||fallback}catch(e){return fallback}};
+  const set=(lang)=>{fallback=lang;try{localStorage.setItem(key,lang);sessionStorage.setItem('bk-article-language',lang)}catch(e){};document.documentElement.lang=lang;document.dispatchEvent(new CustomEvent('bk:language',{detail:{lang}}));};
   const switcher=document.createElement('div');
   switcher.className='bk-global-language';
   switcher.setAttribute('role','group');
@@ -611,6 +612,14 @@ translate(current());
 
 ;(()=>{
  const copy=Object.assign(bkSharedCopy,{
+ "Play video":"Lire la vidéo",
+ "Caribbean Music News | Babe Killa":"Actualités musicales caribéennes | Babe Killa",
+ "Babe Killa | Caribbean Music Magazine & Original Music":"Babe Killa | Magazine de musique caribéenne et créations originales",
+ "Babe Killa Caribbean Music Magazine":"Babe Killa, magazine de musique caribéenne",
+ "Search articles":"Rechercher des articles",
+ "Music & topics":"Musique et sujets",
+ "No articles match these filters yet. Try another country or genre.":"Aucun article trouvé. Essaie un autre pays ou un autre genre.",
+
  "About Babe Killa": "À propos de Babe Killa",
  "Babe Killa is an independent Caribbean music magazine based in Montréal.": "Babe Killa est un magazine indépendant consacré à la musique caribéenne, basé à Montréal.",
  "Inside the magazine": "Dans le magazine",
@@ -714,6 +723,9 @@ translate(current());
  }
  function render(){
   const fr=document.documentElement.lang==='fr';
+  const results=document.getElementById('bk-results');
+  if(results && /^(No articles match|Aucun article)/.test(results.textContent))
+    results.textContent=fr?'Aucun article trouvé. Essaie un autre pays ou un autre genre.':'No articles match these filters yet. Try another country or genre.';
   const total=document.querySelector('#bk-topics span');
   if(total){
    const n=total.textContent.match(/^(\d+) (?:stories|story|articles?)$/);
@@ -732,14 +744,21 @@ translate(current());
   const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walk.nextNode()){
    const n=walk.currentNode;
-   if(!n.parentElement.closest('script,style,textarea,.en-copy,.fr-copy,#en,#fr,[data-en][data-fr], [contenteditable]'))localize(n,'',fr);
+   if(n.parentElement&&!n.parentElement.closest('script,style,textarea,.en-copy,.fr-copy,#en,#fr,[data-en][data-fr], [contenteditable]'))localize(n,'',fr);
   }
   const title=document.querySelector('title')?.firstChild;
   if(title?.nodeType===3)localize(title,'',fr);
   for(const attr of ['aria-label','alt','title','placeholder'])
    document.querySelectorAll('['+attr+']').forEach(el=>localize(el,attr,fr));
  }
- document.addEventListener('bk:language',render);
+ function sync(){
+   render();
+   queueMicrotask(render);
+ }
+ document.addEventListener('bk:language',sync);
+ window.addEventListener('load',sync);
+ document.addEventListener('change',e=>{if(e.target.matches('#bk-country,#bk-genre'))sync()});
+ document.getElementById('bk-discover-search')?.addEventListener('input',sync);
  document.addEventListener('news:loaded',render);
  window.addEventListener('pageshow',render);
  document.getElementById('bk-topics')?.addEventListener('click',render);
