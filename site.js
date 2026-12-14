@@ -136,6 +136,7 @@ if(topics&&queryField){
 /* Hide redundant article language selectors; keep their buttons in the DOM so the header switcher still controls translations. */
 (function(){const style=document.createElement('style');style.textContent='.bk-language:has(button[data-lang]), .languages:has(button[data-lang]){display:none!important}';document.head.append(style)})();
 
+const bkSharedCopy=Object.create(null);
 /* Global bilingual navigation and interface; preserve existing article layouts. */
 (function(){
  const translations={
@@ -144,6 +145,7 @@ if(topics&&queryField){
  'Babe Killa is an independent Caribbean music magazine based in Montréal. We cover dancehall, kompa, dembow and reggae through news, features and original productions.':'Babe Killa est un magazine indépendant consacré aux musiques caribéennes. Nous couvrons le dancehall, le kompa, le dembow et le reggae avec des actualités, des dossiers et des productions originales.',
  'Follow the project and find Babe Killa’s posts on Patreon.':'Suivez le projet et retrouvez les publications de Babe Killa sur Patreon.'
  };
+ Object.assign(bkSharedCopy,translations);
  const reverse=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));
  const key='bk-site-language';
  const original=new WeakMap();
@@ -238,6 +240,7 @@ const dictionary={
 'A practical learning plan for creators and small businesses.':'Un programme d’apprentissage pratique pour les créateurs et les petites entreprises.'
 };
 const originals=new WeakMap();
+Object.assign(bkSharedCopy,dictionary);
 const selector='.bk-discover label, .bk-discover p, .bk-discover h2, .bk-discover option, .bk-desc h2, .bk-desc p, .bk-desc small, .actions a, .home-hero .kicker, .home-hero .lead, .mobile-picks a, .slice .kicker, .slice .lead, .slice h2, .slice h3, .slice a, .join p, .back, .bk-news header .kicker, .bk-news header h1';
 function current(){try{return localStorage.getItem('bk-site-language')||'en'}catch(e){return 'en'}}
 function translate(lang){
@@ -604,4 +607,135 @@ translate(current());
  document.addEventListener('bk:language',e=>render(e.detail.lang));
  window.addEventListener('pageshow',()=>render(document.documentElement.lang));
  render(document.documentElement.lang);
+})();
+
+;(()=>{
+ const copy=Object.assign(bkSharedCopy,{
+ "About Babe Killa": "À propos de Babe Killa",
+ "Babe Killa is an independent Caribbean music magazine based in Montréal.": "Babe Killa est un magazine indépendant consacré à la musique caribéenne, basé à Montréal.",
+ "Inside the magazine": "Dans le magazine",
+ "We cover Caribbean music and dance, from Jamaican dancehall to Haitian kompa.": "On couvre la musique et la danse des Caraïbes, du dancehall jamaïcain au kompa haïtien.",
+ "DOWNLOAD and Trojan Gyal are part of Babe Killa’s music experiments. Follow the magazine on TikTok for short clips and new releases.": "Avec DOWNLOAD et Trojan Gyal, Babe Killa explore de nouvelles sonorités. Suis le magazine sur TikTok pour découvrir les extraits et les nouveautés.",
+ "Follow on TikTok": "Suivre sur TikTok",
+ "Explore the music": "Découvrir la musique",
+ "Contact Babe Killa magazine about editorial coverage, music and creative collaborations.": "Contacte la rédaction de Babe Killa pour proposer un sujet, présenter ta musique ou discuter d’une collaboration.",
+ "Message Babe Killa": "Écrire à Babe Killa",
+ "Send a direct message to @babek.officiel on Instagram with a short note about your project.": "Envoie un message privé à @babek.officiel sur Instagram en présentant brièvement ton projet.",
+ "Open Instagram": "Ouvrir Instagram",
+ "Go behind the scenes of Babe Killa magazine’s music and video productions.": "Découvre les coulisses des productions musicales et vidéo du magazine Babe Killa.",
+ "Follow Babe Killa": "Suivre Babe Killa",
+ "© 2026 Babe Killa · Independent Caribbean Music Magazine": "© 2026 Babe Killa · Magazine indépendant de musique caribéenne",
+ "© 2026 Babe Killa · Independent Caribbean Music Magazine · Montréal": "© 2026 Babe Killa · Magazine indépendant de musique caribéenne · Montréal",
+ "Caribbean Music Magazine & Original Music": "Magazine de musique caribéenne et créations originales",
+ "Caribbean Music Magazine": "Magazine de musique caribéenne",
+ "Memberships are managed on Patreon. No account is required to read our public news.": "Les abonnements sont gérés sur Patreon. Tu peux lire nos actualités publiques sans compte.",
+ "YouTube DJ Mixes": "Mix DJ sur YouTube",
+ "Full-length sets from the Babe Killa YouTube channel.": "Retrouve les mix complets de la chaîne YouTube de Babe Killa.",
+ "Nonstop Caribbean Party · 10 tracks from ISLAND PULSE to Baila All Night": "Fête caribéenne en continu · 10 titres, d’ISLAND PULSE à Baila All Night",
+ "Explore VIRUS and The After Dark Party Album.": "Découvre VIRUS et The After Dark Party Album.",
+ "Browse the music": "Parcourir le catalogue",
+ "Listen to Babe Killa and choose your streaming platform.": "Choisis ta plateforme pour écouter Babe Killa.",
+ "Open Spotify": "Ouvrir Spotify",
+ "Spotify may receive your IP address and use cookies.": "Spotify peut recevoir ton adresse IP et utiliser des témoins.",
+ "Music videos and short clips from Babe Killa.": "Clips et courtes vidéos de Babe Killa.",
+ "Official music video": "Clip officiel",
+ "Official video": "Vidéo officielle",
+ "Trojan Gyal · Episode 5": "Trojan Gyal · Épisode 5",
+ "YouTube Short": "Vidéo courte YouTube",
+ "Dancehall Short": "Extrait dancehall",
+ "Visit the YouTube channel": "Visiter la chaîne YouTube",
+ "Female Dancehall": "Dancehall au féminin",
+ "Jamaica · Dancehall · Culture": "Jamaïque · Dancehall · Culture",
+ "Female Dancehall: The Most Provocative Songs and Videos": "Dancehall au féminin : les chansons et les clips les plus provocants",
+ "Spice, Ishawna, Shenseea and Lady Saw: music, performance and artistic expression.": "Spice, Ishawna, Shenseea et Lady Saw : musique, scène et expression artistique.",
+ "Dancehall · Music video": "Dancehall · Clip",
+ "Explore the music and performance in this independent dancehall article.": "Notre article sur le dancehall explore la musique et l’interprétation.",
+ "Explore the music, performance and video in this independent dancehall feature.": "Notre dossier sur le dancehall explore la musique, l’interprétation et la mise en scène du clip.",
+ "Jamaica · Dancehall · Music history": "Jamaïque · Dancehall · Histoire de la musique",
+ "Ukraine · Ethno-pop · Official video": "Ukraine · Ethno-pop · Clip officiel",
+ "Haiti · Kompa · Official video": "Haïti · Kompa · Clip officiel",
+ "Dominican Republic · Dembow · Official video": "République dominicaine · Dembow · Clip officiel",
+ "Trinidad & Tobago · Soca · Official video": "Trinité-et-Tobago · Soca · Clip officiel",
+ "Music videos": "Clips",
+ "Written by Grace Hamilton and produced by Antaeus and Spice, “Volcano” puts Spice’s single in the spotlight.": "« Volcano » met à l’honneur le titre de Spice écrit par Grace Hamilton et produit par Antaeus et Spice.",
+ "Spice wrote the song and co-directed its official video with Rizzy and Fixaveli.": "Spice a écrit la chanson et coréalisé le clip avec Rizzy et Fixaveli.",
+ "Sound & AI": "Son et IA",
+ "Heads High and the singjay tradition.": "Heads High et la tradition du singjay.",
+ "DJ promotion": "Promotion des DJ",
+ "Produced by DJ Mac and Crash Dummy, “Clean and Fresh” places Spice on the WYFL Riddim.": "Sur « Clean and Fresh », produit par DJ Mac et Crash Dummy, Spice pose sa voix sur le WYFL Riddim.",
+ "Written by Grace Hamilton, “Degree” is presented with an official video directed by Spice, Rizzy and Fixaveli.": "« Degree », écrit par Grace Hamilton, s’accompagne d’un clip réalisé par Spice, Rizzy et Fixaveli.",
+ "Shopify AI": "IA de Shopify",
+ "YowLevite Productions supplies the production for this official visualizer featuring Spice.": "YowLevite Productions signe la production de cette vidéo officielle avec Spice.",
+ "← More music stories": "← Autres articles musicaux",
+ "Babe Killa home": "Accueil de Babe Killa",
+ "Main navigation": "Navigation principale",
+ "Music shortcuts": "Accès rapide à la musique",
+ "Music styles": "Styles musicaux",
+ "Music and social profiles": "Musique et réseaux sociaux",
+ "Babe Killa on X": "Babe Killa sur X",
+ "Babe Killa DJ sets on YouTube": "Mix de Babe Killa sur YouTube",
+ "Music videos and shorts": "Clips et vidéos courtes",
+ "Search stories": "Rechercher des articles",
+ "Explore music news": "Explorer les actualités musicales",
+ "Stories": "Articles",
+ "Website language / Langue du site": "Langue du site",
+ "Music business": "Industrie musicale",
+ "AI & tools": "IA et outils",
+ "DJ culture": "Culture DJ",
+ "Kranium — Sidung (dance video)": "Kranium — Sidung (vidéo de danse)",
+ "Lion Fiah — Sexy (lyrics video)": "Lion Fiah — Sexy (vidéo avec paroles)"
+});
+ const special={
+ 'Mentions légales et confidentialité / Legal & Privacy':['Legal & Privacy','Mentions légales et confidentialité'],
+ 'Load Spotify / Activer Spotify':['Load Spotify','Activer Spotify'],
+ 'Close Spotify / Fermer Spotify':['Close Spotify','Fermer Spotify'],
+ 'Website language / Langue du site':['Website language','Langue du site']
+ };
+ const previous=new WeakMap();
+ function localize(node,attr,fr){
+   const raw=attr?node.getAttribute(attr):node.data;
+   if(!raw||!raw.trim())return;
+   const saved=previous.get(node)||{};
+   const old=saved[attr];
+   const source=old&&old.output===raw?old.source:raw;
+   const key=source.trim().replace(/\s+/g,' ');
+   let next=special[key]?.[fr?1:0] || (fr?copy[key]:key);
+   if(fr&&!next){
+    const match=key.match(/^(.+?) · (\d+) min read$/);
+    if(match)next=(copy[match[1]]||match[1])+' · '+match[2]+' min de lecture';
+    else if(key.startsWith('Play '))next='Lire '+(copy[key.slice(5)]||key.slice(5));
+    else if(attr==='title'||node.parentElement?.tagName==='TITLE')next=key.split(' | ').map(t=>copy[t]||t).join(' | ');
+   }
+   if(!next)return;
+   const output=next===key?source:source.replace(source.trim(),()=>next);
+   if(output===raw)return;
+   saved[attr]={source,output};previous.set(node,saved);
+   if(attr)node.setAttribute(attr,output);else node.data=output;
+ }
+ function render(){
+  const fr=document.documentElement.lang==='fr';
+  const legal=document.querySelector('footer a[href^="legal.html"]');
+  if(legal)legal.href='legal.html#'+(fr?'fr':'en');
+  const cookie=document.querySelector('a[href="legal.html#cookies-en"]');
+  if(cookie){
+   cookie.hidden=fr;
+   const other=document.querySelector('a[href="legal.html#cookies"]');
+   if(other)other.hidden=!fr;
+   if(cookie.nextSibling?.nodeType===3&&cookie.nextSibling.data.trim()==='·')cookie.nextSibling.data=' ';
+  }
+  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode()){
+   const n=walk.currentNode;
+   if(!n.parentElement.closest('script,style,textarea,.en-copy,.fr-copy,#en,#fr,[data-en][data-fr], [contenteditable]'))localize(n,'',fr);
+  }
+  const title=document.querySelector('title')?.firstChild;
+  if(title?.nodeType===3)localize(title,'',fr);
+  for(const attr of ['aria-label','alt','title','placeholder'])
+   document.querySelectorAll('['+attr+']').forEach(el=>localize(el,attr,fr));
+ }
+ document.addEventListener('bk:language',render);
+ document.addEventListener('news:loaded',render);
+ window.addEventListener('pageshow',render);
+ document.getElementById('spotify-toggle')?.addEventListener('click',render);
+ render();
 })();
