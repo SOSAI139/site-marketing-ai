@@ -131,3 +131,38 @@ if(topics&&queryField){
   if(header){header.append(switcher);refresh();}
   window.addEventListener('pageshow',refresh);
 })();
+
+
+/* Global bilingual navigation and interface; preserve existing article layouts. */
+(function(){
+ const translations={
+ 'Home':'Accueil','Music':'Musique','Videos':'Vidéos','DJ Mixes':'Mix DJ','News':'Actualités','About':'À propos','Fan Club':'Club des fans','Contact':'Contact','Listen on Spotify':'Écouter sur Spotify','Skip to content':'Aller au contenu','Menu':'Menu',
+ 'Caribbean Music News':'Actualités musicales caribéennes','Explore Caribbean Music News':'Explorer les actualités musicales caribéennes','Discover stories by country and music style.':'Découvrez les articles par pays et par genre musical.','Search articles':'Rechercher des articles','All stories':'Tous les articles','Search artists or stories':'Rechercher un artiste ou un article','Featured video':'Vidéo à la une','All videos':'Toutes les vidéos','Babe Killa originals':'Créations de Babe Killa','Explore music':'Explorer la musique','Read News':'Lire les actualités','Watch on YouTube':'Regarder sur YouTube','Open access':'Accès libre','Behind the music':'Dans les coulisses','Visit Patreon':'Visiter Patreon','Choose your platform':'Choisissez votre plateforme','Release':'Sortie','Coming soon':'Bientôt disponible','Dancehall':'Dancehall','Reggae':'Reggae','Kompa':'Kompa','Dembow':'Dembow','Soca':'Soca','Reggaeton':'Reggaeton','Music business':'Industrie musicale','DJ culture':'Culture DJ','AI & tools':'IA et outils','All countries':'Tous les pays','All genres':'Tous les genres',
+ 'Babe Killa is an independent Caribbean music magazine based in Montréal. We cover dancehall, kompa, dembow and reggae through news, features and original productions.':'Babe Killa est un magazine indépendant consacré aux musiques caribéennes. Nous couvrons le dancehall, le kompa, le dembow et le reggae avec des actualités, des dossiers et des productions originales.',
+ 'Follow the project and find Babe Killa’s posts on Patreon.':'Suivez le projet et retrouvez les publications de Babe Killa sur Patreon.'
+ };
+ const reverse=Object.fromEntries(Object.entries(translations).map(([a,b])=>[b,a]));
+ const key='bk-site-language';
+ const original=new WeakMap();
+ function translate(lang){
+  document.documentElement.lang=lang;
+  const nodes=document.querySelectorAll('nav a, .mobile-picks a, .actions a, .section-head a, .feature-copy a, .join a, .back, .kicker, .lead, h1, h2, h3, .filters button, .bk-discover-head p, .bk-search-label, .skip, .header-listen, footer p');
+  nodes.forEach(el=>{
+   if(el.children.length && !['A','BUTTON'].includes(el.tagName))return;
+   if(!original.has(el))original.set(el,el.textContent);
+   const base=original.get(el).trim();
+   if(lang==='fr' && translations[base])el.textContent=translations[base];
+   else if(lang==='en' && translations[base])el.textContent=base;
+  });
+  document.querySelectorAll('input[placeholder]').forEach(el=>{
+   if(!el.dataset.bkOriginalPlaceholder)el.dataset.bkOriginalPlaceholder=el.placeholder;
+   el.placeholder=lang==='fr'?(translations[el.dataset.bkOriginalPlaceholder]||el.dataset.bkOriginalPlaceholder):el.dataset.bkOriginalPlaceholder;
+  });
+ }
+ function current(){try{return localStorage.getItem(key)||'en'}catch(e){return'en'}}
+ function apply(){translate(current())}
+ document.addEventListener('bk:language',e=>translate(e.detail.lang));
+ document.addEventListener('news:loaded',apply);
+ window.addEventListener('pageshow',apply);
+ apply();
+})();
