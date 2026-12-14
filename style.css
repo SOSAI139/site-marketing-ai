@@ -194,3 +194,7 @@ article:has(.bk-player) h1{font-size:clamp(1.85rem,4.6vw,3.65rem)!important;line
 .bk-art span,.bk-read .bk-play span{font-size:0}
 .bk-art span:after,.bk-read .bk-play span:after{content:"";border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
 .bk-art span:after{border-width:5px 0 5px 8px}
+
+/* Keep the original vinyl-record artwork visible on every new country feature. */
+.bk-news .bk-tile[data-country="haiti"] .bk-art i,.bk-news .bk-tile[data-country="dominican"] .bk-art i,.bk-news .bk-tile[data-country="trinidad"] .bk-art i{display:block;position:absolute;width:88%;aspect-ratio:1;right:-26%;top:-32%;border-radius:50%;background:radial-gradient(circle,#12121b 1%,var(--tone) 1.5% 17%,transparent 17.4%),repeating-radial-gradient(circle,#ffffff12 0 1px,transparent 1px 4px),repeating-conic-gradient(from var(--tilt),#17141f,#454051 35deg,#110e19 62deg,#17141f 90deg);box-shadow:-8px 10px 28px #100c2644;z-index:0}
+.bk-news .bk-tile[data-country="haiti"] .bk-art b,.bk-news .bk-tile[data-country="dominican"] .bk-art b,.bk-news .bk-tile[data-country="trinidad"] .bk-art b,.bk-news .bk-tile[data-country="haiti"] .bk-art span,.bk-news .bk-tile[data-country="dominican"] .bk-art span,.bk-news .bk-tile[data-country="trinidad"] .bk-art span{z-index:1}
