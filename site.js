@@ -119,7 +119,7 @@ if(topics&&queryField){
 /* Shared language preference for Babe Killa Magazine. */
 (function(){
   const key='bk-site-language';
-  let fallback='en';
+  let fallback='fr';
   const get=()=>{try{return localStorage.getItem(key)||sessionStorage.getItem('bk-article-language')||fallback}catch(e){return fallback}};
   const set=(lang)=>{fallback=lang;try{localStorage.setItem(key,lang);sessionStorage.setItem('bk-article-language',lang)}catch(e){};document.documentElement.lang=lang;document.dispatchEvent(new CustomEvent('bk:language',{detail:{lang}}));};
   const switcher=document.createElement('div');
@@ -131,13 +131,30 @@ if(topics&&queryField){
   function refresh(){const lang=get();document.documentElement.lang=lang;switcher.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.siteLang===lang)));document.querySelectorAll('button[data-lang]').forEach(b=>{if(b.dataset.lang===lang&&b.getAttribute('aria-pressed')!=='true')b.click()});}
   const header=document.querySelector('header .container, header .wrap, .site-header .container, header');
   if(header){header.append(switcher);refresh();}
-  window.addEventListener('pageshow',refresh);
+  function updatePage(){
+    refresh();
+    document.dispatchEvent(new CustomEvent('bk:language',{detail:{lang:get()}}));
+  }
+  document.addEventListener('DOMContentLoaded',updatePage);
+  window.addEventListener('pageshow',updatePage);
 })();
 
 
 /* Hide redundant article language selectors; keep their buttons in the DOM so the header switcher still controls translations. */
 (function(){const style=document.createElement('style');style.textContent='.bk-language:has(button[data-lang]), .languages:has(button[data-lang]){display:none!important}';document.head.append(style)})();
 
+if(document.documentElement.hasAttribute('data-bk-home')){
+ function renderHome(){
+   const en=document.documentElement.lang==='en';
+   document.querySelectorAll('[data-bk-attr]').forEach(el=>el.setAttribute(el.dataset.bkAttr,en?el.dataset.bkEn:el.dataset.bkFr));
+   document.title=en?'Babe Killa | Caribbean Music Magazine & Original Music':'Babe Killa | Magazine de musique caribéenne et créations originales';
+   const meta=document.querySelector('meta[name="description"]');
+   if(!meta.dataset.fr)meta.dataset.fr=meta.content;
+   meta.content=en?'Explore Montréal’s independent Caribbean music magazine. Watch Download with Lollipop Queen, listen to VIRUS and discover DJ mixes, dancehall, kompa and dembow.':meta.dataset.fr;
+ }
+ document.addEventListener('bk:language',renderHome);
+ renderHome();
+}else{
 const bkSharedCopy=Object.create(null);
 /* Global bilingual navigation and interface; preserve existing article layouts. */
 (function(){
@@ -166,7 +183,7 @@ const bkSharedCopy=Object.create(null);
    el.placeholder=lang==='fr'?(translations[el.dataset.bkOriginalPlaceholder]||el.dataset.bkOriginalPlaceholder):el.dataset.bkOriginalPlaceholder;
   });
  }
- function current(){try{return localStorage.getItem(key)||'en'}catch(e){return'en'}}
+ function current(){try{return localStorage.getItem(key)||document.documentElement.lang||'fr'}catch(e){return document.documentElement.lang||'fr'}}
  function apply(){translate(current())}
  document.addEventListener('bk:language',e=>translate(e.detail.lang));
  document.addEventListener('news:loaded',apply);
@@ -244,7 +261,7 @@ const dictionary={
 const originals=new WeakMap();
 Object.assign(bkSharedCopy,dictionary);
 const selector='.bk-discover label, .bk-discover p, .bk-discover h2, .bk-discover option, .bk-desc h2, .bk-desc p, .bk-desc small, .actions a, .home-hero .kicker, .home-hero .lead, .mobile-picks a, .slice .kicker, .slice .lead, .slice h2, .slice h3, .slice a, .join p, .back, .bk-news header .kicker, .bk-news header h1';
-function current(){try{return localStorage.getItem('bk-site-language')||'en'}catch(e){return 'en'}}
+function current(){try{return localStorage.getItem('bk-site-language')||document.documentElement.lang||'fr'}catch(e){return document.documentElement.lang||'fr'}}
 function translate(lang){
  document.querySelectorAll(selector).forEach(el=>{
   if(!originals.has(el))originals.set(el,el.textContent);
@@ -779,3 +796,5 @@ translate(current());
  document.getElementById('spotify-toggle')?.addEventListener('click',render);
  render();
 })();
+
+}
