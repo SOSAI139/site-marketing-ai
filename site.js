@@ -70,6 +70,7 @@ initFilters();
 document.addEventListener('news:loaded',initFilters);
 
 document.querySelectorAll('footer .footer-nav').forEach(nav=>{
+  if(nav.closest('footer').querySelector('.bk-law-foot')) return;
   const link=document.createElement('a');
   link.href='legal.html';
   link.textContent='Mentions légales et confidentialité / Legal & Privacy';
@@ -745,7 +746,7 @@ translate(current());
    else if(/^(No matches|Aucun résultat)/.test(total.textContent))total.textContent=fr?'Aucun résultat. Choisis « Tous les articles » ou efface ta recherche.':'No matches. Try All stories or clear your search.';
   }
   const legal=document.querySelector('footer a[href^="legal.html"]');
-  if(legal)legal.href='legal.html#'+(fr?'fr':'en');
+  if(legal&&!legal.closest('.bk-law-foot'))legal.href='legal.html#'+(fr?'fr':'en');
   const cookie=document.querySelector('a[href="legal.html#cookies-en"]');
   if(cookie){
    cookie.hidden=fr;
