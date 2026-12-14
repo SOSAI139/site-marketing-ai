@@ -113,3 +113,21 @@ if(topics&&queryField){
  buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
  queryField.oninput=filter;topics.hidden=queryField.hidden=false;filter();
 }
+
+
+/* Shared language preference for Babe Killa Magazine. */
+(function(){
+  const key='bk-site-language';
+  const get=()=>{try{return localStorage.getItem(key)||sessionStorage.getItem('bk-article-language')||'en'}catch(e){return 'en'}};
+  const set=(lang)=>{try{localStorage.setItem(key,lang);sessionStorage.setItem('bk-article-language',lang)}catch(e){};document.documentElement.lang=lang;document.dispatchEvent(new CustomEvent('bk:language',{detail:{lang}}));};
+  const switcher=document.createElement('div');
+  switcher.className='bk-global-language';
+  switcher.setAttribute('role','group');
+  switcher.setAttribute('aria-label','Website language / Langue du site');
+  switcher.style.cssText='display:flex;gap:.35rem;align-items:center;margin-left:auto;padding:.35rem .5rem;font:600 13px system-ui;white-space:nowrap';
+  ['fr','en'].forEach(lang=>{const b=document.createElement('button');b.type='button';b.textContent=lang.toUpperCase();b.dataset.siteLang=lang;b.style.cssText='padding:.35rem .55rem;border:1px solid currentColor;border-radius:5px;background:transparent;color:inherit;cursor:pointer';b.addEventListener('click',()=>{set(lang);refresh();});switcher.append(b)});
+  function refresh(){const lang=get();document.documentElement.lang=lang;switcher.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.siteLang===lang)));document.querySelectorAll('button[data-lang]').forEach(b=>{if(b.dataset.lang===lang&&b.getAttribute('aria-pressed')!=='true')b.click()});}
+  const header=document.querySelector('header .container, header .wrap, .site-header .container, header');
+  if(header){header.append(switcher);refresh();}
+  window.addEventListener('pageshow',refresh);
+})();
