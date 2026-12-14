@@ -21,5 +21,10 @@
     try { sessionStorage.setItem(key, 'yes'); } catch {}
     enter();
   }, {once:true});
-  try { if (sessionStorage.getItem(key)==='yes') enter(); } catch {}
+  function restore() {
+    if (!screen.isConnected) return;
+    try { if (sessionStorage.getItem(key)==='yes') enter(); } catch {}
+  }
+  window.addEventListener('pageshow', restore);
+  restore();
 })();
