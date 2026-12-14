@@ -613,6 +613,11 @@ translate(current());
 ;(()=>{
  const copy=Object.assign(bkSharedCopy,{
  "Play video":"Lire la vidéo",
+ "Play music video":"Lire le clip",
+ "More music videos":"Autres clips",
+ "Scene from the DOWNLOAD video with pink and blue neon lighting":"Scène du clip DOWNLOAD sous les néons roses et bleus",
+ "Scene from the DOWNLOAD music video":"Scène du clip DOWNLOAD",
+ "A video on the official Suno Music channel is titled as a V6 transition demo, offering a starting point for discussion about AI-assisted music creation.": "Sur sa chaîne officielle, Suno Music présente une vidéo comme une démo de transition vers la V6. De quoi ouvrir une discussion sur la création musicale assistée par IA.",
  "Caribbean Music News | Babe Killa":"Actualités musicales caribéennes | Babe Killa",
  "Babe Killa | Caribbean Music Magazine & Original Music":"Babe Killa | Magazine de musique caribéenne et créations originales",
  "Babe Killa Caribbean Music Magazine":"Babe Killa, magazine de musique caribéenne",
@@ -712,7 +717,14 @@ translate(current());
    if(fr&&!next){
     const match=key.match(/^(.+?) · (\d+) min read$/);
     if(match)next=(copy[match[1]]||match[1])+' · '+match[2]+' min de lecture';
-    else if(key.startsWith('Play '))next='Lire '+(copy[key.slice(5)]||key.slice(5));
+    else if(key.startsWith('Play ')){
+      const name=key.replace(/^Play (?:video: )?/,'').replace(/ on YouTube$/,' sur YouTube').replace(/(.+) official music video$/,'le clip officiel de $1').replace('Episode 5','Épisode 5').replace('Dancehall Short','Short dancehall');
+      next='Lire '+(copy[name]||name);
+    }
+    else if(attr==='alt' && / (video preview|video thumbnail|official music video)$/.test(key)){
+      const name=key.replace(/ (?:official music )?video (?:preview|thumbnail)$| official music video$/,'');
+      next='Aperçu du clip de '+(copy[name]||name);
+    }
     else if(attr==='title'||node.parentElement?.tagName==='TITLE')next=key.split(' | ').map(t=>copy[t]||t).join(' | ');
    }
    if(!next)return;
