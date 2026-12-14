@@ -714,6 +714,12 @@ translate(current());
  }
  function render(){
   const fr=document.documentElement.lang==='fr';
+  const total=document.querySelector('#bk-topics span');
+  if(total){
+   const n=total.textContent.match(/^(\d+) (?:stories|story|articles?)$/);
+   if(n)total.textContent=n[1]+' '+(fr?(n[1]==='1'?'article':'articles'):(n[1]==='1'?'story':'stories'));
+   else if(/^(No matches|Aucun résultat)/.test(total.textContent))total.textContent=fr?'Aucun résultat. Choisis « Tous les articles » ou efface ta recherche.':'No matches. Try All stories or clear your search.';
+  }
   const legal=document.querySelector('footer a[href^="legal.html"]');
   if(legal)legal.href='legal.html#'+(fr?'fr':'en');
   const cookie=document.querySelector('a[href="legal.html#cookies-en"]');
@@ -736,6 +742,8 @@ translate(current());
  document.addEventListener('bk:language',render);
  document.addEventListener('news:loaded',render);
  window.addEventListener('pageshow',render);
+ document.getElementById('bk-topics')?.addEventListener('click',render);
+ document.getElementById('bk-search')?.addEventListener('input',render);
  document.getElementById('spotify-toggle')?.addEventListener('click',render);
  render();
 })();
