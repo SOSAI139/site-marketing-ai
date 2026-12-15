@@ -105,8 +105,6 @@ if(topics&&queryField){
   let fallback='fr';
   const get=()=>{try{return localStorage.getItem(key)||sessionStorage.getItem('bk-article-language')||fallback}catch(e){return fallback}};
   const set=(lang)=>{fallback=lang;try{localStorage.setItem(key,lang);sessionStorage.setItem('bk-article-language',lang)}catch(e){};document.documentElement.lang=lang;document.dispatchEvent(new CustomEvent('bk:language',{detail:{lang}}));};
-  // Dancehall has its own three-language selector immediately below the Babe Killa logo.
-  if(document.querySelector('[data-dh-lang]'))return;
   const switcher=document.createElement('div');
   switcher.className='bk-global-language';
   switcher.setAttribute('role','group');
