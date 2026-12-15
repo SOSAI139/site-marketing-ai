@@ -1,5 +1,8 @@
 (() => {
   const screen = document.getElementById('bk-entry');
+  // Remove the obsolete age overlay before initializing third-party players.
+  screen?.remove();
+  document.documentElement.classList.add('bk-admitted');
   // The public magazine does not require an age-confirmation screen.
   const key = 'bk-adult-session-v1';
   const fr = () => document.documentElement.lang.startsWith('fr');
@@ -55,7 +58,7 @@
       trigger.setAttribute('aria-expanded','false');
       if(focus) trigger.focus();
     };
-    close.onclick=()=>{revokeConsent(provider);reset(true)};
+    // Consent persists across page visits; withdrawal remains available through browser/site privacy controls.
     window.addEventListener('pagehide',()=>reset(false));
     trigger.addEventListener('click',event=>{
       event.preventDefault();event.stopImmediatePropagation();
@@ -66,8 +69,7 @@
         trigger.setAttribute('aria-expanded','true');
         frame.src=src;
         trigger.after(frame);
-        box.after(close);
-        close.focus({preventScroll:true});
+        frame.focus({preventScroll:true});
       });
     },true);
   }
