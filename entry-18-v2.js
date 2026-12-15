@@ -108,13 +108,10 @@
     document.querySelectorAll('iframe[data-bk-src]').forEach(frame=>{
       const src=frame.dataset.bkSrc;
       if(!/^https:\/\/(open\.spotify\.com|www\.youtube-nocookie\.com)\/embed\//.test(src))return;
-      const box=document.createElement('div');
-      box.className='bk-embed';
-      const trigger=document.createElement('button');
-      if(frame.classList.contains('spotify-player'))trigger.id='spotify-toggle';
-      trigger.type='button';trigger.className='bk-control';
-      frame.replaceWith(box);box.append(trigger);
-      bind(trigger,frame,src,box,true);
+      // The site-wide cookie banner is the only consent UI for embedded media.
+      // Preserve the original iframe and its layout; never replace it with an activation button.
+      if(choice==='yes')frame.src=src;
+      else if(choice===null)pending.push(()=>{frame.src=src;});
     });
     document.querySelectorAll('button#play,button#play-video,button[data-youtube],.bk-player [data-clip]').forEach(trigger=>{
       const img=trigger.querySelector('img');
