@@ -1,5 +1,9 @@
 (() => {
   const screen = document.getElementById('bk-entry');
+  document.getElementById('bk-entry-style')?.remove();
+  const responsive = document.createElement('style');
+  responsive.textContent = '.bk-player iframe,.video iframe,figure iframe,.bk-embed iframe{display:block;width:100%!important;max-width:100%!important;aspect-ratio:16/9;height:auto!important;min-height:0;border:0;box-sizing:border-box}.bk-player,.bk-embed{min-width:0}';
+  document.head.append(responsive);
   // Remove the obsolete age overlay before initializing third-party players.
   screen?.remove();
   document.documentElement.classList.add('bk-admitted');
