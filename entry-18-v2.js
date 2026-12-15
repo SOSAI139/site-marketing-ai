@@ -66,7 +66,7 @@
     close.type='button';close.className='bk-control';
     let active=false;
     actions.push(()=>{
-      if(inline) trigger.textContent=local('Activer ','Enable ')+provider;
+      if(inline) trigger.textContent=local('▶ Lire sur ','▶ Play on ')+provider;
       close.textContent=local('Fermer '+provider+' et retirer mon accord','Close '+provider+' and withdraw permission');
     });
     const reset=(focus)=>{
