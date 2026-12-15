@@ -78,24 +78,7 @@ document.querySelectorAll('footer .footer-nav').forEach(nav=>{
   nav.append(link);
 });
 
-document.querySelectorAll('.bk-player [data-clip]').forEach(button=>{
-  const id=button.dataset.clip;
-  if(!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-  button.hidden=false;
-  button.addEventListener('click',event=>{
-    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    const frame=document.createElement('iframe');
-    frame.title=button.querySelector('strong').textContent;
-    frame.referrerPolicy='strict-origin-when-cross-origin';
-    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen=true;
-    frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&autoplay=1';
-    button.replaceWith(frame);
-    frame.focus({preventScroll:true});
-    frame.scrollIntoView({block:'center',behavior:'instant'});
-  },{once:true});
-});
+// Video players are initialized centrally by entry-18-v2.js after the saved media choice.
 
 const topics=document.querySelector('#bk-topics'),queryField=document.querySelector('#bk-search');
 if(topics&&queryField){
