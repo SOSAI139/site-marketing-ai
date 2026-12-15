@@ -17,14 +17,6 @@
     screen.remove();
     if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
-  document.getElementById('bk-enter').addEventListener('click', () => {
-    try { sessionStorage.setItem(key, 'yes'); } catch {}
-    enter();
-  }, {once:true});
-  function restore() {
-    if (!screen.isConnected) return;
-    try { if (sessionStorage.getItem(key)==='yes') enter(); } catch {}
-  }
-  window.addEventListener('pageshow', restore);
-  restore();
+  // Public magazine: no site-wide age confirmation.
+  enter();
 })();
