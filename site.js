@@ -130,10 +130,10 @@ if(document.documentElement.hasAttribute('data-bk-home')){
  function renderHome(){
    const en=document.documentElement.lang==='en';
    document.querySelectorAll('[data-bk-attr]').forEach(el=>el.setAttribute(el.dataset.bkAttr,en?el.dataset.bkEn:el.dataset.bkFr));
-   document.title=en?'Babe Killa | Caribbean Music Magazine & Original Music':'Babe Killa | Magazine de musique caribéenne et créations originales';
+   document.title=en?'Babe Killa | Caribbean Music Magazine in Montréal':'Babe Killa | Magazine musique caribéenne à Montréal';
    const meta=document.querySelector('meta[name="description"]');
    if(!meta.dataset.fr)meta.dataset.fr=meta.content;
-   meta.content=en?'Explore Montréal’s independent Caribbean music magazine. Watch Download with Lollipop Queen, listen to VIRUS and discover DJ mixes, dancehall, kompa and dembow.':meta.dataset.fr;
+   meta.content=en?'Babe Killa is Montréal’s independent Caribbean music magazine: dancehall, kompa, dembow and reggaeton. Listen to VIRUS, watch Download, hear DJ mixes.':meta.dataset.fr;
  }
  document.addEventListener('bk:language',renderHome);
  renderHome();
