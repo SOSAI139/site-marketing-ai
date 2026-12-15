@@ -198,3 +198,32 @@ article:has(.bk-player) h1{font-size:clamp(1.85rem,4.6vw,3.65rem)!important;line
 /* Keep the original vinyl-record artwork visible on every new country feature. */
 .bk-news .bk-tile[data-country="haiti"] .bk-art i,.bk-news .bk-tile[data-country="dominican"] .bk-art i,.bk-news .bk-tile[data-country="trinidad"] .bk-art i{display:block;position:absolute;width:88%;aspect-ratio:1;right:-26%;top:-32%;border-radius:50%;background:radial-gradient(circle,#12121b 1%,var(--tone) 1.5% 17%,transparent 17.4%),repeating-radial-gradient(circle,#ffffff12 0 1px,transparent 1px 4px),repeating-conic-gradient(from var(--tilt),#17141f,#454051 35deg,#110e19 62deg,#17141f 90deg);box-shadow:-8px 10px 28px #100c2644;z-index:0}
 .bk-news .bk-tile[data-country="haiti"] .bk-art b,.bk-news .bk-tile[data-country="dominican"] .bk-art b,.bk-news .bk-tile[data-country="trinidad"] .bk-art b,.bk-news .bk-tile[data-country="haiti"] .bk-art span,.bk-news .bk-tile[data-country="dominican"] .bk-art span,.bk-news .bk-tile[data-country="trinidad"] .bk-art span{z-index:1}
+
+
+/* Shared legal footer alignment — applies to every Babe Killa page */
+.site-footer>.bk-law-foot,
+.site-footer>.bk-legal-wrap{
+  width:min(calc(100% - 48px),1200px);
+  margin-inline:auto;
+  box-sizing:border-box;
+  min-width:0;
+}
+.site-footer>.bk-law-foot{
+  display:block;
+  padding:14px 0 24px;
+  text-align:left;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.site-footer>.bk-legal-wrap>.bk-law-foot{
+  width:100%;
+  margin:0;
+  padding:14px 0 24px;
+  text-align:left;
+  overflow-wrap:anywhere;
+  box-sizing:border-box;
+}
+@media(max-width:680px){
+  .site-footer>.bk-law-foot,
+  .site-footer>.bk-legal-wrap{width:calc(100% - 36px)}
+}
