@@ -14,11 +14,11 @@
   dialog.innerHTML = '<form method="dialog"><h2 id="bk-provider"></h2><p id="bk-transfer"></p><a href="legal.html#cookies"></a><div><button value="no" autofocus></button><button value="yes"></button></div></form>';
   document.body.append(dialog);
   function consentKey(provider){return 'bk-provider-consent-v1-'+provider.toLowerCase();}
-  function hasConsent(provider){try{return localStorage.getItem(consentKey(provider))==='yes'}catch(e){return false}}
-  function saveConsent(provider){try{localStorage.setItem(consentKey(provider),'yes')}catch(e){}}
+  function getConsent(provider){try{return localStorage.getItem(consentKey(provider))}catch(e){return null}}
+  function saveConsent(provider,value){try{localStorage.setItem(consentKey(provider),value)}catch(e){}}
   function revokeConsent(provider){try{localStorage.removeItem(consentKey(provider))}catch(e){}}
   function ask(provider,allow){
-    if(hasConsent(provider)){allow();return}
+    const saved=getConsent(provider);if(saved==='yes'){allow();return}if(saved==='no')return;
     if(dialog.open || !dialog.showModal)return;
     const [no,yes] = dialog.querySelectorAll('button');
     dialog.querySelector('h2').textContent = local('Activer ','Enable ')+provider+' ?';
@@ -31,7 +31,9 @@
     no.textContent=local('Refuser','Decline');
     yes.textContent=local('Autoriser ce lecteur','Allow this player');
     dialog.returnValue='no';
-    dialog.onclose=()=>{if(dialog.returnValue==='yes'){saveConsent(provider);allow()}};
+    no.onclick=()=>saveConsent(provider,'no');
+    yes.onclick=()=>saveConsent(provider,'yes');
+    dialog.onclose=()=>{if(dialog.returnValue==='yes')allow()};
     dialog.showModal();
   }
   function bind(trigger,frame,src,box,inline){
