@@ -227,3 +227,5 @@ article:has(.bk-player) h1{font-size:clamp(1.85rem,4.6vw,3.65rem)!important;line
   .site-footer>.bk-law-foot,
   .site-footer>.bk-legal-wrap{width:calc(100% - 36px)}
 }
+.bk-byline{margin:.4rem 0 1rem;font-size:.95rem;opacity:.85}.bk-byline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#editorial ul{padding-left:1.25rem;line-height:1.7;max-width:62ch}#editorial li{margin:.5rem 0}
