@@ -109,14 +109,7 @@
     screen.remove();
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
-  document.getElementById('bk-enter').addEventListener('click',()=>{
-    try{sessionStorage.setItem(key,'yes')}catch{}
-    enter();
-  },{once:true});
-  function restore(){
-    if(!screen.isConnected)return;
-    try{if(sessionStorage.getItem(key)==='yes')enter()}catch{}
-  }
-  window.addEventListener('pageshow',restore);
-  restore();
+  // The magazine is public: initialize players and remove the obsolete site-wide age gate.
+  // Third-party media still require the separate provider consent above.
+  enter();
 })();
