@@ -2,46 +2,63 @@
   const screen = document.getElementById('bk-entry');
   document.getElementById('bk-entry-style')?.remove();
   const responsive = document.createElement('style');
-  responsive.textContent = '.bk-player iframe,.video iframe,figure iframe,.bk-embed iframe{display:block;width:100%!important;max-width:100%!important;aspect-ratio:16/9;height:auto!important;min-height:0;border:0;box-sizing:border-box}.bk-player,.bk-embed{min-width:0}';
+  responsive.textContent = '.bk-player iframe,.video iframe,figure iframe,.bk-embed iframe{display:block;width:100%!important;max-width:100%!important;aspect-ratio:16/9;height:auto!important;min-height:0;border:0;box-sizing:border-box}.bk-player,.bk-embed{min-width:0}#bk-cookie-banner[hidden]{display:none!important}';
   document.head.append(responsive);
   // Remove the obsolete age overlay before initializing third-party players.
   screen?.remove();
   document.documentElement.classList.add('bk-admitted');
   // The public magazine does not require an age-confirmation screen.
-  const key = 'bk-adult-session-v1';
+  // Legacy age gate no longer used.
   const fr = () => document.documentElement.lang.startsWith('fr');
   const local = (a,b) => fr()?a:b;
   const actions = [];
   const labels = () => actions.forEach(fn=>fn());
   document.addEventListener('bk:language',labels);
-  const dialog = document.createElement('dialog');
-  dialog.className = 'bk-permission';
-  dialog.setAttribute('aria-labelledby','bk-provider');
-  dialog.setAttribute('aria-describedby','bk-transfer');
-  dialog.innerHTML = '<form method="dialog"><h2 id="bk-provider"></h2><p id="bk-transfer"></p><a href="legal.html#cookies"></a><div><button value="no" autofocus></button><button value="yes"></button></div></form>';
-  document.body.append(dialog);
-  function consentKey(provider){return 'bk-provider-consent-v1-'+provider.toLowerCase();}
-  function getConsent(provider){try{return localStorage.getItem(consentKey(provider))}catch(e){return null}}
-  function saveConsent(provider,value){try{localStorage.setItem(consentKey(provider),value)}catch(e){}}
-  function revokeConsent(provider){try{localStorage.removeItem(consentKey(provider))}catch(e){}}
+  // One site-wide choice, shared by every player and every page.
+  const choiceKey='bk-media-choice-v2';
+  const oldKey='bk-provider-consent-v1-';
+  function getChoice(){
+    try {
+      const choice=localStorage.getItem(choiceKey);
+      if(choice==='yes'||choice==='no')return choice;
+      const legacy=localStorage.getItem(oldKey+'youtube');
+      if(legacy==='yes'||legacy==='no'){localStorage.setItem(choiceKey,legacy);return legacy;}
+    }catch(e){}
+    return null;
+  }
+  let choice=getChoice();
+  const pending=[];
+  const banner=document.createElement('section');
+  banner.id='bk-cookie-banner';
+  banner.setAttribute('role','region');
+  banner.setAttribute('aria-label','Cookies');
+  banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:2147483646;max-width:440px;margin:auto;padding:16px;background:#211a2a;color:white;border:1px solid #a8759c;border-radius:14px;box-shadow:0 8px 32px #0009;font:15px/1.5 system-ui';
+  banner.innerHTML='<p style="margin:0 0 12px"></p><div style="display:flex;gap:10px"><button type="button" data-choice="no"></button><button type="button" data-choice="yes"></button></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
+  const bannerButtons=[...banner.querySelectorAll('button')];
+  bannerButtons.forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
+  function renderBanner(){
+    banner.querySelector('p').textContent=local('Autorisez-vous les vidéos intégrées YouTube et Spotify ? Votre choix sera conservé sur ce navigateur.','Allow embedded YouTube and Spotify videos? Your choice will be saved in this browser.');
+    bannerButtons[0].textContent=local('Refuser','Decline');
+    bannerButtons[1].textContent=local('Accepter','Accept');
+    banner.querySelector('a').textContent=local('Confidentialité et modifier mon choix','Privacy and change my choice');
+  }
+  actions.push(renderBanner);
+  function setChoice(value){
+    choice=value;
+    try{localStorage.setItem(choiceKey,value);localStorage.removeItem(oldKey+'youtube');localStorage.removeItem(oldKey+'spotify')}catch(e){}
+    banner.hidden=true;
+    if(value==='yes')pending.splice(0).forEach(fn=>fn());
+    else pending.length=0;
+  }
+  bannerButtons.forEach(button=>button.addEventListener('click',()=>setChoice(button.dataset.choice)));
+  document.body.append(banner);
+  banner.hidden=choice!==null;
   function ask(provider,allow){
-    const saved=getConsent(provider);if(saved==='yes'){allow();return}if(saved==='no')return;
-    if(dialog.open || !dialog.showModal)return;
-    const [no,yes] = dialog.querySelectorAll('button');
-    dialog.querySelector('h2').textContent = local('Activer ','Enable ')+provider+' ?';
-    dialog.querySelector('p').textContent = local(
-      'Pour lire ce contenu, '+provider+' recevra votre adresse IP et des informations sur votre navigateur. Ce service peut utiliser des témoins et traiter ces données hors Québec. Vous pouvez refuser et continuer à lire la page. Votre autorisation sera mémorisée sur cet appareil pour les prochains lecteurs '+provider+'.',
-      'To play this content, '+provider+' will receive your IP address and browser information. It may use cookies and process data outside Québec. You can decline and keep reading. Your approval will be remembered on this device for future '+provider+' players.');
-    const a=dialog.querySelector('a');
-    a.href='legal.html#cookies'+(fr()?'':'-en');
-    a.textContent=local('Témoins et confidentialité','Cookies and privacy');
-    no.textContent=local('Refuser','Decline');
-    yes.textContent=local('Autoriser ce lecteur','Allow this player');
-    dialog.returnValue='no';
-    no.onclick=()=>saveConsent(provider,'no');
-    yes.onclick=()=>saveConsent(provider,'yes');
-    dialog.onclose=()=>{if(dialog.returnValue==='yes')allow()};
-    dialog.showModal();
+    if(choice==='yes'){allow();return}
+    if(choice==='no')return;
+    pending.push(allow);
+    banner.hidden=false;
+    banner.focus?.();
   }
   function bind(trigger,frame,src,box,inline){
     const provider=src.startsWith('https://open.spotify.com/embed/')?'Spotify':'YouTube';
