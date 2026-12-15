@@ -1,6 +1,6 @@
 (() => {
   const screen = document.getElementById('bk-entry');
-  if (!screen) return;
+  // The public magazine does not require an age-confirmation screen.
   const key = 'bk-adult-session-v1';
   const fr = () => document.documentElement.lang.startsWith('fr');
   const local = (a,b) => fr()?a:b;
@@ -106,7 +106,7 @@
     });
     labels();
     document.documentElement.classList.add('bk-admitted');
-    screen.remove();
+    screen?.remove();
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
   // The magazine is public: initialize players and remove the obsolete site-wide age gate.
