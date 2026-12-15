@@ -13,20 +13,25 @@
   dialog.setAttribute('aria-describedby','bk-transfer');
   dialog.innerHTML = '<form method="dialog"><h2 id="bk-provider"></h2><p id="bk-transfer"></p><a href="legal.html#cookies"></a><div><button value="no" autofocus></button><button value="yes"></button></div></form>';
   document.body.append(dialog);
+  function consentKey(provider){return 'bk-provider-consent-v1-'+provider.toLowerCase();}
+  function hasConsent(provider){try{return localStorage.getItem(consentKey(provider))==='yes'}catch(e){return false}}
+  function saveConsent(provider){try{localStorage.setItem(consentKey(provider),'yes')}catch(e){}}
+  function revokeConsent(provider){try{localStorage.removeItem(consentKey(provider))}catch(e){}}
   function ask(provider,allow){
+    if(hasConsent(provider)){allow();return}
     if(dialog.open || !dialog.showModal)return;
     const [no,yes] = dialog.querySelectorAll('button');
     dialog.querySelector('h2').textContent = local('Activer ','Enable ')+provider+' ?';
     dialog.querySelector('p').textContent = local(
-      'Pour lire ce contenu, '+provider+' recevra votre adresse IP et des informations sur votre navigateur. Ce service peut utiliser des témoins et traiter ces données hors Québec. Vous pouvez refuser et continuer à lire la page. Votre choix ne vaut que pour ce lecteur.',
-      'To play this content, '+provider+' will receive your IP address and browser information. It may use cookies and process data outside Québec. You can decline and keep reading. Permission applies only to this player.');
+      'Pour lire ce contenu, '+provider+' recevra votre adresse IP et des informations sur votre navigateur. Ce service peut utiliser des témoins et traiter ces données hors Québec. Vous pouvez refuser et continuer à lire la page. Votre autorisation sera mémorisée sur cet appareil pour les prochains lecteurs '+provider+'.',
+      'To play this content, '+provider+' will receive your IP address and browser information. It may use cookies and process data outside Québec. You can decline and keep reading. Your approval will be remembered on this device for future '+provider+' players.');
     const a=dialog.querySelector('a');
     a.href='legal.html#cookies'+(fr()?'':'-en');
     a.textContent=local('Témoins et confidentialité','Cookies and privacy');
     no.textContent=local('Refuser','Decline');
     yes.textContent=local('Autoriser ce lecteur','Allow this player');
     dialog.returnValue='no';
-    dialog.onclose=()=>{if(dialog.returnValue==='yes')allow()};
+    dialog.onclose=()=>{if(dialog.returnValue==='yes'){saveConsent(provider);allow()}};
     dialog.showModal();
   }
   function bind(trigger,frame,src,box,inline){
@@ -48,7 +53,7 @@
       trigger.setAttribute('aria-expanded','false');
       if(focus) trigger.focus();
     };
-    close.onclick=()=>reset(true);
+    close.onclick=()=>{revokeConsent(provider);reset(true)};
     window.addEventListener('pagehide',()=>reset(false));
     trigger.addEventListener('click',event=>{
       event.preventDefault();event.stopImmediatePropagation();
