@@ -1,0 +1,5 @@
+fastmcp>=2.0.0
+librosa>=0.10.2
+soundfile>=0.12.1
+numpy>=1.26
+scipy>=1.12
