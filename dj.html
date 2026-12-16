@@ -163,10 +163,10 @@ const RAW=[
   title:{en:'Vol. 2 — Caribbean Party Mix',fr:'Vol. 2 — Caribbean Party Mix'},
   meta:{en:'DJ mix · 10 original tracks',fr:'Mix DJ · 10 titres originaux'},
   tracks:[['01','Party Start Now'],['02','Buss a Move'],['03','Turn Up Di Sound'],['04','Good Vibes Only'],['05','Dale Mami'],['06','Otra Noche'],['07','Baila All Night'],['08','Mammie Got Milk'],['09','Noche de Fiesta'],['10','Vuelta y Vuelta']]},
- {list:'OLAK5uy_ntvGH4SHZWAqxUMlmi3kEpLWAW5t4Iz9Y',art:'VIRUS',
+ {list:'OLAK5uy_mWSOH4VGWDfhGthWN2w3zai9NzYPuODFs',thumb:'vo3SndZkbWY',art:'VIRUS',
   title:{en:'VIRUS',fr:'VIRUS'},
   meta:{en:'Album · plays track by track',fr:'Album · lecture titre par titre'}},
- {list:'OLAK5uy_mWSOH4VGWDfhGthWN2w3zai9NzYPuODFs',art:'AFTER DARK',
+ {list:'OLAK5uy_ntvGH4SHZWAqxUMlmi3kEpLWAW5t4Iz9Y',thumb:'7P8Pj8u-xSI',art:'AFTER DARK',
   title:{en:'The After Dark Party Album',fr:'The After Dark Party Album'},
   meta:{en:'Album · plays track by track',fr:'Album · lecture titre par titre'}}
 ];
@@ -200,7 +200,7 @@ function buildList(){
   const li=document.createElement('li'),a=document.createElement('a');
   a.className='tv-item';a.href=ytUrl(it);a.target='_blank';a.rel='noopener noreferrer';a.dataset.i=i;
   const th=document.createElement('span');th.className='tv-thumb';th.setAttribute('aria-hidden','true');
-  if(it.id)th.dataset.vid=it.id;
+  {const v=it.id||it.thumb;if(v)th.dataset.vid=v}
   const b=document.createElement('b');b.textContent=it.art;th.append(b);
   const tx=document.createElement('span');tx.className='tv-item-text';
   const s=document.createElement('strong'),m=document.createElement('small');
