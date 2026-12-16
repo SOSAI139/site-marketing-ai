@@ -243,7 +243,7 @@ const dictionary={
 };
 const originals=new WeakMap();
 Object.assign(bkSharedCopy,dictionary);
-const selector='.bk-discover label, .bk-discover p, .bk-discover h2, .bk-discover option, .bk-desc h2, .bk-desc p, .bk-desc small, .actions a, .home-hero .kicker, .home-hero .lead, .mobile-picks a, .slice .kicker, .slice .lead, .slice h2, .slice h3, .slice a, .join p, .back, .bk-news header .kicker, .bk-news header h1';
+const selector='.bk-discover label > span, .bk-discover p, .bk-discover h2, .bk-discover option, .bk-desc h2, .bk-desc p, .bk-desc small, .actions a, .home-hero .kicker, .home-hero .lead, .mobile-picks a, .slice .kicker, .slice .lead, .slice h2, .slice h3, .slice a, .join p, .back, .bk-news header .kicker, .bk-news header h1';
 function current(){try{return localStorage.getItem('bk-site-language')||document.documentElement.lang||'fr'}catch(e){return document.documentElement.lang||'fr'}}
 function translate(lang){
  document.querySelectorAll(selector).forEach(el=>{
