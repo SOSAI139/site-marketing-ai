@@ -1,5 +1,17 @@
 document.documentElement.classList.add('js');
 
+// Add the lightweight Creative Studio to the shared navigation without changing
+// existing page markup, language controls, players, consent, or footer behavior.
+(function(){
+  const nav = document.querySelector('.site-nav');
+  if (!nav || nav.querySelector('a[href="creative-studio.html"]')) return;
+  const link = document.createElement('a');
+  link.href = 'creative-studio.html';
+  link.innerHTML = '<span class="fr-copy" lang="fr">Studio créatif</span><span class="en-copy" lang="en">Creative Studio</span>';
+  nav.append(link);
+})();
+
+
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
 if (menu && navigation) {
