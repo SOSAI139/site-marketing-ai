@@ -49,6 +49,7 @@
 .tv-ctrl button{min-width:46px;min-height:46px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;font-size:1rem}
 .tv-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
 .tv-msg{margin-top:10px;color:#ffd0e5;font-size:.92rem;min-height:1.4em}
+.tv-fallback{margin-top:8px;padding:10px 12px;border:1px solid #a8759c;border-radius:10px;background:#211a2a;color:#ffd0e5;font-size:.92rem;overflow-wrap:anywhere}.tv-fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .tv-ai{margin-top:4px;color:var(--muted);font-size:.85rem}
 .tv-tracks{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .tv-tracks summary{cursor:pointer;padding:12px 14px;font-weight:700}
@@ -110,6 +111,7 @@
           </div>
         </div>
         <p class="tv-msg" id="tv-msg" role="status" aria-live="polite"></p>
+        <p class="tv-fallback" id="tv-fallback" hidden></p>
         <p class="tv-ai" id="tv-ai"></p>
         <details class="tv-tracks" id="tv-tracks"><summary data-en="Tracklist" data-fr="Liste des titres"></summary><ol id="tv-tracklist"></ol></details>
         <div class="actions"><a class="button" id="tv-yt" href="https://www.youtube.com/watch?v=Bdy1TVvBWFU" target="_blank" rel="noopener noreferrer"><span data-en="Open on YouTube ↗" data-fr="Ouvrir sur YouTube ↗"></span></a></div>
@@ -179,6 +181,7 @@ const T={
  declined:{en:'Embedded videos are declined on this browser. Use “Open on YouTube” to watch.',fr:'Les vidéos intégrées sont refusées sur ce navigateur. Utilise « Ouvrir sur YouTube » pour regarder.'},
  apiFail:{en:'The YouTube player could not load. Use “Open on YouTube” instead.',fr:'Le lecteur YouTube n’a pas pu se charger. Utilise plutôt « Ouvrir sur YouTube ».'},
  skip:{en:'This program cannot be played here, skipping to the next one.',fr:'Ce programme ne peut pas être lu ici, passage au suivant.'},
+ fb:{en:'Could not play here — open on YouTube:',fr:'Lecture impossible ici — ouvrir sur YouTube :'},
  giveup:{en:'Nothing could be played here. Use “Open on YouTube”.',fr:'Rien n’a pu être lu ici. Utilise « Ouvrir sur YouTube ».'}
 };
 const $=id=>document.getElementById(id);
@@ -188,9 +191,23 @@ const L=v=>typeof v==='string'?v:(fr()?v.fr:v.en);
 const KEY='bk-media-choice-v2';
 const choice=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 const ytUrl=it=>it.id?'https://www.youtube.com/watch?v='+it.id:'https://www.youtube.com/playlist?list='+it.list;
+const failed=new Set();
 let cur=-1,player=null,apiP=null,itemErr=0,totalErr=0,state='idle';
 const poster=$('tv-start');
 
+function renderFallback(){
+ const box=$('tv-fallback');box.textContent='';
+ if(!failed.size){box.hidden=true;return}
+ box.hidden=false;
+ box.append(document.createTextNode(L(T.fb)+' '));
+ [...failed].forEach((i,k)=>{
+  const a=document.createElement('a');
+  a.href=ytUrl(items[i]);a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=L(items[i].title)+' ↗';
+  if(k)box.append(document.createTextNode(' · '));
+  box.append(a);
+ });
+}
 function setMsg(m){$('tv-msg').textContent=m||''}
 function setState(s){state=s;root.dataset.state=s;$('tv-badge-text').textContent=L(s==='playing'?T.onair:s==='loading'?T.loading:s==='paused'?T.paused:T.standby)}
 
@@ -238,6 +255,7 @@ function render(){
  }else det.hidden=true;
  if(!it.list)$('tv-track').textContent='';
  setState(state);
+ renderFallback();
 }
 
 function loadApi(){
@@ -263,7 +281,7 @@ function ensurePlayer(){
 function onState(e){
  const S=YT.PlayerState,it=items[cur];if(!it)return;
  if(e.data===S.PLAYING){
-  itemErr=0;totalErr=0;setMsg('');setState('playing');
+  itemErr=0;totalErr=0;setMsg('');failed.delete(cur);renderFallback();setState('playing');
   if(it.list){try{$('tv-track').textContent=player.getVideoData().title||''}catch(_){}}
  }else if(e.data===S.PAUSED){setState('paused')}
  else if(e.data===S.BUFFERING||e.data===S.UNSTARTED){if(state!=='playing'&&state!=='paused')setState('loading')}
@@ -279,7 +297,7 @@ function onErr(){
  const it=items[cur];if(!it)return;
  itemErr++;
  if(it.list&&itemErr<=3){try{player.nextVideo();return}catch(_){}}
- totalErr++;
+ totalErr++;failed.add(cur);renderFallback();
  if(totalErr>items.length){setMsg(L(T.giveup));setState('idle');poster.hidden=false;return}
  setMsg(L(T.skip));play(cur+1);
 }
