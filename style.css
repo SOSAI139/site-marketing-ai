@@ -296,3 +296,31 @@ article:has(.bk-player) h1{font-size:clamp(1.85rem,4.6vw,3.65rem)!important;line
 .bk-video-pagination .swiper-pagination-bullet-active{width:20px;border-radius:8px;background:var(--accent);opacity:1}
 .bk-video-controls button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.bk-video-swiper .swiper-wrapper{transition-duration:0ms!important}}
+
+
+/* Babe Killa editorial reading refinement — content and embeds remain unchanged */
+.bk-read article{max-width:1120px;margin-inline:auto}
+.bk-read .bk-meta{justify-content:flex-start;gap:9px;color:var(--muted);font-size:.72rem;letter-spacing:.11em}
+.bk-read .bk-meta a{color:var(--accent);text-decoration:none}
+.bk-read article>h1{max-width:19ch;margin-block:16px 20px;font-size:clamp(2.35rem,5.4vw,4.65rem);line-height:.99;letter-spacing:-.045em}
+.bk-read .bk-byline{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:24px}
+.bk-read article>.lead{max-width:760px;margin:24px 0 30px;padding-left:18px;border-left:3px solid var(--tone,var(--accent));font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.72}
+.bk-read .bk-player{margin-block:28px 36px;border-radius:18px}
+.bk-read .bk-player>div{background:#0b0a10}
+.bk-read .bk-copy{max-width:740px;margin:32px auto 42px}
+.bk-read .bk-copy h2{margin-top:2em;padding-top:.2em;font-size:clamp(1.55rem,3.2vw,2.15rem);letter-spacing:-.025em}
+.bk-read .bk-copy p,.bk-read .bk-copy li{font-size:1.04rem;line-height:1.9}
+.bk-read .bk-copy blockquote{margin:26px 0;padding:18px 22px;border-left:3px solid var(--tone,var(--accent));background:#ffffff08;border-radius:0 12px 12px 0}
+.bk-read .bk-copy figure{margin:28px 0}
+.bk-read .bk-copy figure img{display:block;width:100%;height:auto;border-radius:14px}
+.bk-read article>aside{padding-top:28px}
+.bk-read article>aside a{min-height:112px;align-content:center;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.bk-read article>aside a:hover{transform:translateY(-2px)}
+.bk-read article>aside strong{font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.15}
+@media(max-width:640px){
+ .bk-read article>h1{font-size:clamp(2.1rem,10vw,3.2rem)}
+ .bk-read article>.lead{padding-left:13px}
+ .bk-read .bk-copy{margin-block:24px 34px}
+ .bk-read .bk-copy p,.bk-read .bk-copy li{font-size:1rem;line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){.bk-read article>aside a{transition:none}.bk-read article>aside a:hover{transform:none}}
