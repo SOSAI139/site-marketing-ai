@@ -230,6 +230,7 @@ function buildList(){
  const ol=$('tv-items');ol.textContent='';
  items.forEach((it,i)=>{
   const li=document.createElement('li'),a=document.createElement('a');
+  li.dataset.kind=it.id?'mix':'album';
   a.className='tv-item';a.href=ytUrl(it);a.target='_blank';a.rel='noopener noreferrer';a.dataset.i=i;
   const th=document.createElement('span');th.className='tv-thumb';th.setAttribute('aria-hidden','true');
   {const v=it.id||it.thumb;if(v)th.dataset.vid=v}
