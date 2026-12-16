@@ -126,6 +126,42 @@ def download(filename:str,authorization:str|None=Header(default=None)):
     auth(authorization)
     return FileResponse(safe_file(filename),filename=Path(filename).name)
 
+@app.post("/api/create-video")
+def create_video(payload: dict, authorization: str | None = Header(default=None)):
+    """Create a private 1080p music video from uploaded audio and artwork using FFmpeg."""
+    import subprocess
+    auth(authorization)
+    audio=safe_file(str(payload.get("audio","")))
+    artwork=safe_file(str(payload.get("artwork","")))
+    if audio.suffix.lower() not in {".mp3",".wav",".flac",".ogg",".m4a"}:
+        raise HTTPException(400,"Unsupported audio file.")
+    if artwork.suffix.lower() not in {".png",".jpg",".jpeg",".webp"}:
+        raise HTTPException(400,"Artwork must be PNG, JPG or WEBP.")
+    title=str(payload.get("title","BABE KILLA")).strip()[:80]
+    subtitle=str(payload.get("subtitle","ON THE MIX!")).strip()[:100]
+    out_name=Path(str(payload.get("output","Babe-Killa-Video.mp4"))).name
+    if not out_name.lower().endswith(".mp4"): out_name=Path(out_name).stem+".mp4"
+    output=DATA/out_name
+    # Animated slow zoom on the still artwork, clean title overlays, 1080p H.264/AAC.
+    safe_title=title.replace("\\","\\\\").replace(":","\\:").replace("'","\\\\'").replace("%","\\\\%")
+    safe_sub=subtitle.replace("\\","\\\\").replace(":","\\:").replace("'","\\\\'").replace("%","\\\\%")
+    vf=("scale=1920:1080:force_original_aspect_ratio=increase,"
+        "crop=1920:1080,zoompan=z='min(zoom+0.00015,1.08)':d=1:s=1920x1080:fps=30,"
+        "drawtext=font='DejaVu Sans':text='"+safe_title+"':fontcolor=white:fontsize=78:"
+        "borderw=4:bordercolor=black@0.65:x=(w-text_w)/2:y=h*0.72,"
+        "drawtext=font='DejaVu Sans':text='"+safe_sub+"':fontcolor=0xFFC86B:fontsize=44:"
+        "borderw=3:bordercolor=black@0.7:x=(w-text_w)/2:y=h*0.84,format=yuv420p")
+    cmd=["ffmpeg","-y","-loop","1","-i",str(artwork),"-i",str(audio),"-vf",vf,
+         "-c:v","libx264","-preset","veryfast","-tune","stillimage","-r","30",
+         "-c:a","aac","-b:a","256k","-af","loudnorm=I=-14:TP=-1.5:LRA=11",
+         "-shortest","-movflags","+faststart",str(output)]
+    run=subprocess.run(cmd,capture_output=True,text=True,timeout=1800)
+    if run.returncode:
+        raise HTTPException(500,"FFmpeg video render failed: "+run.stderr[-1200:])
+    return {"video":output.name,"bytes":output.stat().st_size,"resolution":"1920x1080","fps":30,
+            "audio":"AAC 256 kbps, loudness normalized","private":True,
+            "download":"/api/download/"+output.name}
+
 @app.middleware("http")
 async def protect_mcp(request,call_next):
     if request.url.path.startswith("/mcp"):
