@@ -3,10 +3,20 @@ from pathlib import Path
 import numpy as np
 import librosa, soundfile as sf
 from fastmcp import FastMCP
+from fastmcp.server.auth import StaticTokenVerifier
+from starlette.responses import JSONResponse
 
 DATA = Path(os.environ.get("DJ_DATA_DIR", "./data")).resolve()
 DATA.mkdir(parents=True, exist_ok=True)
-mcp = FastMCP("Babe Killa DJ Studio")
+auth_token = os.environ.get("DJ_API_TOKEN")
+if not auth_token:
+    raise RuntimeError("DJ_API_TOKEN doit être configuré pour protéger le serveur MCP.")
+auth = StaticTokenVerifier(tokens={auth_token: {"sub": "babe-killa-owner", "client_id": "babe-killa-chatgpt"}})
+mcp = FastMCP("Babe Killa DJ Studio", auth=auth)
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health_check(request):
+    return JSONResponse({"status": "healthy", "service": "babe-killa-dj-mcp"})
 
 def safe_file(name: str) -> Path:
     p = (DATA / name).resolve()
@@ -71,4 +81,4 @@ def create_dj_blend(track_a: str, track_b: str, output_name: str="Babe-Killa-DJ-
     return {"output":out.name,"duration_seconds":round(mixed.shape[1]/sr,2),"format":"WAV 24-bit / 44.1 kHz","track_a_bpm":round(ta,2),"track_b_bpm":round(tb,2),"tempo_rate_applied":round(rate,4),"note":"Blend automatique avec time-stretch modéré et fondu equal-power. Ce n'est pas encore un mix manuel multi-cue avec scratch ou séparation de stems."}
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http",host="0.0.0.0",port=8000)
+    mcp.run(transport="http",host="0.0.0.0",port=int(os.environ.get("PORT", "8000")))
