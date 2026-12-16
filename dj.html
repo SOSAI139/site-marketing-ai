@@ -239,7 +239,8 @@ function buildList(){
   const b=document.createElement('b');b.textContent=it.art;th.append(b);
   const tx=document.createElement('span');tx.className='tv-item-text';
   const tag=document.createElement('em');tag.className='tv-item-kind';
-  tag.textContent=it.id?'DJ MIX':'ORIGINAL ALBUM';
+  tag.dataset.en=it.id?'DJ MIX':'ORIGINAL ALBUM';
+  tag.dataset.fr=it.id?'MIX DJ':'ALBUM ORIGINAL';
   const s=document.createElement('strong'),m=document.createElement('small');
   tx.append(tag,s,m);a.append(th,tx);li.append(a);ol.append(li);
   a.addEventListener('click',ev=>{
