@@ -11,10 +11,10 @@
 <meta property="og:image" content="https://i.ytimg.com/vi/Bdy1TVvBWFU/hqdefault.jpg">
 <meta name="theme-color" content="#111018">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="dj-wow.css?v=tv-wow-3">
+<link rel="stylesheet" href="dj-wow.css?v=tv-restore-4">
 <script src="site.js?v=fr-accueil-3" defer></script>
 <script src="entry-18-v2.js?v=single-consent-20261215-3" defer></script>
-<script src="dj-wow.js?v=tv-wow-3" defer></script>
+<script src="dj-wow.js?v=tv-restore-4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.babekilla.com/#publisher","name":"Babe Killa","url":"https://www.babekilla.com/","location":{"@type":"City","name":"Montréal","containedInPlace":{"@type":"AdministrativeArea","name":"Québec","containedInPlace":{"@type":"Country","name":"Canada"}}},"sameAs":["https://www.youtube.com/@BabeKilla","https://open.spotify.com/artist/1bq1qcGNuEXeE9yCw2k3Iq","https://www.tiktok.com/@babekilla.officiel","https://www.instagram.com/babek.officiel/","https://x.com/babekilla01","https://www.patreon.com/cw/BabeK001"]},{"@type":"WebSite","@id":"https://www.babekilla.com/#website","url":"https://www.babekilla.com/","name":"Babe Killa","publisher":{"@id":"https://www.babekilla.com/#publisher"},"inLanguage":["fr-CA","en-CA"]},{"@type":"CollectionPage","@id":"https://www.babekilla.com/dj.html#page","url":"https://www.babekilla.com/dj.html","name":"Babe Killa TV: Dancehall & Reggaeton DJ Mixes | Babe Killa","description":"Press play on Babe Killa TV: nonstop dancehall and reggaeton DJ mixes and Babe Killa albums from Montréal, one after the other.","inLanguage":["fr-CA","en-CA"],"isPartOf":{"@id":"https://www.babekilla.com/#website"},"publisher":{"@id":"https://www.babekilla.com/#publisher"},"alternateName":"Babe Killa TV : mix DJ dancehall et reggaeton | Babe Killa"}]}</script>
 <script>(()=>{const copy=["Babe Killa TV: Dancehall & Reggaeton DJ Mixes | Babe Killa","Babe Killa TV : mix DJ dancehall et reggaeton | Babe Killa","Press play on Babe Killa TV: nonstop dancehall and reggaeton DJ mixes and Babe Killa albums from Montréal, one after the other.","Appuie sur play sur Babe Killa TV : des mix DJ dancehall et reggaeton et des albums Babe Killa de Montréal, en continu."];function sync(){const i=document.documentElement.lang.startsWith('fr')?1:0;document.title=copy[i];for(const el of document.querySelectorAll('meta[name="description"],meta[property="og:description"]'))el.content=copy[i+2];const title=document.querySelector('meta[property="og:title"]');if(title)title.content=copy[i]}window.addEventListener('load',()=>setTimeout(sync,0));document.addEventListener('bk:language',()=>queueMicrotask(sync))})();</script>
 <style>
@@ -119,9 +119,7 @@
         <div class="actions"><a class="button" id="tv-yt" href="https://www.youtube.com/watch?v=Bdy1TVvBWFU" target="_blank" rel="noopener noreferrer"><span data-en="Open on YouTube ↗" data-fr="Ouvrir sur YouTube ↗"></span></a></div>
       </div>
       <aside class="tv-list" aria-labelledby="tv-list-title">
-        <p class="tv-list-kicker" data-en="THE CHANNEL LINEUP" data-fr="LA PROGRAMMATION">THE CHANNEL LINEUP</p>
-        <h2 id="tv-list-title" data-en="Choose your next sound" data-fr="Choisis ton prochain son"></h2>
-        <p class="tv-list-intro" data-en="Original mixes and albums, ready to play one after another." data-fr="Des mix originaux et des albums, prêts à être écoutés les uns après les autres.">Original mixes and albums, ready to play one after another.</p>
+        <h2 id="tv-list-title" data-en="Programming" data-fr="Programmation"></h2>
         <div class="tv-discovery" aria-label="Filter TV programming">
           <div class="tv-filter-tabs" role="group" aria-label="Program type">
             <button type="button" class="tv-filter is-active" data-tv-filter="all" aria-pressed="true" data-en="All" data-fr="Tout">All</button>
@@ -238,11 +236,8 @@ function buildList(){
   {const v=it.id||it.thumb;if(v)th.dataset.vid=v}
   const b=document.createElement('b');b.textContent=it.art;th.append(b);
   const tx=document.createElement('span');tx.className='tv-item-text';
-  const tag=document.createElement('em');tag.className='tv-item-kind';
-  tag.dataset.en=it.id?'DJ MIX':'ORIGINAL ALBUM';
-  tag.dataset.fr=it.id?'MIX DJ':'ALBUM ORIGINAL';
   const s=document.createElement('strong'),m=document.createElement('small');
-  tx.append(tag,s,m);a.append(th,tx);li.append(a);ol.append(li);
+  tx.append(s,m);a.append(th,tx);li.append(a);ol.append(li);
   a.addEventListener('click',ev=>{
    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
    if(choice()==='no')return;
