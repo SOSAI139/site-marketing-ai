@@ -4,9 +4,8 @@ services:
     runtime: docker
     rootDir: dj-mcp
     plan: free
-    healthCheckPath: /health
     envVars:
       - key: DJ_DATA_DIR
-        value: /data
+        value: /tmp/babe-killa-audio
       - key: DJ_API_TOKEN
         sync: false
