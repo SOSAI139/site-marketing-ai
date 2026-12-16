@@ -1,0 +1,32 @@
+/* Babe Killa TV — progressive enhancement layer (isolated from shared site styles) */
+.tv-list{
+  position:relative;
+  padding:clamp(14px,2vw,22px);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 100% 0%,#6c3d8b30,transparent 55%),
+    linear-gradient(155deg,#211a2d 0%,#15121e 72%);
+  box-shadow:0 18px 48px #0004;
+}
+@media(min-width:901px){.tv-list{position:sticky;top:18px;max-height:min(76vh,760px);overflow:auto;scrollbar-width:thin;scrollbar-color:#77618b transparent}}
+.tv-list h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:clamp(1.35rem,2vw,1.75rem)}
+.tv-list h2:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 70%,transparent)}
+.tv-search{display:grid;gap:6px;margin:0 0 14px}
+.tv-search label{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tv-search input{width:100%;min-height:46px;padding:10px 13px;border:1px solid #665774;border-radius:11px;background:#100e18;color:var(--ink);font:inherit;outline:none}
+.tv-search input::placeholder{color:#a69ab3}
+.tv-search input:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.tv-search-count{min-height:1.25em;color:var(--muted);font-size:.78rem}
+#tv-items{display:grid;gap:7px}
+#tv-items>li[hidden]{display:none!important}
+.tv-item{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:9px;border-color:#ffffff0b;background:#ffffff05;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.tv-item:hover{border-color:#ffffff28;background:#ffffff0d;transform:translateY(-1px)}
+.tv-item[aria-current=true]{border-color:var(--accent);background:linear-gradient(100deg,#e6ff731c,#a189f314);box-shadow:inset 3px 0 var(--accent)}
+.tv-thumb{border:1px solid #ffffff18;box-shadow:0 5px 14px #0004}
+.tv-item-text strong{font-size:.92rem}
+.tv-item-text small{line-height:1.35}
+.tv-empty{margin:8px 0 0;padding:12px;border:1px dashed #665774;border-radius:10px;color:var(--muted);font-size:.88rem}
+@media(max-width:900px){.tv-list{padding:16px}.tv-list ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tv-list ol{grid-template-columns:1fr}.tv-item{grid-template-columns:100px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tv-item{transition:none}.tv-item:hover{transform:none}}
