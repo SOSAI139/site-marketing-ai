@@ -83,19 +83,46 @@ document.querySelectorAll('footer .footer-nav').forEach(nav=>{
 const topics=document.querySelector('#bk-topics'),queryField=document.querySelector('#bk-search');
 if(topics&&queryField){
  const cards=[...document.querySelectorAll('.bk-tile')],buttons=[...topics.querySelectorAll('button')];
- const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const countryField=document.querySelector('#bk-country');
+ const genreField=document.querySelector('#bk-genre');
+ const discoverSearch=document.querySelector('#bk-discover-search');
+ const resultField=document.querySelector('#bk-results');
+ const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const genreTerms={
+  'hip-hop':['hip-hop','hip hop'],'r&b':['r&b','r & b','rnb'],
+  'dj':['dj culture','dj mix'],'business':['music business','music industry']
+ };
  function filter(){
- const tab=topics.querySelector('[aria-pressed=true]').dataset.tab;
- const terms=norm(queryField.value.trim()).split(/\s+/);
+ const active=topics.querySelector('[aria-pressed=true]');
+ const tab=active?active.dataset.tab:'0';
+ const terms=norm(queryField.value.trim()).split(/\s+/).filter(Boolean);
+ const country=countryField?countryField.value:'all';
+ const genre=genreField?genreField.value:'all';
+ const discoverTerms=norm(discoverSearch?discoverSearch.value.trim():'').split(/\s+/).filter(Boolean);
  let count=0;
  for(const card of cards){
- card.hidden=(tab!=='0'&&card.dataset.topic!==tab)||!terms.every(word=>norm(card.textContent).includes(word));
- if(!card.hidden)count++;
+  const text=norm(card.textContent);
+  const topicMatch=tab==='0'||card.dataset.topic===tab;
+  const countryMatch=country==='all'||card.dataset.country===country;
+  const genreText=norm((card.querySelector('.bk-desc small')?.textContent||'')+' '+(card.querySelector('.bk-desc h2')?.textContent||''));
+  const genreMatch=genre==='all'||(genreTerms[genre]||[genre]).some(term=>genreText.includes(norm(term)));
+  const searchMatch=terms.every(word=>text.includes(word))&&discoverTerms.every(word=>text.includes(word));
+  card.hidden=!(topicMatch&&countryMatch&&genreMatch&&searchMatch);
+  if(!card.hidden)count++;
  }
- topics.querySelector('span').textContent=count?count+(count===1?' story':' stories'):'No matches. Try All stories or clear your search.';
+ const fr=document.documentElement.lang.toLowerCase().startsWith('fr');
+ const message=count?(fr?count+(count===1?' article trouvé':' articles trouvés'):count+(count===1?' article found':' articles found')):(fr?'Aucun article ne correspond à ces filtres. Essaie un autre pays, genre ou mot-clé.':'No articles match these filters. Try another country, genre or keyword.');
+ const topicStatus=topics.querySelector('span');
+ if(topicStatus)topicStatus.textContent=count?(fr?count+(count===1?' article':' articles'):count+(count===1?' story':' stories')):(fr?'Aucun résultat':'No matches');
+ if(resultField)resultField.textContent=message;
  }
- buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});
- queryField.oninput=filter;topics.hidden=queryField.hidden=false;filter();
+ buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()}));
+ queryField.addEventListener('input',filter);
+ countryField?.addEventListener('change',filter);
+ genreField?.addEventListener('change',filter);
+ discoverSearch?.addEventListener('input',filter);
+ document.addEventListener('bk:language',filter);
+ topics.hidden=false;queryField.hidden=false;filter();
 }
 
 
