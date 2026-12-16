@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: babe-killa-dj-mcp
+    runtime: docker
+    rootDir: dj-mcp
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DJ_DATA_DIR
+        value: /data
+      - key: DJ_API_TOKEN
+        sync: false
