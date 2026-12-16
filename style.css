@@ -287,7 +287,9 @@ article:has(.bk-player) h1{font-size:clamp(1.85rem,4.6vw,3.65rem)!important;line
 .bk-video-swiper:not(.bk-swiper-ready) .swiper-slide{width:auto}
 .bk-video-swiper.bk-swiper-ready .swiper-slide{height:auto}
 .bk-video-swiper .card{height:100%;min-width:0}
-.bk-video-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.bk-video-controls{display:none;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.bk-video-swiper.bk-swiper-ready .bk-video-controls{display:flex}
+/*align-items:center;justify-content:center;gap:16px;margin-top:18px}
 .bk-video-controls button{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font-size:1.5rem;cursor:pointer}
 .bk-video-controls button:hover{border-color:var(--accent);color:var(--accent)}
 .bk-video-pagination{display:flex;align-items:center;justify-content:center;gap:8px;min-width:60px}
