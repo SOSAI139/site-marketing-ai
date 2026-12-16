@@ -40,28 +40,70 @@ def analyze_track(filename:str)->dict:
     return {"filename":p.name,"duration_seconds":round(len(y)/sr,2),"bpm_estimate":round(tempo,2),"probable_key":keys[int(np.argmax(np.mean(chroma,axis=1)))],"beat_times_seconds":[round(float(x),3) for x in beats[:300]],"energy_by_30s":sections,"note":"Tempo and key are estimates; beatgrid and key should be audition-checked."}
 
 @mcp.tool()
-def create_dj_blend(track_a:str,track_b:str,output_name:str="Babe-Killa-DJ-Blend.wav",crossfade_seconds:float=12.0,sync_tempo:bool=True)->dict:
-    """Create a two-track tempo-adjusted blend and export a 24-bit WAV master."""
+def create_dj_blend(track_a:str,track_b:str,output_name:str="Babe-Killa-Kompa-DJ-Mix.wav",transition_bars:int=16,sync_tempo:bool=True,normalize_loudness:bool=True)->dict:
+    """Build a phrase-length DJ transition: tempo match, beat-aware cut, low-frequency EQ handoff, loudness-managed WAV and MP3 exports."""
+    import subprocess
+    from scipy.signal import butter, sosfiltfilt
+    import pyloudnorm as pyln
     a=safe_file(track_a); b=safe_file(track_b)
-    ya,sr=librosa.load(str(a),sr=44100,mono=False); yb,_=librosa.load(str(b),sr=44100,mono=False)
+    ya,sr=librosa.load(str(a),sr=44100,mono=False)
+    yb,_=librosa.load(str(b),sr=44100,mono=False)
     if ya.ndim==1: ya=np.vstack([ya,ya])
     if yb.ndim==1: yb=np.vstack([yb,yb])
-    def gettempo(y):
-        t,_=librosa.beat.beat_track(y=np.mean(y,axis=0),sr=sr); return float(np.asarray(t).reshape(-1)[0])
-    ta,tb=gettempo(ya),gettempo(yb); rate=1.0
+    def tempo_and_beats(y):
+        mono=np.mean(y,axis=0)
+        tempo,beats=librosa.beat.beat_track(y=mono,sr=sr,units="time")
+        return float(np.asarray(tempo).reshape(-1)[0]),np.asarray(beats)
+    ta,ba=tempo_and_beats(ya); tb,bb=tempo_and_beats(yb)
+    rate=1.0
     if sync_tempo and ta>0 and tb>0:
-        rate=ta/tb
-        if not .88<=rate<=1.14: raise ValueError(f"Tempo difference too large ({rate:.3f}x); blend stopped to avoid excessive stretching.")
-        yb=librosa.effects.time_stretch(yb,rate=rate)
-    n=min(int(crossfade_seconds*sr),ya.shape[1],yb.shape[1])
-    if n<sr: raise ValueError("Tracks too short for requested crossfade.")
-    theta=np.linspace(0,np.pi/2,n); mixed=np.concatenate([ya[:,:-n],ya[:,-n:]*np.cos(theta)+yb[:,:n]*np.sin(theta),yb[:,n:]],axis=1)
-    peak=np.max(np.abs(mixed))
+        # Keep changes musical and modest; refuse extreme tempo shifts.
+        candidates=[tb/2,tb,tb*2]
+        target=min(candidates,key=lambda x:abs(x-ta))
+        rate=target/ta
+        if not .90<=rate<=1.10:
+            raise ValueError(f"Tempo mismatch too large for a clean blend ({ta:.1f} vs {tb:.1f} BPM). Choose another track pair.")
+        if abs(rate-1)>0.002:
+            yb=librosa.effects.time_stretch(yb,rate=rate)
+    # Use a 16/32-bar musical phrase rather than an arbitrary short fade.
+    bpm=max(ta,1.0)
+    bars=max(8,min(int(transition_bars),32))
+    fade_seconds=bars*4*60/bpm
+    n=min(int(fade_seconds*sr),ya.shape[1],yb.shape[1])
+    if n<sr*8: raise ValueError("Not enough audio for a phrase-length transition.")
+    # Start B on its first detected downbeat; align transition at A's final phrase.
+    b_start=int(bb[0]*sr) if len(bb) else 0
+    if b_start>0 and b_start+n<yb.shape[1]: yb=yb[:,b_start:]
+    n=min(n,ya.shape[1],yb.shape[1])
+    # EQ handoff: gradually remove bass from A and introduce B's bass.
+    low_sos=butter(4,150,fs=sr,btype="lowpass",output="sos")
+    high_sos=butter(4,150,fs=sr,btype="highpass",output="sos")
+    a_tail=ya[:,-n:]; b_head=yb[:,:n]
+    a_low=sosfiltfilt(low_sos,a_tail,axis=1); a_high=sosfiltfilt(high_sos,a_tail,axis=1)
+    b_low=sosfiltfilt(low_sos,b_head,axis=1); b_high=sosfiltfilt(high_sos,b_head,axis=1)
+    t=np.linspace(0,1,n)
+    # Smooth constant-power blend, with a deliberate bass swap across the middle.
+    a_gain=np.cos(t*np.pi/2); b_gain=np.sin(t*np.pi/2)
+    bass_a=np.clip(1-t*1.35,0,1); bass_b=np.clip((t-.25)*1.35,0,1)
+    transition=(a_high*a_gain+a_low*bass_a[None,:]*a_gain+
+                b_high*b_gain+b_low*bass_b[None,:]*b_gain)
+    mixed=np.concatenate([ya[:,:-n],transition,yb[:,n:]],axis=1)
+    peak=float(np.max(np.abs(mixed)))
     if peak>.98: mixed*=.98/peak
+    if normalize_loudness:
+        meter=pyln.Meter(sr)
+        loudness=meter.integrated_loudness(mixed.T)
+        if np.isfinite(loudness):
+            mixed=pyln.normalize.loudness(mixed.T,loudness,-14.0).T
+            mixed=np.clip(mixed,-.98,.98)
     name=Path(output_name).name
-    if not name.lower().endswith(".wav"): name+=".wav"
-    sf.write(str(DATA/name),mixed.T,sr,subtype="PCM_24")
-    return {"output":name,"duration_seconds":round(mixed.shape[1]/sr,2),"format":"WAV 24-bit / 44.1 kHz","track_a_bpm":round(ta,2),"track_b_bpm":round(tb,2),"tempo_rate_applied":round(rate,4),"note":"Automatic tempo-adjusted equal-power blend; no manual beatgrid, scratch or stem separation."}
+    if not name.lower().endswith(".wav"): name=Path(name).stem+".wav"
+    wav=DATA/name
+    sf.write(str(wav),mixed.T,sr,subtype="PCM_24")
+    mp3=DATA/(Path(name).stem+".mp3")
+    encoded=subprocess.run(["ffmpeg","-y","-i",str(wav),"-codec:a","libmp3lame","-b:a","320k",str(mp3)],capture_output=True,text=True)
+    if encoded.returncode!=0: raise RuntimeError("WAV created, but MP3 encoding failed: "+encoded.stderr[-500:])
+    return {"wav_output":wav.name,"mp3_output":mp3.name,"duration_seconds":round(mixed.shape[1]/sr,2),"format":"WAV 24-bit master + MP3 320 kbps","track_a_bpm":round(ta,2),"track_b_bpm":round(tb,2),"tempo_rate_applied":round(rate,4),"transition_bars":bars,"transition_seconds":round(n/sr,2),"processing":["tempo matching with safe limits","phrase-length transition","150 Hz bass EQ handoff","-14 LUFS loudness normalization","MP3 320 kbps export"],"note":"Automated DJ-style blend. Listen-check beat alignment, phrasing and harmonic compatibility before publishing."}
 
 app=FastAPI(title="Babe Killa DJ Audio Engine")
 @app.get("/health")
