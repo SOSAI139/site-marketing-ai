@@ -1,5 +1,14 @@
 document.documentElement.classList.add('js');
 
+// Babe Killa Creative Studio navigation entry.
+(function(){
+ const nav=document.querySelector('.site-nav');
+ if(!nav||nav.querySelector('a[href="creative-studio.html"]'))return;
+ const a=document.createElement('a');a.href='creative-studio.html';
+ a.innerHTML='<span class="fr-copy" lang="fr">Studio créatif</span><span class="en-copy" lang="en">Creative Studio</span>';
+ nav.append(a);
+})();
+
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
 if (menu && navigation) {
