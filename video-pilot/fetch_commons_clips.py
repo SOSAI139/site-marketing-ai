@@ -28,7 +28,7 @@ def clean(value):
     return re.sub(r"<[^>]*>", "", html.unescape(value or "")).strip()
 
 def candidates(query):
-    data = api({"generator": "search", "gsrsearch": query + " filetype:video",
+    data = api({"generator": "search", "gsrsearch": 'intitle:"' + query + '" filetype:video',
                 "gsrnamespace": 6, "gsrlimit": 35, "prop": "imageinfo",
                 "iiprop": "url|size|extmetadata", "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|AttributionRequired|UsageTerms"})
     for page in data.get("query", {}).get("pages", {}).values():
@@ -56,6 +56,9 @@ def main():
         if len(manifest) == 5:
             break
         for title, info in candidates(term):
+            # Search relevance is mandatory: do not accept unrelated historical films.
+            if not any(word in title.casefold() for word in term.casefold().split() if len(word) > 4):
+                continue
             if len(manifest) == 5:
                 break
             url = info.get("url", "")
