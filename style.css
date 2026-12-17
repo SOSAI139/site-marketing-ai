@@ -499,3 +499,11 @@ body>nav:not(.menu)>a,.site-header .site-nav>a{display:inline-flex!important;fle
 .site-header>.wrap>.bk-global-language{grid-area:language!important;display:flex!important;position:static!important;justify-self:end!important;align-self:center!important;margin:0!important;padding:0!important;gap:4px!important;white-space:nowrap!important;z-index:2!important}
 .site-header>.wrap>.header-listen{grid-area:listen!important;justify-self:end!important;margin:0!important}
 @media(max-width:700px){.site-header>.wrap{grid-template-columns:minmax(0,1fr) auto auto!important;column-gap:6px!important;padding:7px 6px 0!important}.site-header>.wrap>.logo{font-size:clamp(18px,5vw,27px)!important}.site-header>.wrap>.bk-global-language button{font-size:12px!important;padding:4px 5px!important}.site-header>.wrap>.header-listen{font-size:10px!important;padding:5px!important;min-height:0!important}}
+
+/* Keep FR/EN beside the header tools, exactly like the homepage */
+.site-header>.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"logo language listen" "nav nav nav"!important;align-items:center!important}
+.site-header>.wrap>.bk-global-language{grid-area:language!important;justify-self:end!important;align-self:center!important;position:static!important;margin:0!important;display:flex!important;align-items:center!important;gap:4px!important;padding:0!important}
+.site-header>.wrap>.bk-global-language button{background:none!important;border:0!important;border-radius:0!important;color:#fff!important;font:400 18px Arial,Helvetica,sans-serif!important;padding:0 3px!important}
+.site-header>.wrap>.bk-global-language button[aria-pressed="false"]{color:#aaa!important}
+.site-header>.wrap>.bk-global-language button+button:before{content:"|";color:#ddd;margin-right:7px}
+@media(max-width:700px){.site-header>.wrap>.bk-global-language button{font-size:13px!important;padding:0 2px!important}.site-header>.wrap>.bk-global-language button+button:before{margin-right:4px}}
