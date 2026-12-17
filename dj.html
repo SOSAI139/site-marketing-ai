@@ -71,10 +71,10 @@
 .tv-item-text strong{font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}
 .tv-item-text small{color:var(--muted);font-size:.78rem}
 </style>
-</head>
+<link rel="stylesheet" href="shared-header.css?v=20261216-7"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap"><a class="logo" href="index.html" aria-label="Babe Killa Magazine">BABE<span>KILLA</span><small>MAGAZINE</small></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Navigation principale"><a href="blog.html">ACTUALITÉS</a><a href="music.html">MUSIQUE</a><a href="artistes.html">ARTISTES</a><a href="dj.html" aria-current="page">TV</a></nav><a class="button header-listen" href="https://open.spotify.com/artist/1bq1qcGNuEXeE9yCw2k3Iq">Spotify</a></div></header>
+<div class="bk-shared-shell"><header class="bk-shared-top"><button class="bk-shared-hamb" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><a href="index.html" class="bk-shared-brand">BABE<b>KILLA</b><small>MAGAZINE</small></a><div class="bk-shared-tools"><span><button type="button" class="bk-shared-lang" data-lang="fr">FR</button> | <button type="button" class="bk-shared-lang" data-lang="en">EN</button></span><button class="bk-shared-search" type="button" aria-label="Rechercher">⌕</button></div></header><form class="bk-shared-search-panel" action="blog.html" hidden><label>Rechercher <input name="q" type="search" placeholder="Artistes, dancehall, kompa…"></label><button type="submit">Chercher</button></form><div class="bk-shared-menu" hidden><a href="index.html">Accueil</a><a href="blog.html">Actualités</a><a href="dj.html">Babe Killa TV</a><a href="blog.html">Blog</a></div><nav class="bk-shared-nav" aria-label="Navigation principale"><a href="blog.html">ACTUALITÉS</a><a href="music.html">MUSIQUE</a><a href="artistes.html">ARTISTES</a><a href="dj.html">TV</a></nav></div>
 <main id="main" class="wrap"><header class="page-head" id="dancehall"><p class="kicker">Babe Killa Magazine</p><h1 style="font-size:clamp(3rem,10vw,7.2rem)">Babe Killa TV</h1><p class="lead" id="tv-lead"></p></header>
 
   <section class="slice" id="youtube-mixes" aria-label="Babe Killa DJ sets on YouTube">
@@ -350,5 +350,5 @@ document.addEventListener('bk:language',render);
 window.addEventListener('load',()=>setTimeout(render,0));
 })();
 </script>
-</body>
+<script src="shared-header.js?v=20261216-7" defer></script></body>
 </html>
