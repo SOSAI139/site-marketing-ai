@@ -4,6 +4,7 @@ on:
     branches: [feature/babe-killa-video-pilot-free]
     paths:
       - .github/workflows/babe-killa-media-pilot.yml
+      - video-pilot/fetch_commons_clips.py
   workflow_dispatch:
 jobs:
   fetch-media:
