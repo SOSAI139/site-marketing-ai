@@ -436,3 +436,17 @@ input,textarea,select{background-color:#161a1f;color:#fff;border-color:#4a4d53}
 .bk-news input,.bk-news select,.bk-news input[type=search]{background:#15191e!important;border-color:#383b41!important}
 .editorial .meta,.editorial small{color:#f00018!important}
 .bk-read .bk-player,.bk-read .bk-copy blockquote{background:#11161b!important}
+
+
+/* Accessible high-contrast vinyl: clearly visible on dark cards */
+.bk-art i,.bk-read .bk-play:before,.bk-news .bk-tile[data-country] .bk-art i{
+ background:radial-gradient(circle at 50% 50%,#f00018 0 5%,#e5e7eb 5.5% 7%,#343b45 7.5% 17%,transparent 17.5%),
+ repeating-radial-gradient(circle at 50% 50%,#dce1e933 0 1px,transparent 1px 5px),
+ conic-gradient(from 30deg,#3c4653,#aab4c2 32deg,#252c35 68deg,#707d8d 105deg,#242b34 160deg,#9ba8b8 210deg,#222831 275deg,#a0aab8 322deg,#3c4653)!important;
+ border:2px solid #c6cdd7!important;
+ box-shadow:0 0 0 3px #090b0e,0 7px 24px #000b,0 0 24px #ffffff38!important;
+ z-index:0;
+}
+.bk-art b,.bk-art span{z-index:2}
+.bk-art i{filter:brightness(1.18) contrast(1.12)}
+.bk-art:hover i{filter:brightness(1.35) contrast(1.1)}
