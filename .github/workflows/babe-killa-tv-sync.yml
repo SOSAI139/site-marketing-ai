@@ -1,0 +1,90 @@
+name: Sync Babe Killa TV uploads
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: babe-killa-tv-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video metadata reader
+        run: python -m pip install --disable-pip-version-check yt-dlp
+      - name: Read channel uploads and refresh TV data
+        env:
+          CHANNEL_ID: UCse2v5YduBncqIVUIEso7lA
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, urllib.request, xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("tv-videos.json")
+          try:
+              existing = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(existing, list):
+                  existing = []
+          except Exception:
+              existing = []
+          known = {item.get("id") for item in existing if isinstance(item, dict)}
+          channel = os.environ["CHANNEL_ID"]
+          url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel}"
+          request = urllib.request.Request(url, headers={"User-Agent": "BabeKillaTV/1.0"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              root = ET.fromstring(response.read())
+          ns = {"yt": "http://www.youtube.com/xml/schemas/2015", "atom": "http://www.w3.org/2005/Atom"}
+          additions = []
+          for entry in root.findall("atom:entry", ns):
+              video_id = entry.findtext("yt:videoId", default="", namespaces=ns)
+              if not video_id or video_id in known:
+                  continue
+              command = ["yt-dlp", "--dump-single-json", "--skip-download", "--no-warnings", "--no-playlist", f"https://www.youtube.com/watch?v={video_id}"]
+              try:
+                  raw = subprocess.run(command, check=True, capture_output=True, text=True, timeout=90).stdout
+                  info = json.loads(raw)
+              except Exception as exc:
+                  print(f"Skipping {video_id}: metadata unavailable ({exc})")
+                  continue
+              duration = info.get("duration")
+              live_status = info.get("live_status")
+              # YouTube Shorts are at most three minutes; omit them and all live streams.
+              if not isinstance(duration, (int, float)) or duration <= 180 or live_status != "not_live":
+                  print(f"Skipping non-long-form or live upload: {video_id}")
+                  continue
+              published = info.get("upload_date")
+              if published and len(published) == 8:
+                  published = f"{published[:4]}-{published[4:6]}-{published[6:8]}T00:00:00Z"
+              else:
+                  published = datetime.now(timezone.utc).isoformat()
+              additions.append({
+                  "id": video_id,
+                  "title": info.get("title") or entry.findtext("atom:title", default="Babe Killa video", namespaces=ns),
+                  "publishedAt": published,
+                  "duration": int(duration),
+                  "live_status": live_status
+              })
+          additions.sort(key=lambda item: item["publishedAt"], reverse=True)
+          merged = additions + [item for item in existing if item.get("id") not in {v["id"] for v in additions}]
+          merged.sort(key=lambda item: item.get("publishedAt", ""), reverse=True)
+          path.write_text(json.dumps(merged[:100], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Added {len(additions)} eligible long-form videos; {min(len(merged),100)} stored.")
+          PY
+      - name: Commit TV data when changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tv-videos.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: sync Babe Killa TV uploads [skip ci]'
+            git push
+          else
+            echo 'No new eligible uploads.'
+          fi
