@@ -427,3 +427,12 @@ a:hover,.footer-nav a:hover,.site-nav a:hover,.bk-meta a:hover{color:#ff3047}
 .bk-video-pagination .swiper-pagination-bullet-active{background:#f00018}
 input,textarea,select{background-color:#161a1f;color:#fff;border-color:#4a4d53}
 :focus-visible{outline-color:#f00018}
+
+
+/* Remove remaining violet backgrounds from editorial cards */
+.card,.card-body,.card .cover,.bk-grid article,.bk-grid .bk-art,.bk-news article,.bk-news .bk-card,.bk-news .bk-card-body,.featured-video,.join,.editorial,.editorial-card,.bk-read article>aside a{background:#11161b!important;background-color:#11161b!important;border-color:#383b41!important}
+.card .cover,.bk-grid .bk-art:not(.bk-art-photo),.editorial .cover{background-image:linear-gradient(145deg,#252a30,#11161b)!important}
+.bk-grid .bk-art.bk-art-photo{background-image:linear-gradient(180deg,#08090b08 30%,#08090bc9 100%),var(--cover)!important}
+.bk-news input,.bk-news select,.bk-news input[type=search]{background:#15191e!important;border-color:#383b41!important}
+.editorial .meta,.editorial small{color:#f00018!important}
+.bk-read .bk-player,.bk-read .bk-copy blockquote{background:#11161b!important}
