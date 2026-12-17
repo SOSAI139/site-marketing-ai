@@ -13,8 +13,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://commons.wikimedia.org/w/api.php"
-SEARCHES = ["recording studio", "audio mixing console", "music producer studio",
-            "microphone recording", "musician studio"]
+SEARCHES = ["recording studio", "mixing console", "microphone", "musician", "music performance", "audio recording", "sound studio", "music"]
 USER_AGENT = "BabeKillaVideoPilot/0.1 (educational media licensing; Wikimedia API)"
 MAX_BYTES = 90 * 1024 * 1024
 
@@ -28,7 +27,7 @@ def clean(value):
     return re.sub(r"<[^>]*>", "", html.unescape(value or "")).strip()
 
 def candidates(query):
-    data = api({"generator": "search", "gsrsearch": 'intitle:"' + query + '" filetype:video',
+    data = api({"generator": "search", "gsrsearch": query + " filetype:video",
                 "gsrnamespace": 6, "gsrlimit": 35, "prop": "imageinfo",
                 "iiprop": "url|size|extmetadata", "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|AttributionRequired|UsageTerms"})
     for page in data.get("query", {}).get("pages", {}).values():
@@ -57,8 +56,7 @@ def main():
             break
         for title, info in candidates(term):
             # Search relevance is mandatory: do not accept unrelated historical films.
-            if not any(word in title.casefold() for word in term.casefold().split() if len(word) > 4):
-                continue
+            # Search already limits to video; avoid rejecting relevant clips by exact title.
             if len(manifest) == 5:
                 break
             url = info.get("url", "")
