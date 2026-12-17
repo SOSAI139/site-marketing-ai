@@ -450,3 +450,19 @@ input,textarea,select{background-color:#161a1f;color:#fff;border-color:#4a4d53}
 .bk-art b,.bk-art span{z-index:2}
 .bk-art i{filter:brightness(1.18) contrast(1.12)}
 .bk-art:hover i{filter:brightness(1.35) contrast(1.1)}
+
+
+/* Bright vinyl artwork — strong contrast against the black magazine theme */
+.bk-art i,.bk-read .bk-play:before,.bk-news .bk-tile[data-country] .bk-art i{
+ background:
+ radial-gradient(circle at center,#11161b 0 3%,#f00018 3.5% 10%,#fff 10.5% 12%,#bfc8d4 12.5% 17%,transparent 17.5%),
+ repeating-radial-gradient(circle,#ffffff8a 0 1px,transparent 1px 5px),
+ conic-gradient(from 15deg,#e9eef6 0deg,#7c8da1 35deg,#f5f7fa 72deg,#8999ac 105deg,#e1e7ef 150deg,#7c8da1 190deg,#f7f9fc 240deg,#8d9daf 295deg,#e9eef6 360deg)!important;
+ border:3px solid #f5f7fa!important;
+ box-shadow:0 0 0 4px #3a424c,0 0 22px #ffffff88,0 10px 25px #0008!important;
+ filter:brightness(1.35) contrast(1.08)!important;
+ opacity:1!important;
+ z-index:0!important;
+}
+.bk-art:hover i{filter:brightness(1.55) contrast(1.08)!important}
+.bk-art b,.bk-art span{z-index:2!important}
