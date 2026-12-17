@@ -518,3 +518,7 @@ body>nav:not(.menu)>a,.site-header .site-nav>a{display:inline-flex!important;fle
 .site-header .site-nav{grid-area:nav!important;justify-self:stretch!important;width:calc(100% + 7vw)!important;margin:0 -3.5vw!important;border-top:1px solid #34383e!important;border-bottom:1px solid #4a4a4a!important;background:#090c10!important}
 .site-header .header-listen{display:none!important}
 @media(max-width:700px){.site-header>.wrap{padding:0 3%!important}.site-header .logo{font-size:clamp(21px,5vw,32px)!important;letter-spacing:-1px!important}.site-header .logo small{font-size:9px!important;letter-spacing:3px!important}.site-header .site-nav{width:calc(100% + 6vw)!important;margin:0 -3vw!important}}
+
+/* Keep country and genre dropdown options readable on dark backgrounds. */
+.bk-news .bk-discover-filters select,
+.bk-news .bk-discover-filters select option{background-color:#100e18;color:#fff;color-scheme:dark}
