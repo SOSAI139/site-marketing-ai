@@ -48,3 +48,9 @@
 .tv-empty{line-height:1.55}
 @media(max-width:560px){.tv-filter-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tv-filter{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.tv-filter{transition:none}}
+
+
+/* Match homepage magazine black/red palette */
+.tv-list{background:linear-gradient(155deg,#161a20,#090b0e 75%)!important;border-color:#383b41!important}
+.tv-list,.tv-list h2,.tv-list h3{color:#fff}
+.tv-list button[aria-pressed=true],.tv-list .active{border-color:#f00018!important}
