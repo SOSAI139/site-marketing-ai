@@ -1,0 +1,26 @@
+name: Babe Killa free media pilot
+on:
+  push:
+    branches: [feature/babe-killa-video-pilot-free]
+    paths: [.github/workflows/babe-killa-media-pilot.yml]
+  workflow_dispatch:
+jobs:
+  fetch-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Download freely licensed Wikimedia Commons videos
+        run: python3 video-pilot/fetch_commons_clips.py --output-dir video-pilot/media
+      - name: Save clips and license manifest for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: babe-killa-commons-media
+          path: video-pilot/media/
+          retention-days: 3
+          if-no-files-found: warn
