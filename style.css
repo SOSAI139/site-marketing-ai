@@ -400,3 +400,30 @@ main.wrap{width:min(100% - 7%,1200px)}
 .poster:hover:after{background:#f02b41;color:#fff}
 .filters button[aria-pressed=true],.button.primary{background:#d7192c!important;color:#fff!important;border-color:#d7192c!important}
 @media(max-width:680px){.card-grid,.card-grid.two{grid-template-columns:1fr}.card-body{padding:16px}}
+
+
+/* 2026-12-16 — exact site-wide palette from the supplied homepage mockup */
+:root{color-scheme:dark;--bg:#090b0e;--panel:#11161b;--ink:#fff;--muted:#d0d1d4;--accent:#f00018;--line:#383b41;--purple:#f00018;--tone:#f00018;--red:#f00018}
+html{background:#090b0e}
+body,main,.bk-news,.bk-read{background-color:#090b0e;color:#fff}
+.site-header,.site-footer{background:#080a0d;color:#fff}
+.site-header .site-nav,.site-header .wrap{background:#080a0d}
+.site-header .logo span,.kicker,.section-head .kicker,.bk-meta a,.bk-news .kicker,.bk-grid .kicker{color:#f00018!important}
+h1,h2,h3,h4,.section-head h2,.page-head h1,.bk-news h1,.bk-news h2,.bk-read h1,.bk-read h2{color:#fff}
+p,.muted,.lead,.card-body p,.bk-copy p{color:#d0d1d4}
+.card,.bk-grid article,.bk-news article,.bk-read article>aside a,.join,.featured-video,.tv-list,.bk-player{background-color:#11161b!important;border-color:#383b41!important;color:#fff}
+.card-body,.bk-grid article .bk-card-body{background-color:#11161b!important}
+.card .cover,.bk-grid .bk-art:not(.bk-art-photo){background-color:#171b20!important}
+.card .cover{color:#fff}
+.button.primary,.filters button[aria-pressed=true],.bk-grid .bk-art span,.bk-grid .bk-art.bk-art-photo span{background:#e60018!important;border-color:#e60018!important;color:#fff!important}
+.button:not(.primary),.filters button,.bk-video-controls button{border-color:#555;color:#fff}
+.button:hover,.filters button:hover{border-color:#f00018}
+a:hover,.footer-nav a:hover,.site-nav a:hover,.bk-meta a:hover{color:#ff3047}
+.site-nav a[aria-current=page]{border-bottom-color:#f00018}
+.poster:after{background:#e60018;border-color:#e60018}
+.bk-grid .bk-art.bk-art-photo span{backdrop-filter:none}
+.bk-read article>.lead,.bk-read .bk-copy blockquote{border-left-color:#e60018}
+.bk-read .bk-copy blockquote{background:#15191e}
+.bk-video-pagination .swiper-pagination-bullet-active{background:#f00018}
+input,textarea,select{background-color:#161a1f;color:#fff;border-color:#4a4d53}
+:focus-visible{outline-color:#f00018}
