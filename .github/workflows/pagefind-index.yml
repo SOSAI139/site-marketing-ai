@@ -1,9 +1,10 @@
 name: Build Pagefind search index
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     paths-ignore:
       - 'pagefind/**'
+      - '.github/workflows/pagefind-index.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - name: Build index
-        run: npx --yes pagefind@1.6.0 --site . --glob '**/*.html'
+        run: npx --yes pagefind@1.4.0 --site . --glob '**/*.html' --exclude-selectors 'header,nav,footer'
       - name: Commit generated index only
         run: |
           git config user.name 'github-actions[bot]'
