@@ -507,3 +507,14 @@ body>nav:not(.menu)>a,.site-header .site-nav>a{display:inline-flex!important;fle
 .site-header>.wrap>.bk-global-language button[aria-pressed="false"]{color:#aaa!important}
 .site-header>.wrap>.bk-global-language button+button:before{content:"|";color:#ddd;margin-right:7px}
 @media(max-width:700px){.site-header>.wrap>.bk-global-language button{font-size:13px!important;padding:0 2px!important}.site-header>.wrap>.bk-global-language button+button:before{margin-right:4px}}
+
+/* Full header visual parity with homepage */
+.site-header{background:#090c10!important;border-bottom:1px solid #34383e!important}
+.site-header>.wrap{width:100%!important;max-width:none!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"logo language" "nav nav"!important;align-items:center!important;column-gap:16px!important;row-gap:0!important;padding:0 3.5%!important}
+.site-header .logo{grid-area:logo!important;justify-self:start!important;font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(27px,4vw,49px)!important;font-weight:1000!important;line-height:.8!important;letter-spacing:-2px!important;color:#fff!important}
+.site-header .logo span{color:#df1b2e!important}
+.site-header .logo small{display:block!important;text-align:right!important;font:700 15px/1 Arial,sans-serif!important;letter-spacing:5px!important;margin-top:8px!important;color:white!important}
+.site-header .bk-global-language{grid-area:language!important;justify-self:end!important;align-self:center!important;position:static!important;margin:0!important}
+.site-header .site-nav{grid-area:nav!important;justify-self:stretch!important;width:calc(100% + 7vw)!important;margin:0 -3.5vw!important;border-top:1px solid #34383e!important;border-bottom:1px solid #4a4a4a!important;background:#090c10!important}
+.site-header .header-listen{display:none!important}
+@media(max-width:700px){.site-header>.wrap{padding:0 3%!important}.site-header .logo{font-size:clamp(21px,5vw,32px)!important;letter-spacing:-1px!important}.site-header .logo small{font-size:9px!important;letter-spacing:3px!important}.site-header .site-nav{width:calc(100% + 6vw)!important;margin:0 -3vw!important}}
