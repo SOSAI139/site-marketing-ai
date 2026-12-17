@@ -379,3 +379,24 @@ main.wrap{width:min(100% - 7%,1200px)}
 .slice{margin-block:clamp(26px,4vw,55px)}
 .bk-news header h1,.page-head h1{font-size:clamp(2.3rem,5vw,4.2rem)}
 @media(max-width:700px){.site-header .logo{margin:13px 4%}.site-header .header-listen{margin-right:4%}.site-header .site-nav{min-height:45px;justify-content:flex-start!important;flex-wrap:nowrap;overflow-x:auto;gap:18px}.site-header .site-nav a{font-size:12px}.site-header .logo{font-size:clamp(1.55rem,6.5vw,2.2rem)}}
+
+
+/* Unified editorial cards — black / red / white homepage treatment */
+.card,.bk-grid article,.bk-news article,.bk-news .card,.bk-read article>aside a,.featured-video{background:#111418!important;border:1px solid #34373c!important;border-radius:8px!important;color:#fff;overflow:hidden}
+.card-grid,.bk-grid{gap:18px}
+.card img,.card .cover,.card .poster,.bk-grid .bk-art,.bk-grid article img{border-radius:7px 7px 0 0;object-fit:cover}
+.card-body,.bk-grid article .bk-card-body{background:#111418;color:#fff}
+.card-body h3,.bk-grid article h2,.bk-grid article h3,.bk-news article h2,.bk-news article h3{color:#fff}
+.card-body p,.bk-grid article p,.bk-news article p{color:#c5c7cc}
+.card .kicker,.bk-grid .kicker,.bk-news .kicker,.bk-grid article a:hover{color:#ed263a}
+.card .cover{background:linear-gradient(135deg,#262b30,#101215 72%);color:#fff}
+.card:hover,.bk-grid article:hover,.bk-news article:hover{border-color:#df2638!important}
+.card a:not(.poster),.bk-grid article a{color:inherit}
+.card a:not(.poster):hover,.bk-grid article a:hover{color:#ff3a4d}
+.bk-grid .bk-art:not(.bk-art-photo){background-color:#1a1d22;background-image:linear-gradient(135deg,#22252b,#121417)}
+.bk-grid .bk-art span,.bk-grid .bk-art.bk-art-photo span{background:#d7192c;color:#fff;border-color:#d7192c}
+.bk-grid .bk-art b{color:#fff}
+.poster:after{background:#d7192ce8;color:#fff;border-color:#d7192c}
+.poster:hover:after{background:#f02b41;color:#fff}
+.filters button[aria-pressed=true],.button.primary{background:#d7192c!important;color:#fff!important;border-color:#d7192c!important}
+@media(max-width:680px){.card-grid,.card-grid.two{grid-template-columns:1fr}.card-body{padding:16px}}
