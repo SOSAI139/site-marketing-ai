@@ -2,7 +2,8 @@ name: Babe Killa free media pilot
 on:
   push:
     branches: [feature/babe-killa-video-pilot-free]
-    paths: [.github/workflows/babe-killa-media-pilot.yml]
+    paths:
+      - .github/workflows/babe-killa-media-pilot.yml
   workflow_dispatch:
 jobs:
   fetch-media:
