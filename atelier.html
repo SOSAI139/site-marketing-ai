@@ -15,12 +15,92 @@ textarea,input[type=search],input[type=text]{width:100%}button,select{cursor:poi
 <dialog id="zoom"><form method="dialog"><button>Fermer</button></form><img id="large" alt=""></dialog>
 <section><h2>Brouillon Markdown</h2><input type="text" id="title" placeholder="Titre" aria-label="Titre"><textarea rows="4" id="body" aria-label="Texte" placeholder="Texte de l’article"></textarea>
 <label>Reprendre un brouillon .md <input type="file" id="draft" accept=".md,text/markdown"></label><p id="notice" role="status"></p><button id="save">Télécharger le brouillon</button> <small>À enregistrer avant de quitter.</small></section>
+<section><h2>Écouter une narration</h2>
+<textarea id="scriptText" rows="4" placeholder="Texte à lire" aria-label="Narration"></textarea>
+<select id="voices" aria-label="Voix locales"></select>
+<button id="speak" disabled>Écouter</button> <button id="stop">Arrêter</button>
+<p id="voiceStatus" role="status"></p></section>
+<section><h2>Suivi des collaborations</h2>
+<p>Session temporaire. Exporte tes contacts avant de fermer. Garde le fichier JSON privé, il est en clair.</p>
+<form id="crm"><input id="artist" aria-label="Nom" type="text" required maxlength="100" placeholder="Artiste, média ou partenaire">
+<input id="contact" aria-label="Coordonnées" type="text" maxlength="200" placeholder="Courriel ou profil">
+<select id="stage" aria-label="Étape"><option>À contacter</option><option>Contacté</option><option>En discussion</option><option>Confirmé</option><option>Clos</option></select>
+<label>Relance <input type="date" id="due"></label>
+<button id="savePerson">Ajouter</button><button type="reset">Annuler</button></form>
+<p><button id="backup">Exporter JSON</button> <label>Restaurer <input type="file" id="restore" accept=".json"></label></p>
+<input type="search" id="findPerson" placeholder="Rechercher un contact ou une étape" aria-label="Rechercher un contact">
+<p role="status" id="crmStatus"></p><div id="people"></div></section>
 <h2>Articles et indexation</h2><p id="stats" role="status">Lecture du blog…</p>
 <input id="query" type="search" aria-label="Recherche" placeholder="Titre, rubrique ou adresse en français, anglais ou espagnol selon les données disponibles">
 <select id="filter" aria-label="État du plan de site"><option value="">Tous les articles</option><option value="missing">Absents du sitemap</option><option value="duplicate">Liens répétés</option></select>
 <p id="count" aria-live="polite"></p><div id="results"></div>
 <script type="module">
 const el=id=>document.getElementById(id), urls=[];
+const synth=window.speechSynthesis;
+let voices=[];
+function refreshVoices(){
+ voices=(synth?.getVoices()||[]).filter(v=>v.localService).sort((a,b)=>Number(b.lang.startsWith('fr'))-Number(a.lang.startsWith('fr')));
+ el('voices').replaceChildren(...voices.map((v,i)=>new Option(v.lang+' · '+v.name,i)));
+ el('speak').disabled=!voices.length;
+ el('voiceStatus').textContent=voices.length?'Écoute locale uniquement, sans export audio.':'Aucune voix locale détectée.';
+}
+synth?.addEventListener('voiceschanged',refreshVoices);refreshVoices();
+el('stop').onclick=()=>synth?.cancel();
+el('speak').onclick=()=>{
+ const voice=voices[el('voices').value],text=el('scriptText').value.trim();
+ if(!text||!voice?.localService)return;
+ synth.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))el('voiceStatus').textContent='Lecture impossible avec cette voix.'};synth.speak(u)
+};
+const fields=['artist','contact','stage','due'],stages=Array.from(el('stage').options,o=>o.value);
+let people=[],editing=null,dirty=false;
+function checkPeople(rows){
+ if(!Array.isArray(rows)||rows.length>1000)throw Error();
+ return rows.map(r=>{
+ if(!r||!fields.every(k=>typeof r[k]==='string')||!r.artist.trim()||r.artist.length>100||r.contact.length>200||!stages.includes(r.stage))throw Error();
+ if(r.due&&(!/^\d{4}-\d\d-\d\d$/.test(r.due)||new Date(r.due).toISOString().slice(0,10)!==r.due))throw Error();
+ return Object.fromEntries(fields.map(k=>[k,r[k]]))
+ })
+}
+function renderPeople(){
+ const out=el('people');out.replaceChildren();
+ const q=el('findPerson').value.toLowerCase();
+ for(const row of [...people].sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'))){
+ if(!Object.values(row).join(' ').toLowerCase().includes(q))continue;
+ const card=document.createElement('article'),edit=document.createElement('button'),del=document.createElement('button');
+ card.style.overflowWrap='anywhere';card.textContent=[row.artist,row.contact,row.stage,row.due].filter(Boolean).join(' · ');
+ edit.textContent='Modifier';del.textContent='Retirer';
+ edit.onclick=()=>{editing=row;for(const k of fields)el(k).value=row[k];el('savePerson').textContent='Enregistrer';el('artist').focus()};
+ del.onclick=()=>{if(confirm('Retirer cette fiche ?')){people=people.filter(p=>p!==row);dirty=true;if(editing===row)el('crm').reset();renderPeople()}};
+ card.append(document.createElement('br'),edit,del);out.append(card)
+ }
+ el('crmStatus').textContent=out.childElementCount+' / '+people.length+' fiches'+(dirty?' · Modifications à exporter':'')
+}
+el('crm').onreset=()=>{editing=null;el('savePerson').textContent='Ajouter'};
+el('crm').onsubmit=e=>{
+ e.preventDefault();
+ try{
+ const [row]=checkPeople([Object.fromEntries(fields.map(k=>[k,el(k).value.trim()]))]);
+ if(editing)Object.assign(editing,row);else if(people.length<1000)people.push(row);else throw Error();
+ dirty=true;el('crm').reset();el('findPerson').value='';renderPeople()
+ }catch{el('crmStatus').textContent='Vérifie le nom et la date. Limite de 1 000 fiches.'}
+};
+el('findPerson').oninput=renderPeople;
+el('backup').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(people)],{type:'application/json'}));
+ a.download='collaborations.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;renderPeople()
+};
+el('restore').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+ if(file.size>3000000)throw Error();
+ const rows=checkPeople(JSON.parse(await file.text()));
+ if(people.length&&!confirm('Remplacer les fiches par celles du fichier ?'))return;
+ people=rows;dirty=false;el('crm').reset();el('findPerson').value='';renderPeople()
+ }catch{el('crmStatus').textContent='Fichier non valide. Fiches conservées.'}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+renderPeople();
 let ctx, graphs=[];
 function spectrum(player) {
  const button=document.createElement('button'), canvas=document.createElement('canvas');
