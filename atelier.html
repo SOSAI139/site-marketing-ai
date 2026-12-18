@@ -11,18 +11,54 @@ textarea,input[type=search],input[type=text]{width:100%}button,select{cursor:poi
 <header>BABE KILLA / DÉVELOPPEMENT</header><h1>Atelier éditorial</h1>
 <p>Les fichiers restent sur cet appareil. Aucun envoi ni suivi des visiteurs.</p>
 <section><h2>Prévisualiser les médias</h2><input id="files" aria-label="Fichiers à prévisualiser" type="file" multiple accept="audio/*,video/*,image/jpeg,image/png,image/webp">
-<div id="media"></div><div id="gallery"></div></section>
+<p>Pour afficher les fréquences, active l’analyse puis lance la lecture du fichier.</p><div id="media"></div><div id="gallery"></div></section>
 <dialog id="zoom"><form method="dialog"><button>Fermer</button></form><img id="large" alt=""></dialog>
 <section><h2>Brouillon Markdown</h2><input type="text" id="title" placeholder="Titre" aria-label="Titre"><textarea rows="4" id="body" aria-label="Texte" placeholder="Texte de l’article"></textarea>
-<button id="save">Télécharger le brouillon</button> <small>À enregistrer avant de quitter.</small></section>
+<label>Reprendre un brouillon .md <input type="file" id="draft" accept=".md,text/markdown"></label><p id="notice" role="status"></p><button id="save">Télécharger le brouillon</button> <small>À enregistrer avant de quitter.</small></section>
 <h2>Articles et indexation</h2><p id="stats" role="status">Lecture du blog…</p>
 <input id="query" type="search" aria-label="Recherche" placeholder="Titre, rubrique ou adresse en français, anglais ou espagnol selon les données disponibles">
 <select id="filter" aria-label="État du plan de site"><option value="">Tous les articles</option><option value="missing">Absents du sitemap</option><option value="duplicate">Liens répétés</option></select>
 <p id="count" aria-live="polite"></p><div id="results"></div>
 <script type="module">
 const el=id=>document.getElementById(id), urls=[];
+let ctx, graphs=[];
+function spectrum(player) {
+ const button=document.createElement('button'), canvas=document.createElement('canvas');
+ button.textContent='Analyser les fréquences';canvas.width=640;canvas.height=110;
+ canvas.style.cssText='display:block;width:100%;max-width:640px';
+ canvas.setAttribute('aria-label','Spectre audio en temps réel');
+ let frame,source,analyser,values,active=false;
+ function halt(){cancelAnimationFrame(frame)}
+ function draw(){
+  halt();
+  if(!active||player.paused||player.ended)return;
+  analyser.getByteFrequencyData(values);
+  const c=canvas.getContext('2d');c.fillStyle='#101013';c.fillRect(0,0,640,110);
+  for(let i=0;i<64;i++){
+   const h=100*Math.max(...values.subarray(i*8,i*8+8))/255;
+   c.fillStyle=i%4?'#ff3448':'#ff8490';c.fillRect(i*10,105-h,8,h);
+  }
+  frame=requestAnimationFrame(draw);
+ }
+ button.onclick=async()=>{
+  if(active){active=false;halt();canvas.style.display='none';button.textContent='Analyser les fréquences';return}
+  try{
+   ctx??=new AudioContext();await ctx.resume();
+   if(!source){
+    analyser=ctx.createAnalyser();analyser.fftSize=1024;
+    values=new Uint8Array(analyser.frequencyBinCount);
+    source=ctx.createMediaElementSource(player);source.connect(ctx.destination);source.connect(analyser);
+   }
+   active=true;canvas.style.display='block';button.textContent='Masquer le spectre';draw()
+  }catch{button.textContent='Analyse indisponible'}
+ };
+ player.addEventListener('play',draw);player.addEventListener('pause',halt);
+ graphs.push(()=>{active=false;halt();player.pause();source?.disconnect();analyser?.disconnect()});
+ canvas.style.display='none';el('media').append(button,canvas)
+}
 function local(file){const u=URL.createObjectURL(file);urls.push(u);return u}
 el('files').onchange=()=>{
+ graphs.splice(0).forEach(stop=>stop());
  for(const id of ['gallery','media']) el(id).replaceChildren();
  el('large').removeAttribute('src');
  urls.splice(0).forEach(u=>URL.revokeObjectURL(u));
@@ -33,14 +69,38 @@ el('files').onchange=()=>{
  }else if(/^(audio|video)\//.test(f.type)){
  const player=document.createElement(f.type.split('/')[0]);player.controls=true;player.preload='metadata';player.src=local(f);
  player.onerror=()=>player.after(' Format illisible dans ce navigateur.');
- el('media').append(document.createTextNode(f.name),player)
+ el('media').append(document.createTextNode(f.name),player);spectrum(player)
  }
  }
+};
+function parseDraft(raw){
+ const text=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const first=text.split('\n',1)[0];
+ return first.startsWith('# ')?[first.slice(2),text.slice(first.length).replace(/^\n\n?/,'')]:['',text];
+}
+el('draft').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ if(file.size>2000000){el('notice').textContent='Limite de 2 Mo par brouillon.';return}
+ try{
+  const [title,body]=parseDraft(await file.text());
+  if((el('title').value||el('body').value)&&!confirm('Remplacer le brouillon affiché ?'))return;
+  el('title').value=title;el('body').value=body;el('notice').textContent='Brouillon chargé localement.'
+ }catch{el('notice').textContent='Lecture du brouillon impossible.'}
 };
 el('save').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['# '+el('title').value+'\n\n'+el('body').value],{type:'text/markdown'}));a.download='babe-killa.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+function matches(haystack,word){
+ if(haystack.includes(word))return true;
+ if(word.length<5||word.length>48)return false;
+ return haystack.split(/[^\p{L}\p{N}]+/u).some(token=>{
+  if(Math.abs(token.length-word.length)>1)return false;
+  let a=token,b=word;if(a.length>b.length)[a,b]=[b,a];
+  let i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+Number(a.length===b.length))===b.slice(i+1);
+ });
+}
 async function read(path){const res=await fetch(path);if(!res.ok)throw Error(path);return res.text()}
 try{
  const [html,xml]=await Promise.all([read('blog.html'),read('sitemap.xml')]);
@@ -60,7 +120,7 @@ try{
  el('stats').textContent=all.length+' articles distincts · '+paths.size+' URL dans le sitemap · '+all.filter(r=>r.missing).length+' articles absents du sitemap. La présence dans Google reste à vérifier.';
  function show(){
  const terms=norm(el('query').value).trim().split(/\s+/),filter=el('filter').value;
- const found=all.filter(r=>terms.every(w=>r.search.includes(w))&&(!filter||(filter==='missing'?r.missing:r.copies>1)));
+ const found=all.filter(r=>terms.every(w=>matches(r.search,w))&&(!filter||(filter==='missing'?r.missing:r.copies>1)));
  el('count').textContent=found.length+' résultat(s)';
  el('results').replaceChildren(...found.map(r=>{
  const item=document.createElement('article'),link=document.createElement('a'),detail=document.createElement(r.missing?'strong':'small');
