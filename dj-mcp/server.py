@@ -127,6 +127,39 @@ def download(filename:str,authorization:str|None=Header(default=None)):
     auth(authorization)
     return FileResponse(safe_file(filename),filename=Path(filename).name)
 
+@app.get("/api/media-info/{filename}")
+def media_info(filename: str, authorization: str | None = Header(default=None)):
+    """Inspect a studio asset or rendered MP4 without transcoding it."""
+    import json
+    import subprocess
+
+    auth(authorization)
+    if Path(filename).name != filename:
+        raise HTTPException(400, "Invalid filename.")
+    try:
+        path = safe_file(filename)
+    except ValueError:
+        raise HTTPException(404, "Media file not found.") from None
+    command = [
+        "ffprobe", "-v", "error", "-protocol_whitelist", "file",
+        "-format_whitelist", "mov,mp3,wav,flac,ogg,png_pipe,jpeg_pipe,webp_pipe",
+        "-show_entries", "format=duration,size,format_name:stream=codec_type,codec_name,width,height,sample_rate,channels,avg_frame_rate",
+        "-of", "json", str(path),
+    ]
+    try:
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                check=True, timeout=12)
+        info = json.loads(result.stdout)
+    except subprocess.TimeoutExpired:
+        raise HTTPException(504, "Media inspection timed out.") from None
+    except (subprocess.CalledProcessError, ValueError):
+        raise HTTPException(422, "Unreadable or unsupported media.") from None
+    except OSError:
+        raise HTTPException(503, "Media inspection unavailable.") from None
+    if not info.get("streams"):
+        raise HTTPException(422, "No media streams found.")
+    return {"name": filename, "format": info.get("format", {}), "streams": info["streams"]}
+
 @app.post("/api/create-video")
 def create_video(payload: dict, authorization: str | None = Header(default=None)):
     """Create a private 1080p music video from uploaded audio and artwork using FFmpeg."""
