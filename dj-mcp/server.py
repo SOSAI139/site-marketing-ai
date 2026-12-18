@@ -18,7 +18,7 @@ def auth(value):
 
 def safe_file(name):
     p=(DATA/Path(name).name).resolve()
-    if DATA not in p.parents or not p.is_file(): raise ValueError("Audio file not found.")
+    if DATA not in p.parents or not p.is_file(): raise ValueError("Media file not found.")
     return p
 
 @mcp.tool()
@@ -113,8 +113,9 @@ def health(): return {"status":"ok","service":"babe-killa-dj-mcp"}
 async def upload(file:UploadFile=File(...),authorization:str|None=Header(default=None)):
     auth(authorization)
     suffix=Path(file.filename or "").suffix.lower()
-    if suffix not in {".mp3",".wav",".flac",".ogg",".m4a"}: raise HTTPException(400,"Unsupported audio format.")
+    if suffix not in {".mp3",".wav",".flac",".ogg",".m4a",".png",".jpg",".jpeg",".webp"}: raise HTTPException(400,"Unsupported media format.")
     name=Path(file.filename).name
+    if not name or name in {".",".."}: raise HTTPException(400,"Invalid filename.")
     dest=DATA/name
     data=await file.read()
     if len(data)>200*1024*1024: raise HTTPException(413,"Maximum file size is 200 MB.")
