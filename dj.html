@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://www.babekilla.com/dj.html">
 <meta property="og:title" content="Babe Killa TV: Dancehall &amp; Reggaeton DJ Mixes | Babe Killa">
 <meta property="og:description" content="Watch Babe Killa original music: dancehall, dembow, kompa, workout DJ mixes and Shorts. Like and subscribe on YouTube.">
-<meta property="og:image" content="https://www.babekilla.com/assets/bk-photo-studio.webp">
+<meta property="og:image" content="https://www.babekilla.com/assets/bk-stock-3825158.webp">
 <meta name="theme-color" content="#111018">
 <link rel="stylesheet" href="style.css?v=bk-full-header-20261216-v5">
 <link rel="stylesheet" href="dj-wow.css?v=palette-noir-rouge-20261216-3">
@@ -89,7 +89,7 @@
     <div class="tv" id="tv" data-state="idle">
       <div class="tv-stage">
         <div class="tv-screen">
-          <div id="tv-player"></div><div id="tv-external-notice" hidden style="position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:12px;text-align:center;background:#11161b;padding:28px"><strong data-en="Watch this video directly on YouTube" data-fr="Regarder cette vidéo directement sur YouTube">Regarder cette vidéo directement sur YouTube</strong><small data-en="AI-generated editorial illustration" data-fr="Illustration éditoriale générée par IA" style="text-shadow:0 1px 5px #000;color:#fff;font-size:12px">Illustration éditoriale générée par IA</small><a class="button primary" id="tv-external-link" href="https://www.youtube.com/@babekilla" target="_blank" rel="noopener noreferrer" data-en="Watch on YouTube ↗" data-fr="Voir sur YouTube ↗">Voir sur YouTube ↗</a></div>
+          <div id="tv-player"></div><div id="tv-external-notice" hidden style="position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:12px;text-align:center;background:#11161b;padding:28px"><strong data-en="Watch this video directly on YouTube" data-fr="Regarder cette vidéo directement sur YouTube">Regarder cette vidéo directement sur YouTube</strong><small data-en="Pexels licensed editorial photo" data-fr="Photo d’illustration Pexels" style="text-shadow:0 1px 5px #000;color:#fff;font-size:12px">Photo d’illustration Pexels</small><a class="button primary" id="tv-external-link" href="https://www.youtube.com/@babekilla" target="_blank" rel="noopener noreferrer" data-en="Watch on YouTube ↗" data-fr="Voir sur YouTube ↗">Voir sur YouTube ↗</a></div>
           <button type="button" class="tv-poster" id="tv-start" data-aria-en="Play Babe Killa TV" data-aria-fr="Lancer Babe Killa TV">
             <i class="tv-vinyl tv-vinyl-big" aria-hidden="true"></i>
             <span class="tv-logo">BABE KILLA<em>TV</em></span>
@@ -201,7 +201,7 @@ const queue=[...enriched,...RAW.filter(v=>v.list||!seen.has(v.id)).map(v=>({...v
 // Only specifically selected low-risk video IDs may be embedded. New uploads are links by default.
 const EMBED_OK=new Set(['Vh72-tIFwE8','fko2e61pv_4']);
 const externalOnly=it=>!it.id||!EMBED_OK.has(it.id);
-const externalArtwork=it=>{const s=(L(it.title)||'').toLowerCase();const k=/gouyad/.test(s)?'gouyad':/west.coast/.test(s)?'west-coast':/hip.hop.burn/.test(s)?'burn':/kompa|un pas/.test(s)?'kompa':/killa.night/.test(s)?'night':/escape|focus|adhd/.test(s)?'focus':/gospel/.test(s)?'gospel':/trojan/.test(s)?'trojan':/download/.test(s)?'download':/reggaeton|dembow|dale.mami|vuelta/.test(s)?'reggaeton':/hip.hop|workout|gym|trap|drill|boxing/.test(s)?'hiphop':/afro|soca/.test(s)?'afro':/reggae/.test(s)?'reggae':/dancehall|dance/.test(s)?'dancehall':it.kind==='short'?'shorts':'studio';return 'assets/bk-photo-'+k+'.webp'};
+const externalArtwork=it=>{const s=(L(it.title)||'').toLowerCase();const k=/gouyad/.test(s)?'gouyad':/west.coast/.test(s)?'west-coast':/hip.hop.burn/.test(s)?'burn':/kompa|un pas/.test(s)?'kompa':/killa.night/.test(s)?'night':/escape|focus|adhd/.test(s)?'focus':/gospel/.test(s)?'gospel':/trojan/.test(s)?'trojan':/download/.test(s)?'download':/reggaeton|dembow|dale.mami|vuelta/.test(s)?'reggaeton':/hip.hop|workout|gym|trap|drill|boxing/.test(s)?'hiphop':/afro|soca/.test(s)?'afro':/reggae/.test(s)?'reggae':/dancehall|dance/.test(s)?'dancehall':it.kind==='short'?'shorts':'studio';return 'assets/bk-stock-'+({"gouyad":"1703540","west-coast":"6455970","kompa":"7090877","burn":"14020554","night":"29261518","focus":"7241341","dancehall":"1540319","reggaeton":"6449867","hiphop":"7586656","reggae":"13070536","afro":"7285254","studio":"3825158","shorts":"6926603","gospel":"10933696","download":"12262186","trojan":"29825470"})[k]+'.webp'};
 const requested=queue.find(v=>v.id===(incomingVideo||'Vh72-tIFwE8'));
 const items=(requested?[requested,...queue.filter(v=>v!==requested)]:queue).filter(it=>it.id?/^[\w-]{11}$/.test(it.id):/^OLAK5uy_[\w-]{33}$/.test(it.list));
 const T={
@@ -251,7 +251,7 @@ function buildList(){
   li.dataset.kind=it.kind||(it.id?'video':'album');a.dataset.videoKind=li.dataset.kind;
   a.className='tv-item';a.href=ytUrl(it);a.target='_blank';a.rel='noopener noreferrer';a.dataset.i=i;a.dataset.external=String(externalOnly(it));
   const th=document.createElement('span');th.className='tv-thumb';th.setAttribute('aria-hidden','true');
-  {const v=it.id||it.thumb;if(v&&!externalOnly(it))th.dataset.vid=v;else if(externalOnly(it))th.style.backgroundImage='url('+externalArtwork(it)+')'}
+  {const v=it.id||it.thumb;th.style.backgroundImage='url('+externalArtwork(it)+')'}
   const b=document.createElement('b');b.textContent=externalOnly(it)?'YouTube ↗':it.art;th.append(b);
   const tx=document.createElement('span');tx.className='tv-item-text';
   const s=document.createElement('strong'),m=document.createElement('small');
