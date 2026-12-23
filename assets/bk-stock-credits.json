@@ -1,106 +1,166 @@
 {
   "license": "https://www.pexels.com/license/",
-  "purpose": "Editorial stock photography, not depictions of the artists discussed. Images contain no intended endorsement.",
+  "note": "Editorial illustrations. Babe Killa watermark identifies the magazine layout, not copyright ownership or endorsement by any person pictured.",
   "photos": [
     {
-      "asset": "assets/bk-stock-1540319.webp",
+      "asset": "assets/bk-magazine-dj-platines-lumieres-1540319.webp",
       "source": "https://www.pexels.com/photo/1540319/",
-      "description": "DJ controller"
+      "titleFr": "Main d’un DJ sur une platine éclairée en couleurs",
+      "titleEn": "DJ’s hand on a turntable under colored lights",
+      "descriptionFr": "Photo d’illustration : Main d’un DJ sur une platine éclairée en couleurs",
+      "descriptionEn": "Editorial photo: DJ’s hand on a turntable under colored lights"
     },
     {
-      "asset": "assets/bk-stock-1703540.webp",
+      "asset": "assets/bk-magazine-musicien-percussion-conga-1703540.webp",
       "source": "https://www.pexels.com/photo/1703540/",
-      "description": "Percussion musician"
+      "titleFr": "Musicien percussionniste jouant de la conga",
+      "titleEn": "Percussion musician playing a conga",
+      "descriptionFr": "Photo d’illustration : Musicien percussionniste jouant de la conga",
+      "descriptionEn": "Editorial photo: Percussion musician playing a conga"
     },
     {
-      "asset": "assets/bk-stock-3825158.webp",
+      "asset": "assets/bk-magazine-studio-microphone-vinyles-3825158.webp",
       "source": "https://www.pexels.com/photo/3825158/",
-      "description": "Studio microphone"
+      "titleFr": "Microphone et disques vinyles dans un studio lumineux",
+      "titleEn": "Microphone and vinyl records in a sunlit studio",
+      "descriptionFr": "Photo d’illustration : Microphone et disques vinyles dans un studio lumineux",
+      "descriptionEn": "Editorial photo: Microphone and vinyl records in a sunlit studio"
     },
     {
-      "asset": "assets/bk-stock-5118498.webp",
+      "asset": "assets/bk-magazine-collection-vinyles-5118498.webp",
       "source": "https://www.pexels.com/photo/5118498/",
-      "description": "Stacked vinyl records"
+      "titleFr": "Collection de vinyles et platine en noir et blanc",
+      "titleEn": "Vinyl records and turntable in black and white",
+      "descriptionFr": "Photo d’illustration : Collection de vinyles et platine en noir et blanc",
+      "descriptionEn": "Editorial photo: Vinyl records and turntable in black and white"
     },
     {
-      "asset": "assets/bk-stock-6449867.webp",
+      "asset": "assets/bk-magazine-percussions-congas-6449867.webp",
       "source": "https://www.pexels.com/photo/6449867/",
-      "description": "Congas from above"
+      "titleFr": "Percussionniste jouant des congas, vu du dessus",
+      "titleEn": "Overhead view of a percussionist playing congas",
+      "descriptionFr": "Photo d’illustration : Percussionniste jouant des congas, vu du dessus",
+      "descriptionEn": "Editorial photo: Overhead view of a percussionist playing congas"
     },
     {
-      "asset": "assets/bk-stock-6455970.webp",
+      "asset": "assets/bk-magazine-entrainement-halteres-6455970.webp",
       "source": "https://www.pexels.com/photo/6455970/",
-      "description": "Gym strength training"
+      "titleFr": "Homme adulte s’entraînant avec des haltères en salle",
+      "titleEn": "Adult man training with dumbbells in a gym",
+      "descriptionFr": "Photo d’illustration : Homme adulte s’entraînant avec des haltères en salle",
+      "descriptionEn": "Editorial photo: Adult man training with dumbbells in a gym"
     },
     {
-      "asset": "assets/bk-stock-6926603.webp",
+      "asset": "assets/bk-magazine-repetition-danse-adultes-6926603.webp",
       "source": "https://www.pexels.com/photo/6926603/",
-      "description": "Dance rehearsal"
+      "titleFr": "Groupe d’adultes en répétition dans un studio de danse",
+      "titleEn": "Group of adults rehearsing in a dance studio",
+      "descriptionFr": "Photo d’illustration : Groupe d’adultes en répétition dans un studio de danse",
+      "descriptionEn": "Editorial photo: Group of adults rehearsing in a dance studio"
     },
     {
-      "asset": "assets/bk-stock-7090877.webp",
+      "asset": "assets/bk-magazine-musicien-clavier-kompa-7090877.webp",
       "source": "https://www.pexels.com/photo/7090877/",
-      "description": "Keyboard musician"
+      "titleFr": "Musicien adulte jouant du clavier dans un studio",
+      "titleEn": "Adult musician playing keyboard in a studio",
+      "descriptionFr": "Photo d’illustration : Musicien adulte jouant du clavier dans un studio",
+      "descriptionEn": "Editorial photo: Adult musician playing keyboard in a studio"
     },
     {
-      "asset": "assets/bk-stock-7241341.webp",
+      "asset": "assets/bk-magazine-bureau-casque-concentration-7241341.webp",
       "source": "https://www.pexels.com/photo/7241341/",
-      "description": "Headphones and workspace"
+      "titleFr": "Casque audio, café et appareil numérique sur un bureau",
+      "titleEn": "Headphones, coffee and digital devices on a desk",
+      "descriptionFr": "Photo d’illustration : Casque audio, café et appareil numérique sur un bureau",
+      "descriptionEn": "Editorial photo: Headphones, coffee and digital devices on a desk"
     },
     {
-      "asset": "assets/bk-stock-7285254.webp",
+      "asset": "assets/bk-magazine-percussions-cabasa-7285254.webp",
       "source": "https://www.pexels.com/photo/7285254/",
-      "description": "Cabasa"
+      "titleFr": "Mains d’un musicien jouant du cabasa",
+      "titleEn": "Musician’s hands playing a cabasa",
+      "descriptionFr": "Photo d’illustration : Mains d’un musicien jouant du cabasa",
+      "descriptionEn": "Editorial photo: Musician’s hands playing a cabasa"
     },
     {
-      "asset": "assets/bk-stock-7586656.webp",
+      "asset": "assets/bk-magazine-studio-casque-microphone-7586656.webp",
       "source": "https://www.pexels.com/photo/7586656/",
-      "description": "Music studio"
+      "titleFr": "Casque, microphone et clavier dans un studio musical",
+      "titleEn": "Headphones, microphone and keyboard in a music studio",
+      "descriptionFr": "Photo d’illustration : Casque, microphone et clavier dans un studio musical",
+      "descriptionEn": "Editorial photo: Headphones, microphone and keyboard in a music studio"
     },
     {
-      "asset": "assets/bk-stock-9001997.webp",
+      "asset": "assets/bk-magazine-microphone-scene-concert-9001997.webp",
       "source": "https://www.pexels.com/photo/9001997/",
-      "description": "Stage microphone"
+      "titleFr": "Microphone au centre d’une scène éclairée",
+      "titleEn": "Microphone in the center of an illuminated stage",
+      "descriptionFr": "Photo d’illustration : Microphone au centre d’une scène éclairée",
+      "descriptionEn": "Editorial photo: Microphone in the center of an illuminated stage"
     },
     {
-      "asset": "assets/bk-stock-10933696.webp",
+      "asset": "assets/bk-magazine-clavier-piano-10933696.webp",
       "source": "https://www.pexels.com/photo/10933696/",
-      "description": "Piano keyboard"
+      "titleFr": "Touches d’un clavier de piano en studio",
+      "titleEn": "Piano keyboard keys in a studio",
+      "descriptionFr": "Photo d’illustration : Touches d’un clavier de piano en studio",
+      "descriptionEn": "Editorial photo: Piano keyboard keys in a studio"
     },
     {
-      "asset": "assets/bk-stock-12262186.webp",
+      "asset": "assets/bk-magazine-scene-console-audio-12262186.webp",
       "source": "https://www.pexels.com/photo/12262186/",
-      "description": "Stage audio mixer"
+      "titleFr": "Console audio devant une scène aux lumières roses",
+      "titleEn": "Sound mixer in front of a stage with pink lights",
+      "descriptionFr": "Photo d’illustration : Console audio devant une scène aux lumières roses",
+      "descriptionEn": "Editorial photo: Sound mixer in front of a stage with pink lights"
     },
     {
-      "asset": "assets/bk-stock-13070536.webp",
+      "asset": "assets/bk-magazine-vinyle-tourne-disque-13070536.webp",
       "source": "https://www.pexels.com/photo/13070536/",
-      "description": "Vinyl record player"
+      "titleFr": "Disque vinyle et bras de lecture d’un tourne-disque",
+      "titleEn": "Vinyl record and tonearm on a record player",
+      "descriptionFr": "Photo d’illustration : Disque vinyle et bras de lecture d’un tourne-disque",
+      "descriptionEn": "Editorial photo: Vinyl record and tonearm on a record player"
     },
     {
-      "asset": "assets/bk-stock-14020554.webp",
+      "asset": "assets/bk-magazine-entrainement-kettlebell-14020554.webp",
       "source": "https://www.pexels.com/photo/14020554/",
-      "description": "Kettlebell training"
+      "titleFr": "Femme adulte effectuant un exercice avec kettlebell en salle",
+      "titleEn": "Adult woman performing a kettlebell exercise in a gym",
+      "descriptionFr": "Photo d’illustration : Femme adulte effectuant un exercice avec kettlebell en salle",
+      "descriptionEn": "Editorial photo: Adult woman performing a kettlebell exercise in a gym"
     },
     {
-      "asset": "assets/bk-stock-16142627.webp",
+      "asset": "assets/bk-magazine-guitare-clavier-studio-16142627.webp",
       "source": "https://www.pexels.com/photo/16142627/",
-      "description": "Music room"
+      "titleFr": "Guitare et clavier dans une pièce de musique ensoleillée",
+      "titleEn": "Guitar and keyboard in a sunlit music room",
+      "descriptionFr": "Photo d’illustration : Guitare et clavier dans une pièce de musique ensoleillée",
+      "descriptionEn": "Editorial photo: Guitar and keyboard in a sunlit music room"
     },
     {
-      "asset": "assets/bk-stock-17722680.webp",
+      "asset": "assets/bk-magazine-microphone-lumieres-concert-17722680.webp",
       "source": "https://www.pexels.com/photo/17722680/",
-      "description": "Stage spotlight"
+      "titleFr": "Microphone de concert avec lumières colorées",
+      "titleEn": "Concert microphone with colorful lights",
+      "descriptionFr": "Photo d’illustration : Microphone de concert avec lumières colorées",
+      "descriptionEn": "Editorial photo: Concert microphone with colorful lights"
     },
     {
-      "asset": "assets/bk-stock-29261518.webp",
+      "asset": "assets/bk-magazine-scene-eclairage-musical-29261518.webp",
       "source": "https://www.pexels.com/photo/29261518/",
-      "description": "Concert lighting"
+      "titleFr": "Équipement scénique et éclairage violet de concert",
+      "titleEn": "Stage sound equipment and purple concert lighting",
+      "descriptionFr": "Photo d’illustration : Équipement scénique et éclairage violet de concert",
+      "descriptionEn": "Editorial photo: Stage sound equipment and purple concert lighting"
     },
     {
-      "asset": "assets/bk-stock-29825470.webp",
+      "asset": "assets/bk-magazine-dj-table-mixage-29825470.webp",
       "source": "https://www.pexels.com/photo/29825470/",
-      "description": "DJ turntable"
+      "titleFr": "Mains d’un DJ aux commandes d’une table de mixage",
+      "titleEn": "DJ’s hands working a mixing console",
+      "descriptionFr": "Photo d’illustration : Mains d’un DJ aux commandes d’une table de mixage",
+      "descriptionEn": "Editorial photo: DJ’s hands working a mixing console"
     }
   ]
 }
