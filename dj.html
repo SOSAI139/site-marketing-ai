@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://www.babekilla.com/dj.html">
 <meta property="og:title" content="Babe Killa TV: Dancehall &amp; Reggaeton DJ Mixes | Babe Killa">
 <meta property="og:description" content="Watch Babe Killa original music: dancehall, dembow, kompa, workout DJ mixes and Shorts. Like and subscribe on YouTube.">
-<meta property="og:image" content="https://i.ytimg.com/vi/Bdy1TVvBWFU/hqdefault.jpg">
+<meta property="og:image" content="https://www.babekilla.com/assets/bk-art-studio.svg">
 <meta name="theme-color" content="#111018">
 <link rel="stylesheet" href="style.css?v=bk-full-header-20261216-v5">
 <link rel="stylesheet" href="dj-wow.css?v=palette-noir-rouge-20261216-3">
@@ -72,7 +72,7 @@
 .tv-item-text small{color:var(--muted);font-size:.78rem}
 .tv-convert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;background:linear-gradient(120deg,#201219,#39131d 60%,#111018);border:1px solid #743447;border-radius:18px;padding:clamp(16px,3vw,32px);margin:0 auto 24px;color:#fff}.tv-convert h2{font-size:clamp(1.35rem,3.5vw,2.3rem);margin:.2rem 0 .5rem;line-height:1.15}.tv-convert p{color:#e9d9df;margin:0;max-width:65ch}.tv-convert .tv-kicker{color:#ffb3bb;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}.tv-convert-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tv-convert-actions a,.tv-engagement a{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:12px 18px;min-height:46px;border-radius:10px;font-weight:800;text-decoration:none}.tv-convert-actions .tv-subscribe,.tv-engagement .tv-subscribe{background:#d71932;color:white;border:1px solid #ff5c68}.tv-convert-actions .tv-browse,.tv-engagement .tv-like{background:#ffffff13;color:white;border:1px solid #80545c}.tv-convert-actions a:hover,.tv-engagement a:hover{filter:brightness(1.22)}.tv-engagement{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.tv-engagement a[hidden]{display:none}.tv-engagement-note{color:var(--muted);font-size:.84rem;margin:.6rem 0 0}.tv-list ol{max-height:660px;overflow-y:auto;scrollbar-color:#b24f57 transparent}.tv-filter-tabs{flex-wrap:wrap}.tv[data-kind="short"] .tv-screen{aspect-ratio:9/16;max-height:680px;width:min(100%,420px);margin-inline:auto}.tv-item[data-video-kind="short"] .tv-thumb{background-size:contain;background-repeat:no-repeat}.tv-channel-links{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;margin:12px 0}.tv-channel-links a{color:var(--accent)}@media(max-width:900px){.tv-convert{grid-template-columns:1fr}.tv-list ol{max-height:500px}.tv-convert-actions a{flex:1 1 160px}.tv-screen{max-height:70vh}.tv-engagement a{flex:1 1 165px}}
 </style>
-<link rel="stylesheet" href="shared-header.css?v=20261216-7"><style>#tv-external-notice[hidden]{display:none!important}.tv-item[data-external="true"] .tv-thumb{background-image:none!important;background:#181d24}.tv-item[data-external="true"] .tv-thumb b{color:#fff}.tv-item[data-external="true"] strong{overflow-wrap:anywhere}.tv-item[data-external="true"] small{color:#f0a0a8}</style></head>
+<link rel="stylesheet" href="shared-header.css?v=20261216-7"><style>#tv-external-notice[hidden]{display:none!important}.tv-item[data-external="true"] .tv-thumb{background-color:#181d24;background-size:cover;background-position:50% 42%}.tv-item[data-external="true"] .tv-thumb b{font-size:11px;background:#100e19dd;position:absolute;bottom:1px;right:1px;padding:3px 4px;border-radius:4px}#tv-external-notice{background-size:cover!important;background-position:center!important}#tv-external-notice>strong{background:#0b0d18df;padding:9px 14px;border-radius:8px}#tv-external-notice>a{justify-self:center}.tv-item[data-external="true"] .tv-thumb b{color:#fff}.tv-item[data-external="true"] strong{overflow-wrap:anywhere}.tv-item[data-external="true"] small{color:#f0a0a8}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bk-shared-shell"><header class="bk-shared-top"><button class="bk-shared-hamb" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><a href="index.html" class="bk-shared-brand">BABE<b>KILLA</b><small>MAGAZINE</small></a><div class="bk-shared-tools"><span><button type="button" class="bk-shared-lang" data-lang="fr">FR</button> | <button type="button" class="bk-shared-lang" data-lang="en">EN</button></span><button class="bk-shared-search" type="button" aria-label="Rechercher">⌕</button></div></header><form class="bk-shared-search-panel" action="blog.html" hidden><label>Rechercher <input name="q" type="search" placeholder="Artistes, dancehall, kompa…"></label><button type="submit">Chercher</button></form><div class="bk-shared-menu" hidden><a href="index.html">Accueil</a><a href="blog.html">Actualités</a><a href="dj.html">Babe Killa TV</a><a href="blog.html">Blog</a></div><nav class="bk-shared-nav" aria-label="Navigation principale"><a href="blog.html">ACTUALITÉS</a><a href="music.html">MUSIQUE</a><a href="artistes.html">ARTISTES</a><a href="dj.html">TV</a></nav></div>
@@ -201,6 +201,7 @@ const queue=[...enriched,...RAW.filter(v=>v.list||!seen.has(v.id)).map(v=>({...v
 // Only specifically selected low-risk video IDs may be embedded. New uploads are links by default.
 const EMBED_OK=new Set(['Vh72-tIFwE8','fko2e61pv_4']);
 const externalOnly=it=>!it.id||!EMBED_OK.has(it.id);
+const externalArtwork=it=>{const s=(L(it.title)||'').toLowerCase();const k=/gouyad/.test(s)?'gouyad':/west.coast/.test(s)?'west-coast':/hip.hop.burn/.test(s)?'burn':/kompa|un pas/.test(s)?'kompa':/killa.night/.test(s)?'night':/escape|focus|adhd/.test(s)?'focus':/gospel/.test(s)?'gospel':/trojan/.test(s)?'trojan':/download/.test(s)?'download':/reggaeton|dembow|dale.mami|vuelta/.test(s)?'reggaeton':/hip.hop|workout|gym|trap|drill|boxing/.test(s)?'hiphop':/afro|soca/.test(s)?'afro':/reggae/.test(s)?'reggae':/dancehall|dance/.test(s)?'dancehall':it.kind==='short'?'shorts':'studio';return 'assets/bk-art-'+k+'.svg'};
 const requested=queue.find(v=>v.id===(incomingVideo||'Vh72-tIFwE8'));
 const items=(requested?[requested,...queue.filter(v=>v!==requested)]:queue).filter(it=>it.id?/^[\w-]{11}$/.test(it.id):/^OLAK5uy_[\w-]{33}$/.test(it.list));
 const T={
@@ -250,7 +251,7 @@ function buildList(){
   li.dataset.kind=it.kind||(it.id?'video':'album');a.dataset.videoKind=li.dataset.kind;
   a.className='tv-item';a.href=ytUrl(it);a.target='_blank';a.rel='noopener noreferrer';a.dataset.i=i;a.dataset.external=String(externalOnly(it));
   const th=document.createElement('span');th.className='tv-thumb';th.setAttribute('aria-hidden','true');
-  {const v=it.id||it.thumb;if(v&&!externalOnly(it))th.dataset.vid=v}
+  {const v=it.id||it.thumb;if(v&&!externalOnly(it))th.dataset.vid=v;else if(externalOnly(it))th.style.backgroundImage='url('+externalArtwork(it)+')'}
   const b=document.createElement('b');b.textContent=externalOnly(it)?'YouTube ↗':it.art;th.append(b);
   const tx=document.createElement('span');tx.className='tv-item-text';
   const s=document.createElement('strong'),m=document.createElement('small');
@@ -276,7 +277,7 @@ function render(){
   if(+a.dataset.i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
  });
  const i=cur<0?0:cur,it=items[i],next=nextPlayable(i+1),nx=next<0?null:items[next];
- extNotice.hidden=!externalOnly(it);$('tv-external-link').href=ytUrl(it);if(externalOnly(it))poster.hidden=true;
+ extNotice.hidden=!externalOnly(it);$('tv-external-link').href=ytUrl(it);if(externalOnly(it)){poster.hidden=true;extNotice.style.backgroundImage='linear-gradient(0deg,#07101bbb,#07101b55),url('+externalArtwork(it)+')'}
  $('tv-label').textContent=L(cur<0?T.first:T.now);
  $('tv-title').textContent=L(it.title);
  $('tv-next').textContent=nx&&nx!==it?L(T.next)+' '+L(nx.title):'';
