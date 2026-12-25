@@ -1,7 +1,7 @@
 import os, secrets
 from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, Header, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastmcp import FastMCP
 import numpy as np, librosa, soundfile as sf
 
@@ -105,7 +105,7 @@ def create_dj_blend(track_a:str,track_b:str,output_name:str="Babe-Killa-Kompa-DJ
     if encoded.returncode!=0: raise RuntimeError("WAV created, but MP3 encoding failed: "+encoded.stderr[-500:])
     return {"wav_output":wav.name,"mp3_output":mp3.name,"duration_seconds":round(mixed.shape[1]/sr,2),"format":"WAV 24-bit master + MP3 320 kbps","track_a_bpm":round(ta,2),"track_b_bpm":round(tb,2),"tempo_rate_applied":round(rate,4),"transition_bars":bars,"transition_seconds":round(n/sr,2),"processing":["tempo matching with safe limits","phrase-length transition","150 Hz bass EQ handoff","-14 LUFS loudness normalization","MP3 320 kbps export"],"note":"Automated DJ-style blend. Listen-check beat alignment, phrasing and harmonic compatibility before publishing."}
 
-app=FastAPI(title="Babe Killa DJ Audio Engine")
+app=FastAPI(title="Babe Killa DJ Audio Engine", docs_url=None, redoc_url=None, openapi_url=None)
 @app.get("/health")
 def health(): return {"status":"ok","service":"babe-killa-dj-mcp"}
 
@@ -164,9 +164,21 @@ def create_video(payload: dict, authorization: str | None = Header(default=None)
             "download":"/api/download/"+output.name}
 
 @app.middleware("http")
-async def protect_mcp(request,call_next):
-    if request.url.path.startswith("/mcp"):
-        auth(request.headers.get("authorization"))
-    return await call_next(request)
+async def protect_private_routes(request,call_next):
+    # Authenticate before parsing request bodies or entering the mounted MCP app.
+    if request.url.path.startswith(("/mcp", "/api/")):
+        try:
+            auth(request.headers.get("authorization"))
+        except HTTPException:
+            return JSONResponse({"detail":"Unauthorized"}, status_code=401,
+                                headers={"WWW-Authenticate":"Bearer", "Cache-Control":"no-store"})
+    response=await call_next(request)
+    response.headers["X-Content-Type-Options"]="nosniff"
+    response.headers["X-Frame-Options"]="DENY"
+    response.headers["Referrer-Policy"]="no-referrer"
+    response.headers["Content-Security-Policy"]="default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+    if request.url.path.startswith(("/mcp", "/api/")):
+        response.headers["Cache-Control"]="no-store"
+    return response
 
 app.mount("/mcp",mcp.http_app())
