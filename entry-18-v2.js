@@ -2,7 +2,7 @@
   const screen = document.getElementById('bk-entry');
   document.getElementById('bk-entry-style')?.remove();
   const responsive = document.createElement('style');
-  responsive.textContent = '.bk-player iframe,.video iframe,figure iframe,.bk-embed iframe{display:block;width:100%!important;max-width:100%!important;aspect-ratio:16/9;height:auto!important;min-height:0;border:0;box-sizing:border-box}.bk-player,.bk-embed{min-width:0}#bk-cookie-banner[hidden]{display:none!important}';
+  responsive.textContent = '.bk-player iframe,.video iframe,figure iframe,.bk-embed iframe{display:block;width:100%!important;max-width:100%!important;aspect-ratio:16/9;height:auto!important;min-height:0;border:0;box-sizing:border-box}.bk-player,.bk-embed{min-width:0}#bk-cookie-banner[hidden],#bk-cookie-banner [hidden]{display:none!important}';
   document.head.append(responsive);
   // Remove the obsolete age overlay before initializing third-party players.
   screen?.remove();
@@ -27,37 +27,126 @@
     return null;
   }
   let choice=getChoice();
+  // Analytics is a separate opt-in. Prior consent for media never implies analytics consent.
+  const analyticsKey='bk-analytics-choice-v1';
+  const measurementId='G-M55QDE76MP';
+  function analyticsPreference(){
+    try{const v=localStorage.getItem(analyticsKey);return v==='yes'||v==='no'?v:null}catch(e){return null}
+  }
+  let analyticsChoice=analyticsPreference();
+  let analyticsStarted=false;
+  const seenPreviews=new Set();
+  function cleanLocation(raw,originOnly=false){
+    try{const u=new URL(raw,location.origin);return (u.protocol==='https:'||u.protocol==='http:')?(originOnly?u.origin+'/':u.origin+u.pathname):''}catch(e){return ''}
+  }
+  function stopAnalytics(){
+    window['ga-disable-'+measurementId]=true;
+    // Remove this site's Analytics cookies when permission is withdrawn.
+    const cookies=['_ga','_ga_'+measurementId.slice(2)];
+    for(const name of cookies){
+      document.cookie=name+'=; Max-Age=0; path=/; SameSite=Lax';
+      document.cookie=name+'=; Max-Age=0; path=/; domain=.babekilla.com; SameSite=Lax';
+    }
+  }
+  function startAnalytics(){
+    if(analyticsChoice!=='yes'||analyticsStarted)return;
+    analyticsStarted=true;
+    window['ga-disable-'+measurementId]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('js',new Date());
+    const ref=document.referrer?cleanLocation(document.referrer,true):'';
+    window.gtag('config',measurementId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:cleanLocation(location.href),page_referrer:ref});
+    const tag=document.createElement('script');
+    tag.async=true;
+    tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(measurementId);
+    document.head.append(tag);
+  }
+  function eventMeasure(name,params){
+    if(analyticsChoice==='yes'&&analyticsStarted&&typeof window.gtag==='function'){
+      window.gtag('event',name,{...params,send_to:measurementId,page_location:cleanLocation(location.href)});
+    }
+  }
+  document.addEventListener('click',ev=>{
+    const a=ev.target instanceof Element?ev.target.closest('a[href]'):null;
+    if(!a)return;
+    try{
+      const u=new URL(a.href,location.href);
+      if(u.hostname!=='payhip.com')return;
+      const packs={'/b/skUDr':'complete','/b/M8E3P':'workout','/b/xnrd8':'caribbean','/BabeKilla':'shop'};
+      const pack=packs[u.pathname.replace(/\/$/,'')];
+      if(pack)eventMeasure('bk_shop_click',{pack_key:pack});
+    }catch(e){}
+  },true);
+  document.addEventListener('play',ev=>{
+    const el=ev.target;
+    if(!(el instanceof HTMLAudioElement))return;
+    const path=(el.getAttribute('src')||'').split('/').pop();
+    const packs={'bk-preview-workout-30s.mp3':'workout','bk-preview-caribbean-30s.mp3':'caribbean'};
+    const pack=packs[path];
+    if(pack&&!seenPreviews.has(pack)&&analyticsChoice==='yes'&&analyticsStarted){seenPreviews.add(pack);eventMeasure('bk_preview_play',{pack_key:pack});}
+  },true);
+  window.addEventListener('storage',ev=>{
+    if(ev.key!==analyticsKey)return;
+    analyticsChoice=analyticsPreference();
+    if(analyticsChoice!=='yes')stopAnalytics();
+    else if(!analyticsStarted)startAnalytics();
+    else window['ga-disable-'+measurementId]=false;
+    refreshBanner();
+  });
+
   const pending=[];
   const banner=document.createElement('section');
   banner.id='bk-cookie-banner';
   banner.setAttribute('role','region');
   banner.setAttribute('aria-label','Cookies');
   banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:2147483646;max-width:440px;margin:auto;padding:16px;background:#211a2a;color:white;border:1px solid #a8759c;border-radius:14px;box-shadow:0 8px 32px #0009;font:15px/1.5 system-ui';
-  banner.innerHTML='<p style="margin:0 0 12px"></p><div style="display:flex;gap:10px"><button type="button" data-choice="no"></button><button type="button" data-choice="yes"></button></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
-  const bannerButtons=[...banner.querySelectorAll('button')];
-  bannerButtons.forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
+  banner.innerHTML='<div id="bk-media-options"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-choice="no"></button><button type="button" data-choice="yes"></button></div></div><div id="bk-analytics-options" style="margin-top:12px"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-analytics="no"></button><button type="button" data-analytics="yes"></button></div></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
+  const mediaOptions=banner.querySelector('#bk-media-options');
+  const analyticsOptions=banner.querySelector('#bk-analytics-options');
+  const bannerButtons=[...mediaOptions.querySelectorAll('button')];
+  const analyticsButtons=[...analyticsOptions.querySelectorAll('button')];
+  function refreshBanner(){
+    mediaOptions.hidden=choice!==null;
+    analyticsOptions.hidden=analyticsChoice!==null;
+    banner.hidden=choice!==null&&analyticsChoice!==null;
+  }
+  [...bannerButtons,...analyticsButtons].forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
   function renderBanner(){
-    banner.querySelector('p').textContent=local('Autorisez-vous les vidéos intégrées YouTube et Spotify ? Votre choix sera conservé sur ce navigateur.','Allow embedded YouTube and Spotify videos? Your choice will be saved in this browser.');
-    bannerButtons[0].textContent=local('Refuser','Decline');
-    bannerButtons[1].textContent=local('Accepter','Accept');
-    banner.querySelector('a').textContent=local('Confidentialité et modifier mon choix','Privacy and change my choice');
+    mediaOptions.querySelector('p').textContent=local('Autoriser les lecteurs intégrés YouTube et Spotify ?','Allow embedded YouTube and Spotify players?');
+    analyticsOptions.querySelector('p').textContent=local('Statistiques facultatives : Google Analytics mesure les visites, l’écoute des extraits et les clics vers la boutique. Aucun suivi publicitaire.','Optional statistics: Google Analytics measures visits, preview plays and shop clicks. No advertising tracking.');
+    analyticsButtons[0].textContent=local('Refuser les statistiques','Decline analytics');
+    analyticsButtons[1].textContent=local('Autoriser les statistiques','Allow analytics');
+    bannerButtons[0].textContent=local('Refuser les lecteurs','Decline players');
+    bannerButtons[1].textContent=local('Autoriser les lecteurs','Allow players');
+    banner.querySelector('a').textContent=local('Confidentialité et modifier mes choix','Privacy and change my choices');
+    banner.querySelector('a').href=local('legal.html#cookies','legal.html#cookies-en');
   }
   actions.push(renderBanner);
   function setChoice(value){
     choice=value;
     try{localStorage.setItem(choiceKey,value);localStorage.removeItem(oldKey+'youtube');localStorage.removeItem(oldKey+'spotify')}catch(e){}
-    banner.hidden=true;
+    refreshBanner();
     if(value==='yes')pending.splice(0).forEach(fn=>fn());
     else pending.length=0;
   }
   bannerButtons.forEach(button=>button.addEventListener('click',()=>setChoice(button.dataset.choice)));
+  analyticsButtons.forEach(button=>button.addEventListener('click',()=>{
+    analyticsChoice=button.dataset.analytics;
+    try{localStorage.setItem(analyticsKey,analyticsChoice)}catch(e){}
+    if(analyticsChoice==='yes')startAnalytics();else stopAnalytics();
+    refreshBanner();
+  }));
   document.body.append(banner);
-  banner.hidden=choice!==null;
+  refreshBanner();
+  if(analyticsChoice==='yes')startAnalytics();
   function ask(provider,allow){
     if(choice==='yes'){allow();return}
     if(choice==='no')return;
     pending.push(allow);
-    banner.hidden=false;
+    refreshBanner();
     banner.focus?.();
   }
   function bind(trigger,frame,src,box,inline){
@@ -95,6 +184,14 @@
     },true);
   }
   function enter() {
+    const privacyFooter=document.querySelector('footer');
+    if(privacyFooter&&!privacyFooter.querySelector('.bk-privacy-preferences')){
+      const pref=document.createElement('a');
+      pref.className='bk-privacy-preferences';
+      pref.style.cssText='display:inline-block;margin:8px 12px;color:inherit;text-decoration:underline;font-size:13px';
+      actions.push(()=>{pref.textContent=local('Préférences de confidentialité','Privacy choices');pref.href=local('legal.html#cookies','legal.html#cookies-en')});
+      privacyFooter.append(pref);
+    }
     const clips=document.getElementById('locked-clips');
     if(clips){
       clips.querySelectorAll('[data-watch]').forEach(a=>a.href='https://www.youtube.com/watch?v='+a.dataset.watch);
