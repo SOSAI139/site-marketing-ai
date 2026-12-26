@@ -75,7 +75,7 @@
     try{
       const u=new URL(a.href,location.href);
       if(u.hostname!=='payhip.com')return;
-      const packs={'/b/skUDr':'complete','/b/M8E3P':'workout','/b/xnrd8':'caribbean','/BabeKilla':'shop'};
+      const packs={'/b/skUDr':'complete','/b/M8E3P':'workout','/b/xnrd8':'caribbean','/BabeKilla':'shop','/b/AGTIV':'magazine_fr','/b/Ez8X5':'magazine_en'};
       const pack=packs[u.pathname.replace(/\/$/,'')];
       if(pack)eventMeasure('bk_shop_click',{pack_key:pack});
     }catch(e){}
