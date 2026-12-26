@@ -32,6 +32,35 @@
     const status=document.createElement('span');status.className='bk-share-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');bar.append(status);
     const button=(cls)=>{const b=document.createElement('button');b.type='button';b.className='bk-share-action '+cls;actions.append(b);return b;};
     const native=button('bk-share-main');
+    const imageShare=button('');
+    let imageSupported=false;
+    try{imageSupported=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[new File(['preview'],'preview.jpg',{type:'image/jpeg'})]});}catch(e){}
+    const previewUrl=document.querySelector('meta[property="og:image"]')?.content||'';
+    imageShare.hidden=!imageSupported||!previewUrl;
+    let previewPromise;
+    const loadPreview=()=>previewPromise||(previewPromise=(async()=>{
+      const url=new URL(previewUrl,location.href);
+      if(url.origin!==location.origin)throw new Error('Image must be local');
+      const response=await fetch(url.href);if(!response.ok)throw new Error('Image unavailable');
+      const blob=await response.blob();
+      return new File([blob],'babe-killa-article.jpg',{type:'image/jpeg'});
+    })().catch(err=>{previewPromise=null;throw err}));
+    if(imageSupported&&previewUrl){
+      imageShare.addEventListener('pointerdown',()=>{loadPreview().catch(()=>{});});
+      imageShare.addEventListener('focus',()=>{loadPreview().catch(()=>{});});
+    }
+    imageShare.addEventListener('click',async()=>{
+      try{
+        const file=await loadPreview();const {title,url}=shareData();
+        const payload={files:[file],title,text:title+'\n'+url};
+        if(!navigator.canShare(payload))throw new Error('Image and text sharing unavailable');
+        await navigator.share(payload);
+      }catch(e){
+        if(e.name==='AbortError')return;
+        status.textContent=label('Cette application ne peut pas joindre le visuel. Utilisez les liens de partage ou téléchargez l’image.','This app cannot attach the image. Use the share links or download the image.');
+        if(!actions.querySelector('.bk-share-download')){const a=document.createElement('a');a.className='bk-share-action bk-share-download';a.href=previewUrl;a.download='babe-killa-article.jpg';a.textContent=label('Télécharger l’image','Download image');actions.append(a);}
+      }
+    });
     const copy=button('');
     const networks=[
       ['Facebook',(u,t)=>'https://www.facebook.com/sharer/sharer.php?u='+u],
@@ -46,6 +75,7 @@
       heading.textContent=label('Partager cet article','Share this article');
       bar.setAttribute('aria-label',heading.textContent);
       native.textContent=label('↗ Partager','↗ Share');native.hidden=typeof navigator.share!=='function';
+      imageShare.textContent=label('Partager avec image','Share with image');
       copy.textContent=label('Copier le lien','Copy link');
       const {title,url}=shareData(),u=encodeURIComponent(url),t=encodeURIComponent(title);
       networks.forEach(({a,name,href})=>{a.textContent=name==='Email'?label('Courriel','Email'):name;a.href=href(u,t);a.setAttribute('aria-label',label('Partager sur '+a.textContent,'Share via '+a.textContent));});
