@@ -21,7 +21,7 @@
     const shareData=()=>{
       const url=new URL(location.pathname,location.origin);
       if(langControl||path==='magazine-janvier-2027.html')url.searchParams.set('lang',en()?'en':'fr');
-      return {title:h.textContent.trim(),url:url.href};
+      return {title:(h.getAttribute(en()?'data-en':'data-fr')||h.textContent).trim(),url:url.href};
     };
     const style=document.createElement('style');
     style.textContent='.bk-article-share{box-sizing:border-box;clear:both;max-width:100%;margin:1.15rem 0 1.4rem;padding:12px 14px;border:1px solid #625243;border-radius:10px;background:#19171d;color:#f7f4ef;font:500 14px/1.35 system-ui,sans-serif}.bk-article-share-title{font-weight:750;letter-spacing:.02em;color:#e7c36e;margin:0 0 9px}.bk-article-share-links{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.bk-article-share .bk-share-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 11px;max-width:100%;border:1px solid #504952;border-radius:7px;background:#27242c;color:#fff!important;text-decoration:none!important;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;white-space:normal;overflow-wrap:anywhere}.bk-article-share .bk-share-main{background:#e7c36e;color:#161419!important;border-color:#e7c36e}.bk-article-share .bk-share-action:hover{border-color:#e7c36e}.bk-article-share .bk-share-action:focus-visible{outline:2px solid #e7c36e;outline-offset:3px}.bk-share-status{display:block;margin:0;color:#e7c36e}.bk-share-status:not(:empty){margin-top:8px}.bk-article-share [hidden]{display:none!important}';
