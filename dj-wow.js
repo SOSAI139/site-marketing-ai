@@ -1,56 +1,11 @@
-/* Babe Killa TV — accessible program search and type filters */
-(() => {
-  const input = document.getElementById('tv-search');
-  const list = document.getElementById('tv-items');
-  const status = document.getElementById('tv-search-count');
-  const empty = document.getElementById('tv-search-empty');
-  const filters = [...document.querySelectorAll('[data-tv-filter]')];
-  if (!input || !list || !status || !empty) return;
-
-  let activeFilter = 'all';
-  const isFrench = () => document.documentElement.lang.toLowerCase().startsWith('fr');
-
-  function update() {
-    const query = input.value.trim().toLocaleLowerCase();
-    const rows = [...list.children];
-    let visible = 0;
-
-    rows.forEach(row => {
-      const typeMatch = activeFilter === 'all' || row.dataset.kind === activeFilter;
-      const textMatch = !query || row.textContent.toLocaleLowerCase().includes(query);
-      const show = typeMatch && textMatch;
-      row.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    const total = rows.length;
-    status.textContent = isFrench()
-      ? (query || activeFilter !== 'all' ? visible + ' résultat(s) sur ' + total : total + ' programmes')
-      : (query || activeFilter !== 'all' ? visible + ' result(s) of ' + total : total + ' programs');
-
-    empty.hidden = visible !== 0;
-    empty.textContent = isFrench()
-      ? 'Aucun programme ne correspond à cette sélection. Essaie un autre filtre ou une autre recherche.'
-      : 'No programs match this selection. Try another filter or search.';
-  }
-
-  filters.forEach(button => {
-    button.addEventListener('click', () => {
-      activeFilter = button.dataset.tvFilter || 'all';
-      filters.forEach(item => {
-        const selected = item === button;
-        item.classList.toggle('is-active', selected);
-        item.setAttribute('aria-pressed', String(selected));
-      });
-      update();
-    });
-  });
-
-  input.addEventListener('input', update);
-  document.addEventListener('bk:language', update);
-  window.addEventListener('pageshow', update);
-
-  const observer = new MutationObserver(update);
-  observer.observe(list, { childList: true, subtree: true });
-  update();
-})();
+/* Babe Killa TV — unified discovery, search and program list */
+(()=>{const input=document.getElementById('tv-search'),list=document.getElementById('tv-items'),status=document.getElementById('tv-search-count'),empty=document.getElementById('tv-search-empty'),note=document.getElementById('tv-mode-note'),buttons=[...document.querySelectorAll('[data-tv-filter]')];if(!input||!list||!status||!empty||!note)return;
+const popular=['v4u0dm6d67s','YyDVCg1Of4Y','cuUmjydA3zw','rn0xsaroB0E'];let mode=new URLSearchParams(location.search).has('video')?'all':'onsite';let ordering=[];const fr=()=>document.documentElement.lang.startsWith('fr');
+const labels=()=>{buttons.forEach(b=>{const on=b.dataset.tvFilter===mode;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});input.placeholder=fr()?'Rechercher une vidéo ou un mix':'Search a video or mix';};
+function update(){const rows=[...list.children],q=input.value.trim().toLocaleLowerCase();let shown=rows.filter(row=>(mode==='all'||mode==='onsite'&&row.dataset.onsite==='true'||mode==='latest'&&row.dataset.date||mode==='popular'&&popular.includes(row.dataset.videoId))&&(!q||row.textContent.toLocaleLowerCase().includes(q)));
+if(mode==='latest')shown.sort((a,b)=>Date.parse(b.dataset.date)-Date.parse(a.dataset.date));if(mode==='popular')shown.sort((a,b)=>popular.indexOf(a.dataset.videoId)-popular.indexOf(b.dataset.videoId));if(mode==='latest'&&!q)shown=shown.slice(0,12);
+const position=new Map(shown.map((r,i)=>[r,i]));rows.forEach(row=>{row.hidden=!position.has(row);row.style.order=String(position.get(row)??9999);});
+status.textContent=fr()?shown.length+' programme(s)':' '+shown.length+' program(s)';empty.hidden=shown.length>0;empty.textContent=fr()?'Aucun résultat. Essayez Tout ou une autre recherche.':'No results. Try All or another search.';
+note.textContent=mode==='onsite'?(fr()?'Lecture intégrée après accord aux lecteurs.':'Embedded playback after media consent.'):mode==='popular'?(fr()?'Classement au 25 décembre 2026.':'Ranked December 25, 2026.'):mode==='latest'?(fr()?'Les dernières sorties publiques.':'Latest public releases.'):(fr()?'Choisissez un programme. Les liens externes sont signalés ↗.':'Choose a program. External links are marked ↗.');
+labels();}
+buttons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.tvFilter;update();}));input.addEventListener('input',update);document.addEventListener('bk:language',update);window.addEventListener('pageshow',update);new MutationObserver(update).observe(list,{childList:true});update();})();
