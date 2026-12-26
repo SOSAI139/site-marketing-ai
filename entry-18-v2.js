@@ -1,3 +1,4 @@
+const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U","3nYrnbPa5Ag","3pzQXuNNX4o","45n2pd7D3T4","5mE7EtfiATk","6_ILx7TxqOk","7D7r6ldVMEU","7irNX-FGAP0","8QWsfBjOBsQ","9XVrYudYiBc","Avv9n2pPMIg","Bdy1TVvBWFU","EDGYFNhOcCw","EGZuNSzjMw0","F6vcKuLGykY","FQ-k_zzi5xw","FZAx0-nv_YQ","JLzLUrhX09c","JfClZE-3kUQ","KT2fTydxK70","NSFPgxoajAw","NcMv5m9Qb_E","OSA8IcTwqLM","OrYarj3oXLw","Q5M0gIvBplk","QG63b00lD3Q","QLBgicTmbgE","RBN96jsdHTc","S1Pfu4qqceY","S2d0wer8xIw","T3pK66kq2gM","T4LWZCfWcT8","UAO0y7Tt_2c","UAOODr-FI3A","UO7fR6-n25k","Vh72-tIFwE8","WIHNBK5W9vQ","WhVhJuTrzxM","XMIiLXHb6X0","XXl20ofbZrc","Y2y8VlTF8G8","YfSNXpo_4tY","YyDVCg1Of4Y","ZjMgB3NlTNE","ZtBWe2ksCEk","_MMRlmR51xE","_OLc2827fck","a5UaVoO6De0","acotZON_Y-A","alsdAWDBQJQ","b0S19GqVqnY","bQoQcOyO2o8","bbMrDC_xriA","bfzfsmFedHs","c1IZiFJxh6w","cJi1ct1hAWk","clzm-8ropL8","cuUmjydA3zw","cyLIqF6qt6I","dR1t6sorcps","eMs_I69tsu0","ebRrOP2cUP0","fko2e61pv_4","g7WVZcNEbNo","hRcfWAgH5c4","hxQdRUA-g3g","isXBXKnBvEM","loQjk3SvX8M","mD2ndpcg7Cw","my3LcX9xX7g","ndjbqt_fROs","oCrfQTCjf-8","p-sO2_1sD-w","pn94uCSHKuo","pvYQ3xUtupk","re6cz-I4hBQ","rn0xsaroB0E","sl2yWDAU9bM","tzPalMIJ0IQ","u3sW5PJSL-Q","uG2RKcJgvFM","uqygR4XaCyg","v4u0dm6d67s","vDCBcYDrqOk","vGP06IjPdyU","vQQ2tT_0q1w","w01hbGHeZHk","wYAEGTHxj-I","wYL5YOQpMAo","y0p5FsA9M7Y","ypYHVndQzYg"]);
 (() => {
   const screen = document.getElementById('bk-entry');
   document.getElementById('bk-entry-style')?.remove();
@@ -200,7 +201,7 @@
     }
     const clips=document.getElementById('locked-clips');
     if(clips){
-      clips.querySelectorAll('[data-watch]').forEach(a=>a.href='https://www.youtube.com/watch?v='+a.dataset.watch);
+      clips.querySelectorAll('[data-watch]').forEach(a=>{if(BK_OWN_VIDEO_IDS_RIGHTS.has(a.dataset.watch))a.href='https://www.youtube.com/watch?v='+a.dataset.watch;else a.remove()});
       clips.hidden=false;
     }
     document.querySelectorAll('img[data-bk-src],img[data-poster]').forEach(img=>{
@@ -210,6 +211,7 @@
     });
     document.querySelectorAll('iframe[data-bk-src]').forEach(frame=>{
       const src=frame.dataset.bkSrc;
+      const match=src?.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})(?:[?\/]|$)/);if(match&&!BK_OWN_VIDEO_IDS_RIGHTS.has(match[1])){frame.remove();return;}
       if(!/^https:\/\/(open\.spotify\.com|www\.youtube-nocookie\.com)\/embed\//.test(src))return;
       // The site-wide cookie banner is the only consent UI for embedded media.
       // Preserve the original iframe and its layout; never replace it with an activation button.
@@ -219,7 +221,7 @@
     document.querySelectorAll('button#play,button#play-video,button[data-youtube],.bk-player [data-clip]').forEach(trigger=>{
       const img=trigger.querySelector('img');
       const id=trigger.dataset.clip||trigger.dataset.youtube||img?.dataset.bkSrc?.split('/vi/')[1]?.split('/')[0];
-      if(!/^[\w-]{11}$/.test(id||''))return;
+      if(!BK_OWN_VIDEO_IDS_RIGHTS.has(id||''))return;
       const frame=document.createElement('iframe');
       frame.title=trigger.getAttribute('aria-label')||trigger.querySelector('strong')?.textContent||img?.alt||'YouTube';
       frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -253,7 +255,7 @@ render();document.addEventListener('bk:language',render);new MutationObserver(re
 })();
 /* Explicit house-ad contrast on dark editorial pages. */(()=>{if(document.getElementById('bk-ad-contrast'))return;const style=document.createElement('style');style.id='bk-ad-contrast';style.textContent=`:is(#bk-house-ad,#bk-house-ad-left){background:transparent!important;border:0!important;padding:0!important;opacity:1!important;filter:none!important;color:#111!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-label{background:#fefefe!important;color:#212121!important;font-size:11px!important;font-weight:800!important;padding:3px 5px!important;width:max-content!important;margin-left:auto!important;display:block!important;text-shadow:none!important}:is(#bk-house-ad,#bk-house-ad-left)>a,:is(#bk-house-ad,#bk-house-ad-left)[data-variant=events]>a{background:#ffffff!important;border:2px solid #e7a7c8!important;color:#1e1420!important;text-shadow:none!important;opacity:1!important;filter:none!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-copy{background:transparent!important;color:#211620!important;text-shadow:none!important;opacity:1!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-brand{color:#9b0755!important;font-size:13px!important;font-weight:900!important;text-shadow:none!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-headline{color:#171017!important;font-size:clamp(19px,2.5vw,28px)!important;font-weight:900!important;line-height:1.15!important;text-shadow:none!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-sub{color:#342b32!important;font-weight:600!important;font-size:14px!important;text-shadow:none!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-cta{background:#9e0a53!important;color:#fff!important;font-weight:850!important;text-shadow:none!important;opacity:1!important}:is(#bk-house-ad,#bk-house-ad-left) img{opacity:1!important;filter:none!important}:is(#bk-house-ad,#bk-house-ad-left)[data-variant=events] .ad-brand{color:#953500!important}:is(#bk-house-ad,#bk-house-ad-left)[data-variant=events] .ad-cta{background:#993800!important;color:white!important}@media(max-width:640px){:is(#bk-house-ad,#bk-house-ad-left) .ad-headline{font-size:17px!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-brand{font-size:11px!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-sub{font-size:12px!important}:is(#bk-house-ad,#bk-house-ad-left) .ad-cta{font-size:12px!important}}`;document.head.append(style)})();
 
-(()=>{if(document.querySelector('script[data-bk-article-video]'))return;const s=document.createElement('script');s.src='bk-article-video.js?v=article-reader-20261226-9';s.dataset.bkArticleVideo='1';document.head.append(s)})();
+(()=>{if(document.querySelector('script[data-bk-article-video]'))return;const s=document.createElement('script');s.src='bk-article-video.js?v=owned-only-20261226';s.dataset.bkArticleVideo='1';document.head.append(s)})();
 
 /* Refined masthead for the original homepage and shared article header. */
 (()=>{
