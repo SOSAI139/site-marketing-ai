@@ -65,17 +65,18 @@
     const networks=[
       ['Facebook',(u,t)=>'https://www.facebook.com/sharer/sharer.php?u='+u],
       ['WhatsApp',(u,t)=>'https://wa.me/?text='+t+'%20'+u],
-      ['X',(u,t)=>'https://twitter.com/intent/tweet?text='+t+'&url='+u],
+      ['X',(u,t)=>{const fresh=new URL(decodeURIComponent(u));fresh.searchParams.set('share','20261226');return 'https://twitter.com/intent/tweet?text='+t+'&url='+encodeURIComponent(fresh.href);}],
       ['LinkedIn',(u,t)=>'https://www.linkedin.com/sharing/share-offsite/?url='+u],
       ['Telegram',(u,t)=>'https://t.me/share/url?url='+u+'&text='+t],
       ['Reddit',(u,t)=>'https://www.reddit.com/submit?url='+u+'&title='+t],
       ['Email',(u,t)=>'mailto:?subject='+t+'&body='+u]
     ].map(([name,href])=>{const a=document.createElement('a');a.className='bk-share-action';if(name!=='Email'){a.target='_blank';a.rel='noopener noreferrer';}actions.append(a);return {a,name,href};});
+    const download=document.createElement('a');download.className='bk-share-action bk-share-download';download.href=previewUrl;download.download='babe-killa-article.jpg';download.hidden=!previewUrl;actions.append(download);
     const sync=()=>{
       heading.textContent=label('Partager cet article','Share this article');
       bar.setAttribute('aria-label',heading.textContent);
       native.textContent=label('↗ Partager','↗ Share');native.hidden=typeof navigator.share!=='function';
-      imageShare.textContent=label('Partager avec image','Share with image');
+      imageShare.textContent=label('Partager avec image','Share with image');download.textContent=label('Télécharger l’image','Download image');
       copy.textContent=label('Copier le lien','Copy link');
       const {title,url}=shareData(),u=encodeURIComponent(url),t=encodeURIComponent(title);
       networks.forEach(({a,name,href})=>{a.textContent=name==='Email'?label('Courriel','Email'):name;a.href=href(u,t);a.setAttribute('aria-label',label('Partager sur '+a.textContent,'Share via '+a.textContent));});
