@@ -81,7 +81,7 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
         const platform=host==='open.spotify.com'&&ownedSpotify.includes(path.replace(/\/$/,''))?'spotify':host==='music.apple.com'&&path.endsWith('/6834825013')?'apple_music':host==='distrokid.com'&&path.startsWith('/hyperfollow/babekilla/')?'streaming_platforms':null;
         if(platform)eventMeasure('bk_stream_click',{platform});return;
       }
-      const packs={'/b/skUDr':'complete','/b/M8E3P':'workout','/b/xnrd8':'caribbean','/BabeKilla':'shop','/b/AGTIV':'magazine_fr','/b/Ez8X5':'magazine_en'};
+      const packs={'/b/skUDr':'complete','/b/M8E3P':'workout','/b/xnrd8':'caribbean','/BabeKilla':'shop','/b/AGTIV':'magazine_fr','/b/Ez8X5':'magazine_en','/b/qGp38':'level_up_free'};
       const pack=packs[u.pathname.replace(/\/$/,'')];
       if(pack)eventMeasure('bk_shop_click',{pack_key:pack});
     }catch(e){}
