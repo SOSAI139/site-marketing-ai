@@ -93,7 +93,7 @@
             <span class="tv-logo">BABE KILLA<em>TV</em></span>
             <span class="tv-tag" data-en="Original AI music &amp; DJ mixes" data-fr="Musique IA originale et mix DJ"></span>
             <span class="tv-playbtn" aria-hidden="true">▶</span>
-            <span class="tv-cta" data-en="Press play to start the channel" data-fr="Appuie sur play pour lancer la chaîne"></span>
+            <span class="tv-cta" data-en="Press play to watch the video" data-fr="Appuie pour lancer la vidéo"></span>
           </button>
         </div>
         <div class="tv-bar">
@@ -174,6 +174,7 @@ const RAW=[
   title:{en:'The After Dark Party Album',fr:'The After Dark Party Album'},
   meta:{en:'Album · plays track by track',fr:'Album · lecture titre par titre'}}
 ];
+const localizedTitles={"Vh72-tIFwE8":"Concentration et détente : 27 minutes de musique pour travailler","fko2e61pv_4":"Reggae gospel français : des chants pour l’âme","v4u0dm6d67s":"Hip-Hop Burn : 29 minutes d’entraînement","rn0xsaroB0E":"27 minutes de gouyad haïtien","hxQdRUA-g3g":"Killa Night : le vidéoclip dancehall","g7WVZcNEbNo":"Entraînement hip-hop de la côte ouest : 27 minutes","dR1t6sorcps":"Le défi de danse dembow","OSA8IcTwqLM":"Le beat qui fait bouger : dancehall","tzPalMIJ0IQ":"18 secondes de pure énergie : dembow","FZAx0-nv_YQ":"Le rythme qui fait danser : dancehall","hRcfWAgH5c4":"Prêt à danser le kompa ? Un pas, deux pas","bQoQcOyO2o8":"Killa Night : es-tu prêt ?","YyDVCg1Of4Y":"DOWNLOAD : le clip officiel","cuUmjydA3zw":"Tropical Rhythm Set : mix tropical"};
 let dynamicItems=[];
 try{
  const response=await fetch('tv-videos.json?v='+Date.now(),{cache:'no-store'});
@@ -181,7 +182,7 @@ try{
   const feed=await response.json();
   dynamicItems=(Array.isArray(feed)?feed:[]).filter(v=>v&&/^[\w-]{11}$/.test(v.id)&&v.live_status==='not_live'&&Number.isFinite(Date.parse(v.publishedAt))&&Date.parse(v.publishedAt)<=Date.now()).map(v=>({
    id:v.id,publishedAt:v.publishedAt,kind:['short','video','mix'].includes(v.kind)?v.kind:(v.duration>=180?'mix':'video'),art:v.kind==='short'?'SHORT':v.kind==='mix'?'DJ MIX':'VIDEO',
-   title:{en:v.title,fr:v.title},
+   title:{en:v.title,fr:localizedTitles[v.id]||v.title},
    meta:{en:(v.kind==='short'?'Short':v.kind==='mix'?'DJ mix':'Video')+(Number(v.duration)>0?' · '+Math.floor(v.duration/60)+':'+String(v.duration%60).padStart(2,'0'):''),fr:(v.kind==='short'?'Short':v.kind==='mix'?'Mix DJ':'Vidéo')+(Number(v.duration)>0?' · '+Math.floor(v.duration/60)+':'+String(v.duration%60).padStart(2,'0'):'')}
   }));
  }
@@ -236,7 +237,7 @@ function renderFallback(){
  });
 }
 function setMsg(m){$('tv-msg').textContent=m||''}
-function setState(s){state=s;root.dataset.state=s;$('tv-badge-text').textContent=L(s==='playing'?T.onair:s==='loading'?T.loading:s==='paused'?T.paused:T.standby)}
+function setState(s){state=s;root.dataset.state=s;$('tv-badge-text').textContent=L(s==='ready'?{fr:'Lecteur prêt',en:'Player ready'}:s==='playing'?T.onair:s==='loading'?T.loading:s==='paused'?T.paused:T.standby)}
 
 function buildList(){
  const ol=$('tv-items');ol.textContent='';
@@ -286,57 +287,18 @@ function render(){
  renderFallback();
 }
 
-function loadApi(){
- if(apiP)return apiP;
- apiP=new Promise((res,rej)=>{
-  if(window.YT&&window.YT.Player){res();return}
-  const prev=window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady=()=>{if(typeof prev==='function')prev();res()};
-  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
-  s.onerror=()=>{apiP=null;rej(new Error('api'))};
-  document.head.append(s);
- });
- return apiP;
-}
-function ensurePlayer(){
- return loadApi().then(()=>new Promise(res=>{
-  if(player)return res(player);
-  player=new YT.Player('tv-player',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',
-   playerVars:{playsinline:1,rel:0,origin:location.origin},
-   events:{onReady:()=>res(player),onStateChange:onState,onError:onErr}});
- }));
-}
-function onState(e){
- const S=YT.PlayerState,it=items[cur];if(!it)return;
- if(e.data===S.PLAYING){
-  itemErr=0;totalErr=0;setMsg('');failed.delete(cur);renderFallback();setState('playing');
-  if(it.list){try{$('tv-track').textContent=player.getVideoData().title||''}catch(_){}}
- }else if(e.data===S.PAUSED){setState('paused')}
- else if(e.data===S.BUFFERING||e.data===S.UNSTARTED){if(state!=='playing'&&state!=='paused')setState('loading')}
- else if(e.data===S.ENDED){
-  if(it.list){
-   let idx=0,pl=null;try{idx=player.getPlaylistIndex();pl=player.getPlaylist()}catch(_){}
-   if(pl&&pl.length&&idx<pl.length-1)return; // album still has tracks: YouTube continues by itself
-  }
-  setState('idle');poster.hidden=false;
- }
-}
-function onErr(){
- const it=items[cur];if(!it)return;
- itemErr++;
- if(it.list&&itemErr<=3){try{player.nextVideo();return}catch(_){}}
- totalErr++;failed.add(cur);renderFallback();setMsg(L(T.fb));setState('idle');poster.hidden=false;
-}
+function clearPlayer(){const holder=$('tv-player');if(holder)holder.replaceChildren();player=null}
 function play(i){
- const j=nextPlayable(i);if(j<0)return;cur=j;itemErr=0;extNotice.hidden=true;
- poster.hidden=true;setState('loading');render();
- ensurePlayer().then(p=>{
-  const it=items[cur];
-  if(externalOnly(it))return;
-  p.loadVideoById(it.id);
- }).catch(()=>{setMsg(L(T.apiFail));poster.hidden=false;setState('idle')});
+ const j=nextPlayable(i);if(j<0)return;cur=j;itemErr=0;clearPlayer();extNotice.hidden=true;
+ poster.hidden=true;setState('ready');setMsg(fr()?'Lecture intégrée. Si la vidéo est indisponible, le lien YouTube reste accessible.':'Embedded playback. If unavailable, the YouTube link remains accessible.');render();
+ const it=items[cur],frame=document.createElement('iframe');
+ frame.title=L(it.title);frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(it.id)+'?playsinline=1&rel=0&autoplay=1';
+ $('tv-player').append(frame);player=frame;
+ frame.addEventListener('error',()=>{if(player!==frame)return;failed.add(cur);renderFallback();setMsg(L(T.apiFail));clearPlayer();poster.hidden=false;setState('idle')});
 }
-
+window.addEventListener('pagehide',clearPlayer);
+window.addEventListener('storage',ev=>{if(ev.key===KEY&&choice()!=='yes'){clearPlayer();poster.hidden=false;setState('idle');setMsg(L(T.declined));render()}});
 let wanted=null,obs=null;
 function withConsent(go){
  const c=choice();
@@ -351,7 +313,7 @@ function withConsent(go){
  b.addEventListener('click',()=>queueMicrotask(finish),{once:true});
 }
 function start(i,step=1){const j=nextPlayable(i,step);if(j>=0)withConsent(()=>play(j))}
-function selectProgram(i){if(!items[i])return;try{player?.stopVideo()}catch(_){}cur=i;poster.hidden=false;setState('idle');setMsg('');render();root.scrollIntoView({block:'start',behavior:'smooth'});if(!externalOnly(items[i]))withConsent(()=>play(i));}
+function selectProgram(i){if(!items[i])return;clearPlayer();cur=i;poster.hidden=false;setState('idle');setMsg('');render();root.scrollIntoView({block:'start',behavior:'smooth'});if(!externalOnly(items[i]))withConsent(()=>play(i));}
 
 poster.addEventListener('click',()=>start(cur<0?0:cur));
 $('tv-prev').addEventListener('click',()=>start(cur<0?items.length-1:cur-1,-1));
