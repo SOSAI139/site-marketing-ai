@@ -57,8 +57,9 @@
     };
     copy.addEventListener('click',copyLink);
     native.addEventListener('click',async()=>{try{await navigator.share(shareData());}catch(e){if(e.name!=='AbortError')await copyLink();}});
-    const byline=h.nextElementSibling?.matches('.bk-byline,.byline')?h.nextElementSibling:h;
-    byline.after(bar);
+    const article=h.closest('article')||main;
+    const related=article.querySelector(':scope > aside:last-child');
+    if(related)related.before(bar);else article.append(bar);
     sync();
     document.addEventListener('bk:language',()=>queueMicrotask(sync));
     window.addEventListener('pageshow',sync);
