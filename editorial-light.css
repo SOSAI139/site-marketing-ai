@@ -80,3 +80,18 @@ html:root body main .bk-read .bk-copy{background:#fff!important}
 /* User's final direction: continuous white canvas through the footer. */
 html:root body :is(footer,.site-footer,.bk-home-footer,.bk-footer-bottom,.bk-home-footer-grid,.bk-home-footer-brand,.bk-legal-wrap,.bk-law-foot){background:#fff!important;color:#18191c!important;border-color:#e0e1e3!important}
 html:root body :is(.bk-glamour-photos,.hero-media,.bk-home-feature-preview,.bk-shop-magazine,.bk-shop-level-up){background-color:#fff!important}
+
+/* Magazine readability — readable body copy, calm hierarchy, clear links. */
+html:root body .bk-read h1{font-size:clamp(2rem,4.4vw,3.45rem)!important;line-height:1.13!important;letter-spacing:-.025em!important;text-wrap:balance}
+html:root body .bk-read article>.lead{font-size:clamp(1.05rem,1.6vw,1.25rem)!important;line-height:1.65!important;color:#25262a!important}
+html:root body .bk-read .bk-copy :is(p,li){font-size:clamp(1.06rem,1.4vw,1.18rem)!important;line-height:1.72!important;color:#25262a!important}
+html:root body .bk-read .bk-copy :is(h2,h3){line-height:1.22!important}
+html:root body .bk-read .bk-byline,html:root body .bk-read .bk-meta{color:#47494f!important;font-size:0.9rem!important;line-height:1.45!important}
+html:root body .bk-news .bk-desc :is(h2,h3){font-size:clamp(1.14rem,1.8vw,1.42rem)!important;line-height:1.22!important}
+html:root body .bk-news .bk-desc p,html:root body .artist-tile .copy p,html:root body .card-body p{font-size:1rem!important;line-height:1.55!important;color:#25262a!important}
+html:root body .bk-news .bk-desc small,html:root body .bk-vitrine-meta,html:root body .tv-item-text small{color:#47494f!important;line-height:1.45!important}
+html:root body #bk-shop-entry .bk-glamour-copy>p:not(.bk-glamour-slogan),html:root body .bk-vitrine-head p{font-size:1rem!important;line-height:1.6!important;color:#25262a!important}
+html:root body #bk-shop-entry .bk-home-feature-preview p{font-size:.94rem!important;line-height:1.5!important;color:#25262a!important}
+html:root body footer :is(a,p){line-height:1.6!important;color:#292a2f!important}
+html:root body .bk-read .bk-copy a:not(.button){text-decoration:underline;text-underline-offset:3px;color:#a8142b!important}
+@media(max-width:700px){html:root body .bk-read h1{font-size:clamp(1.85rem,7vw,2.35rem)!important;line-height:1.16!important}html:root body .bk-read .bk-copy :is(p,li){font-size:1.05rem!important;line-height:1.65!important}}
