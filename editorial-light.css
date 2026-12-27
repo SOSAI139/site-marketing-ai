@@ -148,3 +148,13 @@ html:root body header.bk-enhanced-masthead nav.bk-masthead-nav>a{
   html:root body header.bk-enhanced-masthead nav.bk-masthead-nav{padding:0 8px!important;column-gap:10px!important;min-height:40px!important}
   html:root body header.bk-enhanced-masthead nav.bk-masthead-nav>a{font-size:clamp(11px,2.5vw,12px)!important;padding:9px 0!important;line-height:1.3!important}
 }
+
+/* White editorial sharing panel and high-contrast buttons, including legacy injected styles. */
+html:root body main .bk-article-share{background:#fff!important;color:#18191c!important;border-color:#dedfe3!important;box-shadow:none!important}
+html:root body main .bk-article-share .bk-article-share-title{color:#18191c!important}
+html:root body main .bk-article-share .bk-share-action{background:#fff!important;color:#a8142b!important;border-color:#c51935!important}
+html:root body main .bk-article-share .bk-share-main{background:#c51935!important;color:#fff!important;border-color:#c51935!important}
+html:root body main .bk-article-share .bk-share-action:hover{background:#fff2f4!important;color:#a8142b!important;border-color:#a8142b!important}
+html:root body main .bk-article-share .bk-share-main:hover{background:#a8142b!important;color:#fff!important;border-color:#a8142b!important}
+html:root body main .bk-article-share .bk-share-status{color:#a8142b!important}
+html:root body main .bk-article-share .bk-share-action:focus-visible{outline-color:#a8142b!important}
