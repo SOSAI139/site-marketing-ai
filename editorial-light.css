@@ -9,3 +9,16 @@ header,nav,.bk-shared-shell,.bk-shared-top,.bk-shared-nav,.bk-site-header,.bk-ma
 header a,nav a,.bk-shared-shell a,.bk-main-nav a{color:#fff!important}
 .step{background:#fff!important;color:#202126;border-color:#dcdde1}
 footer{background:#ededee;color:#41434a}
+
+/* White magazine reading surfaces, with contrast-safe featured image overlay. */
+body .section,body .sectionhead,body .categories,body .news,body .tv,body .player-one-strip{background-color:#f6f6f4!important;color:#202126!important}
+body .section h2,body .section h3,body .section p,body .tv h3,body .tv p,body .news h3{color:#202126!important}
+body .hero{background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.93) 36%,rgba(255,255,255,.15) 75%),url('assets/hero-dancehall.webp') center/cover!important;color:#17191d!important}
+body .hero h1,body .hero p{color:#17191d!important}
+body .hero .copy{background:transparent!important}
+body .hero .cta,body .hero .tag,body .category .tag{color:#fff!important}
+body .category h3,body .category p,body .category small{color:#fff!important}
+body .news small{color:#555!important}
+body .outline{border-color:#b21c30;color:#b21c30!important}
+body .bk-shared-shell,body .bk-shared-shell *,body header,body header *,body nav,body nav *{color:#fff}
+@media(max-width:700px){body .hero{background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.65)),url('assets/hero-dancehall.webp') 60% center/cover!important}}
