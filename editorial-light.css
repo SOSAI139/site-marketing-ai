@@ -95,3 +95,11 @@ html:root body #bk-shop-entry .bk-home-feature-preview p{font-size:.94rem!import
 html:root body footer :is(a,p){line-height:1.6!important;color:#292a2f!important}
 html:root body .bk-read .bk-copy a:not(.button){text-decoration:underline;text-underline-offset:3px;color:#a8142b!important}
 @media(max-width:700px){html:root body .bk-read h1{font-size:clamp(1.85rem,7vw,2.35rem)!important;line-height:1.16!important}html:root body .bk-read .bk-copy :is(p,li){font-size:1.05rem!important;line-height:1.65!important}}
+
+/* Contrast audit: keep language selection and promotional links visible on white. */
+html:root body:has(main.bk-news) .bk-masthead-tools .bk-shared-lang[aria-pressed="true"],html:root body .bk-masthead .bk-shared-lang[aria-pressed="true"]{color:#a8142b!important;background:transparent!important}
+html:root body .bk-masthead .bk-shared-lang[aria-pressed="false"]{color:#52545b!important}
+html:root body .bk-news>p,html:root body .bk-news>p>span,html:root body .bk-news>p>a{color:#4c4e55!important}
+html:root body .bk-news .bk-shop-discovery a{color:#a8142b!important;text-decoration:underline;text-underline-offset:3px}
+html:root body .bk-news .bk-discover-filters input::placeholder,html:root body .bk-news #bk-discover-search::placeholder{color:#5f626b!important}
+html:root body .bk-read h1{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important;letter-spacing:-.027em!important}
