@@ -70,3 +70,9 @@ html:root body #bk-cookie-banner button{background:#c51935!important;color:#fff!
 html:root body :focus-visible{outline-color:#b51630!important}
 
 html:root body .skip:focus{background:#c51935!important;color:#fff!important}
+
+/* Final contrast pass: remove the old dark background between inner-page sections. */
+html:root body main{background-color:#fff!important;color:#18191c!important}
+html:root body .bk-masthead-submit,html:root body .bk-masthead-submit :is(span,strong,small){color:#fff!important}
+html:root body main audio{color-scheme:light!important}
+html:root body main .bk-read .bk-copy{background:#fff!important}
