@@ -1,0 +1,11 @@
+/* Babe Killa: light editorial palette; preserve dark navigation and media. */
+:root{color-scheme:light;--bg:#f6f6f4;--panel:#ffffff;--white:#17191d}
+html,body{background:#f6f6f4!important}body{color:#202126!important}
+main,article,.content,.page-content{color:#202126}
+main h1,main h2,main h3,article h1,article h2,article h3{color:#17191d}
+main p,main li,article p,article li{color:#34363b}
+main a:not(.button):not([class*=btn]),article a:not(.button):not([class*=btn]){color:#b21c30}
+header,nav,.bk-shared-shell,.bk-shared-top,.bk-shared-nav,.bk-site-header,.bk-main-nav{background:#17191e!important;color:#fff!important}
+header a,nav a,.bk-shared-shell a,.bk-main-nav a{color:#fff!important}
+.step{background:#fff!important;color:#202126;border-color:#dcdde1}
+footer{background:#ededee;color:#41434a}
