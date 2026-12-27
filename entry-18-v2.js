@@ -363,3 +363,10 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}windo
 
 /* A channel link leads to Babe Killa TV; the official embedded player remains unchanged. */
 (()=>{function sync(){const en=document.documentElement.lang.toLowerCase().startsWith('en');document.querySelectorAll('a[href]').forEach(a=>{if(a.dataset.bkChannelLocal==='1'){if(!a.childElementCount)a.textContent=en?'Babe Killa TV':'Babe Killa TV';return}let u;try{u=new URL(a.href,location.href)}catch(_){return}if(/^(?:www\.)?youtube\.com$/i.test(u.hostname)&&/^\/(?:@babekilla|channel\/UCse2v5YduBncqIVUIEso7lA)\/?$/i.test(u.pathname)){a.href='dj.html';a.removeAttribute('target');a.removeAttribute('rel');a.dataset.bkChannelLocal='1';a.setAttribute('aria-label','Babe Killa TV');if(!a.childElementCount)a.textContent='Babe Killa TV';else{a.replaceChildren(document.createTextNode('Babe Killa TV'))}}})}document.addEventListener('bk:language',()=>queueMicrotask(sync));window.addEventListener('pageshow',sync);sync()})();
+
+;(() => {
+  const links = document.querySelector('footer .footer-nav, footer .bk-footer-links');
+  if (links && !links.querySelector('a[href*="61597457546212"]')) {
+    links.insertAdjacentHTML('beforeend', '<a href="https://www.facebook.com/profile.php?id=61597457546212" target="_blank" rel="noopener noreferrer">Facebook</a>');
+  }
+})();
