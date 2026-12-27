@@ -15,7 +15,7 @@ html:root body :is(.bk-shared-lang,.lang,.bk-global-language button)[aria-presse
 html:root body :is(.bk-shared-lang,.lang,.bk-global-language button)[aria-pressed="true"]{color:#a8142b!important}
 html:root body :is(.bk-shared-menu,.bk-shared-search-panel,.menu,.search-panel){background:#fff!important;color:#18191c!important;border-color:#dedfe3!important;box-shadow:0 8px 24px #17191c15!important}
 html:root body :is(.bk-shared-menu,.menu,.search-panel) a{color:#18191c!important}
-html:root body :is(.site-footer,.bk-home-footer,footer){background:#f7f7f8!important;color:#18191c!important;border-color:#dddfe3!important}
+html:root body :is(.site-footer,.bk-home-footer,footer){background:#fff!important;color:#18191c!important;border-color:#dddfe3!important}
 html:root body footer :is(h1,h2,h3,h4,a,p,small,span){color:#35373d!important}
 html:root body footer .bk-footer-brandmark b{color:#c51935!important}
 html:root body :is(.section,.sectionhead,.categories,.news,.tv,.player-one-strip,.home-hero,.slice,.page-head,.bk-news,.bk-read,.bk-copy){background-color:#fff!important;color:#18191c!important}
@@ -28,7 +28,7 @@ html:root body :is(.bk-grid .bk-art.bk-art-photo,.category,.hero-media,.tvthumb,
 html:root body .hero{background:#fff!important;color:#18191c!important}
 html:root body .hero .copy{background:transparent!important;color:#18191c!important}
 html:root body .hero :is(h1,p){color:#18191c!important}
-html:root body .hero .hero-media{background:#f4f4f5!important}
+html:root body .hero .hero-media{background:#fff!important}
 html:root body .hero :is(.hero-arrow,.hero-motion){background:#fff!important;color:#18191c!important;border-color:#d5d6db!important}
 html:root body .hero .hero-dots button{background:#c5c6ca!important}
 html:root body .hero .hero-dots button[aria-current="true"]{background:#c51935!important}
@@ -36,10 +36,10 @@ html:root body :is(.news a,.player-one-strip,.ads-business,#bk-promote-home,#bk-
 html:root body :is(.news h3,.player-one-strip h2,.player-one-strip p,.ads-business p,.ads-business h2,#bk-promote-home p,#bk-promote-music p,#bk-promote-contact p){color:#18191c!important}
 html:root body .news small{color:#555760!important}
 html:root body #bk-shop-entry,html:root body #bk-shop-entry .bk-glamour-head{background:#fff!important;color:#18191c!important;border-color:#e0e0e3!important}
-html:root body #bk-shop-entry .bk-glamour-photos{background:#f5f5f5!important}
+html:root body #bk-shop-entry .bk-glamour-photos{background:#fff!important}
 html:root body #bk-shop-entry :is(h2,.bk-glamour-slogan,p,.bk-feature-heading strong,.bk-home-mag-copy strong,.bk-home-mag-copy>span,.bk-gifts-consent){color:#18191c!important}
 html:root body #bk-shop-entry :is(.bk-glamour-slogan strong,.bk-feature-heading small,.bk-home-mag-copy>small,.bk-home-mag-cta,.bk-glamour-note a){color:#a8142b!important}
-html:root body #bk-shop-entry :is(.bk-home-feature-preview,.bk-shop-magazine,.bk-shop-level-up){background:#fafafa!important;color:#18191c!important;border-color:#d9dbe1!important}
+html:root body #bk-shop-entry :is(.bk-home-feature-preview,.bk-shop-magazine,.bk-shop-level-up){background:#fff!important;color:#18191c!important;border-color:#d9dbe1!important}
 html:root body #bk-shop-entry .bk-shop-entry-links>a:not(.bk-shop-magazine):not(.bk-shop-level-up){background:#c51935!important;color:#fff!important;border-color:#c51935!important}
 html:root body #bk-shop-entry .bk-shop-entry-links>a:not(.bk-shop-magazine):not(.bk-shop-level-up) :is(span,small){color:#fff!important}
 html:root body #bk-shop-entry :is(.bk-featured-buy,.bk-home-shop-more){background:#c51935!important;color:#fff!important;border-color:#c51935!important}
@@ -76,3 +76,7 @@ html:root body main{background-color:#fff!important;color:#18191c!important}
 html:root body .bk-masthead-submit,html:root body .bk-masthead-submit :is(span,strong,small){color:#fff!important}
 html:root body main audio{color-scheme:light!important}
 html:root body main .bk-read .bk-copy{background:#fff!important}
+
+/* User's final direction: continuous white canvas through the footer. */
+html:root body :is(footer,.site-footer,.bk-home-footer,.bk-footer-bottom,.bk-home-footer-grid,.bk-home-footer-brand,.bk-legal-wrap,.bk-law-foot){background:#fff!important;color:#18191c!important;border-color:#e0e1e3!important}
+html:root body :is(.bk-glamour-photos,.hero-media,.bk-home-feature-preview,.bk-shop-magazine,.bk-shop-level-up){background-color:#fff!important}
