@@ -103,3 +103,6 @@ html:root body .bk-news>p,html:root body .bk-news>p>span,html:root body .bk-news
 html:root body .bk-news .bk-shop-discovery a{color:#a8142b!important;text-decoration:underline;text-underline-offset:3px}
 html:root body .bk-news .bk-discover-filters input::placeholder,html:root body .bk-news #bk-discover-search::placeholder{color:#5f626b!important}
 html:root body .bk-read h1{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important;letter-spacing:-.027em!important}
+
+/* One continuous brand-red divider before the global footer on every page. */
+html:root body :is(footer.site-footer,footer.bk-home-footer,body>footer){width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-inline:0!important;border-top:2px solid #c51935!important;background:#fff!important}
