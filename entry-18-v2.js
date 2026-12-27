@@ -110,30 +110,17 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
   banner.setAttribute('role','region');
   banner.setAttribute('aria-label','Cookies');
   banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:2147483646;max-width:440px;max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto;padding:16px;background:#211a2a;color:white;border:1px solid #a8759c;border-radius:14px;box-shadow:0 8px 32px #0009;font:15px/1.5 system-ui';
-  banner.innerHTML='<div id="bk-media-options"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-choice="no"></button><button type="button" data-choice="yes"></button></div></div><div id="bk-analytics-options" style="margin-top:12px"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-analytics="no"></button><button type="button" data-analytics="yes"></button></div></div><div id="bk-salesiq-options" style="margin-top:12px"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-salesiq="no"></button><button type="button" data-salesiq="yes"></button></div></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
-  const mediaOptions=banner.querySelector('#bk-media-options');
-  const analyticsOptions=banner.querySelector('#bk-analytics-options');
-  const bannerButtons=[...mediaOptions.querySelectorAll('button')];
-  const analyticsButtons=[...analyticsOptions.querySelectorAll('button')];
-  const salesiqOptions=banner.querySelector('#bk-salesiq-options');
-  const salesiqButtons=[...salesiqOptions.querySelectorAll('button')];
-  function refreshBanner(){
-    mediaOptions.hidden=choice!==null;
-    analyticsOptions.hidden=analyticsChoice!==null;
-    salesiqOptions.hidden=!window.BKSalesIQ||window.BKSalesIQ.getChoice()!==null;
-    banner.hidden=choice!==null&&analyticsChoice!==null&&salesiqOptions.hidden;
-  }
-  [...bannerButtons,...analyticsButtons,...salesiqButtons].forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
+  banner.innerHTML='<p data-consent-text style="margin:0 0 12px"></p><div style="display:flex;gap:10px"><button type="button" data-all="no"></button><button type="button" data-all="yes"></button></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
+  const consentKey='bk-consent-all-v1';
+  function storedConsent(){try{const v=localStorage.getItem(consentKey);return v==='yes'||v==='no'?v:null}catch(e){return null}}
+  let allConsent=storedConsent();
+  const buttons=[...banner.querySelectorAll('[data-all]')];
+  buttons.forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
+  function refreshBanner(){banner.hidden=allConsent!==null;}
   function renderBanner(){
-    mediaOptions.querySelector('p').textContent=local('Autoriser les lecteurs intégrés YouTube et Spotify ?','Allow embedded YouTube and Spotify players?');
-    analyticsOptions.querySelector('p').textContent=local('Statistiques facultatives : Google Analytics mesure les visites, l’écoute des extraits et les clics vers la boutique. Aucun suivi publicitaire.','Optional statistics: Google Analytics measures visits, preview plays and shop clicks. No advertising tracking.');
-    analyticsButtons[0].textContent=local('Refuser les statistiques','Decline analytics');
-    analyticsButtons[1].textContent=local('Autoriser les statistiques','Allow analytics');
-    salesiqOptions.querySelector('p').textContent=local('Clavardage et suivi des visites facultatifs par Zoho SalesIQ (pages consultées, témoins).','Optional Zoho SalesIQ chat and visitor tracking (page views, cookies).');
-    salesiqButtons[0].textContent=local('Refuser Zoho','Decline Zoho');
-    salesiqButtons[1].textContent=local('Autoriser Zoho','Allow Zoho');
-    bannerButtons[0].textContent=local('Refuser les lecteurs','Decline players');
-    bannerButtons[1].textContent=local('Autoriser les lecteurs','Allow players');
+    banner.querySelector('[data-consent-text]').textContent=local('Autorisez-vous les lecteurs YouTube et Spotify, les statistiques Google Analytics et le clavardage Zoho ? Ces services sont facultatifs.','Allow YouTube and Spotify players, Google Analytics statistics and Zoho chat? These services are optional.');
+    buttons[0].textContent=local('Refuser tout','Reject all');
+    buttons[1].textContent=local('Accepter tout','Accept all');
     banner.querySelector('a').textContent=local('Confidentialité et modifier mes choix','Privacy and change my choices');
     banner.querySelector('a').href=local('legal.html#cookies','legal.html#cookies-en');
   }
@@ -141,22 +128,43 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
   function setChoice(value){
     choice=value;
     try{localStorage.setItem(choiceKey,value);localStorage.removeItem(oldKey+'youtube');localStorage.removeItem(oldKey+'spotify')}catch(e){}
-    refreshBanner();
     if(value==='yes')pending.splice(0).forEach(fn=>fn());
     else pending.length=0;
   }
-  bannerButtons.forEach(button=>button.addEventListener('click',()=>setChoice(button.dataset.choice)));
-  analyticsButtons.forEach(button=>button.addEventListener('click',()=>{
-    analyticsChoice=button.dataset.analytics;
-    try{localStorage.setItem(analyticsKey,analyticsChoice)}catch(e){}
-    if(analyticsChoice==='yes')startAnalytics();else stopAnalytics();
+  function setAllConsent(value){
+    if(value!=='yes'&&value!=='no')return;
+    const previous=allConsent;
+    allConsent=value;
+    try{localStorage.setItem(consentKey,value)}catch(e){}
+    setChoice(value);
+    analyticsChoice=value;
+    try{localStorage.setItem(analyticsKey,value)}catch(e){}
+    if(value==='yes')startAnalytics();else stopAnalytics();
+    window.BKSalesIQ?.setChoice(value);
     refreshBanner();
-  }));
-  salesiqButtons.forEach(button=>button.addEventListener('click',()=>window.BKSalesIQ?.setChoice(button.dataset.salesiq)));
-  document.addEventListener('bk:salesiq-choice',refreshBanner);
+    // Already loaded third-party embeds and chat cannot be fully revoked without a reload.
+    if(value==='no'&&previous==='yes')location.reload();
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>setAllConsent(button.dataset.all)));
+  window.BKConsent={getChoice:()=>allConsent,setChoice:setAllConsent,open:()=>{allConsent=null;banner.hidden=false;renderBanner();}};
   document.body.append(banner);
+  if(allConsent!==null){
+    // A previous site-wide decision takes precedence over obsolete per-service preferences.
+    setChoice(allConsent);
+    analyticsChoice=allConsent;
+    try{localStorage.setItem(analyticsKey,allConsent)}catch(e){}
+    if(allConsent==='yes')startAnalytics();else stopAnalytics();
+    window.BKSalesIQ?.setChoice(allConsent);
+  }
   refreshBanner();
   if(analyticsChoice==='yes')startAnalytics();
+  window.addEventListener('storage',ev=>{
+    if(ev.key!==consentKey)return;
+    const next=storedConsent();
+    if(next===allConsent)return;
+    if(next===null){allConsent=null;refreshBanner();return}
+    setAllConsent(next);
+  });
   function ask(provider,allow){
     if(choice==='yes'){allow();return}
     if(choice==='no')return;
@@ -204,7 +212,7 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
       const pref=document.createElement('a');
       pref.className='bk-privacy-preferences';
       pref.style.cssText='display:inline-block;margin:8px 12px;color:inherit;text-decoration:underline;font-size:13px';
-      actions.push(()=>{pref.textContent=local('Préférences de confidentialité','Privacy choices');pref.href=local('legal.html#cookies','legal.html#cookies-en')});
+      actions.push(()=>{pref.textContent=local('Préférences de confidentialité','Privacy choices');pref.href='#';pref.onclick=(event)=>{event.preventDefault();window.BKConsent.open();}});
       privacyFooter.append(pref);
     }
     const clips=document.getElementById('locked-clips');
