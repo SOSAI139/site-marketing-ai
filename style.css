@@ -1,3 +1,4 @@
+@import url("editorial-light.css?v=20261227-white-v1");
 @font-face{font-family:Barlow;src:url(assets/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Space;src:url(assets/space-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--bg:#111018;--panel:#1b1926;--ink:#f9f6ff;--muted:#c4bdcf;--accent:#e6ff73;--line:#393444;--purple:#a189f3;--display:Barlow,"Arial Narrow",Impact,sans-serif;--body:Space,system-ui,sans-serif}
