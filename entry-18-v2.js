@@ -109,23 +109,29 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
   banner.id='bk-cookie-banner';
   banner.setAttribute('role','region');
   banner.setAttribute('aria-label','Cookies');
-  banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:2147483646;max-width:440px;margin:auto;padding:16px;background:#211a2a;color:white;border:1px solid #a8759c;border-radius:14px;box-shadow:0 8px 32px #0009;font:15px/1.5 system-ui';
-  banner.innerHTML='<div id="bk-media-options"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-choice="no"></button><button type="button" data-choice="yes"></button></div></div><div id="bk-analytics-options" style="margin-top:12px"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-analytics="no"></button><button type="button" data-analytics="yes"></button></div></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
+  banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:2147483646;max-width:440px;max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto;padding:16px;background:#211a2a;color:white;border:1px solid #a8759c;border-radius:14px;box-shadow:0 8px 32px #0009;font:15px/1.5 system-ui';
+  banner.innerHTML='<div id="bk-media-options"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-choice="no"></button><button type="button" data-choice="yes"></button></div></div><div id="bk-analytics-options" style="margin-top:12px"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-analytics="no"></button><button type="button" data-analytics="yes"></button></div></div><div id="bk-salesiq-options" style="margin-top:12px"><p style="margin:0 0 8px"></p><div style="display:flex;gap:10px"><button type="button" data-salesiq="no"></button><button type="button" data-salesiq="yes"></button></div></div><a href="legal.html#cookies" style="display:block;margin-top:8px;color:#ffd0e5"></a>';
   const mediaOptions=banner.querySelector('#bk-media-options');
   const analyticsOptions=banner.querySelector('#bk-analytics-options');
   const bannerButtons=[...mediaOptions.querySelectorAll('button')];
   const analyticsButtons=[...analyticsOptions.querySelectorAll('button')];
+  const salesiqOptions=banner.querySelector('#bk-salesiq-options');
+  const salesiqButtons=[...salesiqOptions.querySelectorAll('button')];
   function refreshBanner(){
     mediaOptions.hidden=choice!==null;
     analyticsOptions.hidden=analyticsChoice!==null;
-    banner.hidden=choice!==null&&analyticsChoice!==null;
+    salesiqOptions.hidden=!window.BKSalesIQ||window.BKSalesIQ.getChoice()!==null;
+    banner.hidden=choice!==null&&analyticsChoice!==null&&salesiqOptions.hidden;
   }
-  [...bannerButtons,...analyticsButtons].forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
+  [...bannerButtons,...analyticsButtons,...salesiqButtons].forEach(button=>button.style.cssText='flex:1;min-height:44px;border:0;border-radius:9px;background:#ffb1d3;color:#211425;font-weight:700;cursor:pointer');
   function renderBanner(){
     mediaOptions.querySelector('p').textContent=local('Autoriser les lecteurs intégrés YouTube et Spotify ?','Allow embedded YouTube and Spotify players?');
     analyticsOptions.querySelector('p').textContent=local('Statistiques facultatives : Google Analytics mesure les visites, l’écoute des extraits et les clics vers la boutique. Aucun suivi publicitaire.','Optional statistics: Google Analytics measures visits, preview plays and shop clicks. No advertising tracking.');
     analyticsButtons[0].textContent=local('Refuser les statistiques','Decline analytics');
     analyticsButtons[1].textContent=local('Autoriser les statistiques','Allow analytics');
+    salesiqOptions.querySelector('p').textContent=local('Clavardage et suivi des visites facultatifs par Zoho SalesIQ (pages consultées, témoins).','Optional Zoho SalesIQ chat and visitor tracking (page views, cookies).');
+    salesiqButtons[0].textContent=local('Refuser Zoho','Decline Zoho');
+    salesiqButtons[1].textContent=local('Autoriser Zoho','Allow Zoho');
     bannerButtons[0].textContent=local('Refuser les lecteurs','Decline players');
     bannerButtons[1].textContent=local('Autoriser les lecteurs','Allow players');
     banner.querySelector('a').textContent=local('Confidentialité et modifier mes choix','Privacy and change my choices');
@@ -146,6 +152,8 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
     if(analyticsChoice==='yes')startAnalytics();else stopAnalytics();
     refreshBanner();
   }));
+  salesiqButtons.forEach(button=>button.addEventListener('click',()=>window.BKSalesIQ?.setChoice(button.dataset.salesiq)));
+  document.addEventListener('bk:salesiq-choice',refreshBanner);
   document.body.append(banner);
   refreshBanner();
   if(analyticsChoice==='yes')startAnalytics();
