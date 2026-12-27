@@ -302,7 +302,7 @@ render();document.addEventListener('bk:language',render);new MutationObserver(re
 (()=>{if(document.querySelector('script[data-bk-article-video]'))return;const s=document.createElement('script');s.src='bk-article-video.js?v=owned-only-20261226';s.dataset.bkArticleVideo='1';document.head.append(s)})();
 
 /* Shared masthead: the same navigation is also loaded by shared-header.js. */
-(()=>{if(document.getElementById('bk-masthead-runtime'))return;const s=document.createElement('script');s.id='bk-masthead-runtime';s.src='bk-masthead.js?v=20261227-unified';s.async=false;document.head.append(s)})();
+(()=>{if(document.getElementById('bk-masthead-runtime'))return;const s=document.createElement('script');s.id='bk-masthead-runtime';s.src='bk-masthead.js?v=20261227-unified-mobile';s.async=false;document.head.append(s)})();
 
 /* Compact display advertising; keep the editorial layout the focal point. */
 (()=>{if(document.getElementById('bk-compact-ad-style'))return;const style=document.createElement('style');style.id='bk-compact-ad-style';style.textContent=`
