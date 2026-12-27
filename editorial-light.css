@@ -106,3 +106,17 @@ html:root body .bk-read h1{font-family:Georgia,'Times New Roman',serif!important
 
 /* One continuous brand-red divider before the global footer on every page. */
 html:root body :is(footer.site-footer,footer.bk-home-footer,body>footer){width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-inline:0!important;border-top:2px solid #c51935!important;background:#fff!important}
+
+/* Product callout in editorial articles: use the same white magazine palette. */
+html:root body main.bk-read article .bk-editorial-conversion{
+  background:#fff!important;color:#18191c!important;border:1px solid #d9dbe0!important;border-left:4px solid #c51935!important;box-shadow:none!important
+}
+html:root body main.bk-read article .bk-editorial-conversion :is(h2,h3){color:#18191c!important}
+html:root body main.bk-read article .bk-editorial-conversion :is(p,li,.bk-editorial-disclosure){color:#25262a!important}
+html:root body main.bk-read article .bk-editorial-conversion small{color:#a8142b!important}
+html:root body main.bk-read article .bk-editorial-conversion a:not(.bk-editorial-buy){color:#a8142b!important}
+html:root body main.bk-read article .bk-editorial-conversion .bk-editorial-listen{background:#fff!important;color:#a8142b!important;border-color:#c51935!important}
+html:root body main.bk-read article .bk-editorial-conversion .bk-editorial-buy{background:#c51935!important;color:#fff!important;border-color:#c51935!important}
+html:root body main.bk-read article .bk-editorial-conversion .bk-editorial-buy:hover{background:#a8142b!important;color:#fff!important}
+html:root body main.bk-read article .bk-editorial-conversion a:focus-visible{outline-color:#a8142b!important}
+html:root body main.bk-read article .bk-editorial-conversion .bk-editorial-product img{border-color:#d9dbe0!important}
