@@ -1,24 +1,72 @@
-/* Babe Killa: light editorial palette; preserve dark navigation and media. */
-:root{color-scheme:light;--bg:#f6f6f4;--panel:#ffffff;--white:#17191d}
-html,body{background:#f6f6f4!important}body{color:#202126!important}
-main,article,.content,.page-content{color:#202126}
-main h1,main h2,main h3,article h1,article h2,article h3{color:#17191d}
-main p,main li,article p,article li{color:#34363b}
-main a:not(.button):not([class*=btn]),article a:not(.button):not([class*=btn]){color:#b21c30}
-header,nav,.bk-shared-shell,.bk-shared-top,.bk-shared-nav,.bk-site-header,.bk-main-nav{background:#17191e!important;color:#fff!important}
-header a,nav a,.bk-shared-shell a,.bk-main-nav a{color:#fff!important}
-.step{background:#fff!important;color:#202126;border-color:#dcdde1}
-footer{background:#ededee;color:#41434a}
+/* Babe Killa Magazine — light editorial palette, 27 December 2026.
+   Colour only. Layout, art, images, links, players and ad placement are unchanged. */
+html:root{color-scheme:light!important;--bg:#fff!important;--panel:#fff!important;--ink:#18191c!important;--white:#18191c!important;--muted:#555760!important;--accent:#c51935!important;--line:#dddfe3!important;--purple:#9d263b!important}
+html:root,html:root body{background:#fff!important;color:#18191c!important}
+html:root body main,html:root body .wrap,html:root body .bk-read,html:root body .bk-news,html:root body .oss-wrap,html:root body .bp-main{color:#18191c!important}
+html:root body main :is(h1,h2,h3,h4),html:root body article :is(h1,h2,h3,h4){color:#18191c!important}
+html:root body main :is(p,li,figcaption,small),html:root body article :is(p,li,figcaption,small){color:#45474d}
+html:root body :is(.lead,.muted,.section-head p,.bk-copy p,.bk-copy li,.bk-desc p,.bk-read .lead,.bk-byline,.bk-meta,.bk-news .bk-desc small,.bk-read article>.lead,.oss-note,.bp-muted){color:#45474d!important}
+html:root body :is(main,article) a:not(.button):not(.cta):not(.bk-vitrine-card):not(.bk-shop-magazine):not(.bk-shop-level-up):not(.bp-btn):not(.poster):hover{color:#b51630}
+html:root body :is(.kicker,.eyebrow,.bk-offer-kicker,.bp-eyebrow,.bk-meta a,.bk-copy a,.bk-read figcaption a,.bk-read .bk-byline a,.bk-read .bk-copy a,.editorial a:not(.button):not(.poster)){color:#a8142b!important}
+html:root body :is(.bk-shared-shell,.bk-shared-top,.bk-shared-nav,.bk-site-header,.bk-main-nav,.site-header,.site-header .site-nav,.site-header .wrap,body>header,body>nav:not(.menu)){background:#fff!important;color:#18191c!important;border-color:#dedfe3!important}
+html:root body :is(.bk-shared-shell,.bk-site-header,.site-header,body>header,body>nav:not(.menu)) :is(a,button,small,span),html:root body .bk-main-nav a{color:#18191c!important}
+html:root body :is(.brand b,.bk-shared-brand b,.site-header .logo span,.bk-footer-brandmark b,.bk-site-header .brand b){color:#c51935!important}
+html:root body :is(.bk-shared-lang,.lang,.bk-global-language button)[aria-pressed="false"]{color:#70727b!important}
+html:root body :is(.bk-shared-lang,.lang,.bk-global-language button)[aria-pressed="true"]{color:#a8142b!important}
+html:root body :is(.bk-shared-menu,.bk-shared-search-panel,.menu,.search-panel){background:#fff!important;color:#18191c!important;border-color:#dedfe3!important;box-shadow:0 8px 24px #17191c15!important}
+html:root body :is(.bk-shared-menu,.menu,.search-panel) a{color:#18191c!important}
+html:root body :is(.site-footer,.bk-home-footer,footer){background:#f7f7f8!important;color:#18191c!important;border-color:#dddfe3!important}
+html:root body footer :is(h1,h2,h3,h4,a,p,small,span){color:#35373d!important}
+html:root body footer .bk-footer-brandmark b{color:#c51935!important}
+html:root body :is(.section,.sectionhead,.categories,.news,.tv,.player-one-strip,.home-hero,.slice,.page-head,.bk-news,.bk-read,.bk-copy){background-color:#fff!important;color:#18191c!important}
+html:root body :is(.card,.card-body,.bk-grid article,.bk-news article,.bk-news .bk-tile,.bk-news .bk-card,.bk-news .bk-card-body,.bk-read article>aside a,.featured-video,.join,.editorial,.editorial-card,.artist-tile,.oss-card,.step,.bp-card,.bp-steps article,.bp-order,.bp-hero,.ad-card,.bk-read .bk-copy blockquote){background:#fff!important;color:#18191c!important;border-color:#dddfe3!important;box-shadow:none}
+html:root body :is(.card,.bk-tile,.artist-tile,.oss-card,.bp-card):hover{border-color:#c51935!important}
+html:root body :is(.card-body,.bk-desc,.artist-tile .copy,.oss-card,.bp-card) :is(h2,h3,p,small,strong){color:#18191c!important}
+html:root body :is(.card-body,.bk-desc,.artist-tile .copy,.oss-card,.bp-card) :is(p,small){color:#50525a!important}
+html:root body :is(.card .cover,.bk-grid .bk-art:not(.bk-art-photo),.editorial .cover){background-color:#f4f4f5!important;background-image:linear-gradient(145deg,#f9f9fa,#eeeef0)!important}
+html:root body :is(.bk-grid .bk-art.bk-art-photo,.category,.hero-media,.tvthumb,.tv-thumb,.bk-vitrine-photo,.bk-player .bk-play,.bk-photo-brand,.bk-vitrine-mark,.bk-home-photo-mark){/* media contrast stays independent of editorial background */}
+html:root body .hero{background:#fff!important;color:#18191c!important}
+html:root body .hero .copy{background:transparent!important;color:#18191c!important}
+html:root body .hero :is(h1,p){color:#18191c!important}
+html:root body .hero .hero-media{background:#f4f4f5!important}
+html:root body .hero :is(.hero-arrow,.hero-motion){background:#fff!important;color:#18191c!important;border-color:#d5d6db!important}
+html:root body .hero .hero-dots button{background:#c5c6ca!important}
+html:root body .hero .hero-dots button[aria-current="true"]{background:#c51935!important}
+html:root body :is(.news a,.player-one-strip,.ads-business,#bk-promote-home,#bk-promote-music,#bk-promote-contact){background:#fff!important;color:#18191c!important;border-color:#dddfe3!important}
+html:root body :is(.news h3,.player-one-strip h2,.player-one-strip p,.ads-business p,.ads-business h2,#bk-promote-home p,#bk-promote-music p,#bk-promote-contact p){color:#18191c!important}
+html:root body .news small{color:#555760!important}
+html:root body #bk-shop-entry,html:root body #bk-shop-entry .bk-glamour-head{background:#fff!important;color:#18191c!important;border-color:#e0e0e3!important}
+html:root body #bk-shop-entry .bk-glamour-photos{background:#f5f5f5!important}
+html:root body #bk-shop-entry :is(h2,.bk-glamour-slogan,p,.bk-feature-heading strong,.bk-home-mag-copy strong,.bk-home-mag-copy>span,.bk-gifts-consent){color:#18191c!important}
+html:root body #bk-shop-entry :is(.bk-glamour-slogan strong,.bk-feature-heading small,.bk-home-mag-copy>small,.bk-home-mag-cta,.bk-glamour-note a){color:#a8142b!important}
+html:root body #bk-shop-entry :is(.bk-home-feature-preview,.bk-shop-magazine,.bk-shop-level-up){background:#fafafa!important;color:#18191c!important;border-color:#d9dbe1!important}
+html:root body #bk-shop-entry .bk-shop-entry-links>a:not(.bk-shop-magazine):not(.bk-shop-level-up){background:#c51935!important;color:#fff!important;border-color:#c51935!important}
+html:root body #bk-shop-entry .bk-shop-entry-links>a:not(.bk-shop-magazine):not(.bk-shop-level-up) :is(span,small){color:#fff!important}
+html:root body #bk-shop-entry :is(.bk-featured-buy,.bk-home-shop-more){background:#c51935!important;color:#fff!important;border-color:#c51935!important}
+html:root body :is(.bk-vitrine,.bk-vitrine-card,.tv-list,.tv-discovery,.tv-item,.tv-convert,.tv-engagement,.tv-channel-links,.bk-news>header,.bk-news .bk-discover,.bk-discover,.bk-news .bk-news-featured,.bk-news #bk-editorial-offers,#bk-editorial-offers .bk-offer-card,#bk-gallery-pager){background:#fff!important;color:#18191c!important;border-color:#dddfe3!important}
+html:root body :is(.tv-item[aria-current="true"],.tv-item:hover,.bk-news .bk-tile:hover){background:#fff3f5!important;border-color:#c51935!important}
+html:root body :is(.bk-vitrine-title,.bk-vitrine-card strong,.tv-item-text strong,.tv-list h2,.bk-discover h2,.bk-discover label,#bk-editorial-offers h2,#bk-editorial-offers p,#bk-editorial-offers .bk-offer-card strong,.tv-convert p,.tv-engagement-note){color:#18191c!important}
+html:root body :is(.bk-vitrine-meta,.tv-item-text small,.tv-search-count,.tv-search label,.bk-discover p,#bk-gallery-pager .bk-gallery-status,#bk-gallery-pager .bk-gallery-ellipsis,#bk-editorial-offers .bk-offer-card small){color:#555760!important}
+html:root body #bk-editorial-offers .bk-offer-card.bk-offer-featured{background:#fff2f4!important;border-color:#c51935!important}
+html:root body :is(#bk-editorial-offers .bk-offer-gift a,#bk-editorial-offers .bk-offer-listen,.bk-vitrine-cta.secondary,.tv-convert-actions .tv-browse,.tv-engagement .tv-like,.tv-channel-links a,.outline,.bp-outline){background:#fff!important;color:#a8142b!important;border-color:#c51935!important}
+html:root body :is(#bk-listen-now,#bk-dj-packs .bk-pack,#bk-dj-packs .bk-pack-preview,#bk-listen-now .bk-pack-preview,#bk-dj-packs .bk-purchase-guide,.bk-purchase-guide details,.content-note,.bp-note,.bp-result){background:#fff!important;color:#18191c!important;border-color:#dddfe3!important}
+html:root body :is(#bk-dj-packs .bk-pack-featured,.bp-card.bp-highlight){background:#fff7f8!important;border-color:#c51935!important}
+html:root body :is(#bk-dj-packs .bk-pack h3,#bk-dj-packs .bk-tracklist,#bk-dj-packs .bk-purchase-guide details,#bk-dj-packs summary,#bk-dj-packs .bk-buy-facts strong,#bk-dj-packs .bk-buy-facts p,#bk-dj-packs .bk-purchase-guide details p,#bk-dj-packs .bk-pack-preview p,#bk-listen-now .bk-listen-note,#bk-stream-albums .bk-stream-note,#bk-dj-packs .bk-pack-value,#bk-dj-packs .bk-buy-help){color:#18191c!important}
+html:root body :is(#bk-dj-packs .bk-duration,#bk-dj-packs .bk-preview-jump a,#bk-listen-now .bk-preview-to-pack,#bk-dj-packs .bk-buy-help a,.bp-price,.bp-main a:not(.bp-btn)){color:#a8142b!important}
+html:root body :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,select option,.bk-discover input,.bk-discover select,.tv-search input){background:#fff!important;color:#18191c!important;border-color:#bfc1c8!important;color-scheme:light!important}
+html:root body :is(input,textarea)::placeholder{color:#686a72!important}
+html:root body :is(.filters button,.bk-vitrine-tabs button,.tv-filter,#bk-gallery-pager button,.bk-video-controls button,.button:not(.primary)){background:#fff!important;color:#18191c!important;border-color:#c9cbd0!important}
+html:root body :is(.filters button[aria-pressed="true"],.bk-vitrine-tabs button[aria-pressed="true"],.tv-filter.is-active,#bk-gallery-pager button[aria-current="page"],.button.primary,.cta,.bp-btn,.bk-vitrine-cta:not(.secondary),#bk-promote-home>a,#bk-promote-music>a,#bk-promote-contact>a,.tv-subscribe){background:#c51935!important;color:#fff!important;border-color:#c51935!important}
+html:root body :is(.filters button[aria-pressed="true"],.button.primary,.cta,.bp-btn,.bk-vitrine-cta:not(.secondary),.tv-subscribe) :is(span,strong,small){color:#fff!important}
+html:root body :is(.category .tag,.category h3,.category p,.category small,.bk-art span,.bk-art b,.bk-vitrine-mark,.bk-vitrine-mark small,.bk-home-photo-mark,.bk-home-photo-mark small,.bk-photo-brand,.bk-photo-brand small,.tv-poster .tv-logo,.tv-poster .tv-tag,.tv-playbtn,.bk-player .bk-play span,.bk-player .bk-play small){color:#fff!important}
+html:root body :is(.bk-vitrine-mark b,.bk-home-photo-mark b,.bk-photo-brand b,.bk-photo-brand span){color:#ff586f!important}
+html:root body :is(.tv-screen,.tv-poster,.tv-bar,.tv-now,.tv-fallback,.tv-ai,.tv-tracks,.dj-player-screen,.media-frame,.bk-player,.bk-player>div){/* existing video-player stage retains its contrast */}
+html:root body .tv-bar :is(small,span,strong,button),html:root body .tv-screen :is(p,h2,h3,small,strong),html:root body .tv-poster :is(p,h2,h3,small,strong){color:#fff!important}
+html:root body .bk-read .bk-player figcaption{background:#fff!important;color:#34363b!important}
+html:root body #bk-cookie-banner{background:#fff!important;color:#18191c!important;border-color:#dddfe3!important}
+html:root body #bk-cookie-banner p{color:#18191c!important}
+html:root body #bk-cookie-banner a{color:#a8142b!important}
+html:root body #bk-cookie-banner button{background:#c51935!important;color:#fff!important}
+html:root body :focus-visible{outline-color:#b51630!important}
 
-/* White magazine reading surfaces, with contrast-safe featured image overlay. */
-body .section,body .sectionhead,body .categories,body .news,body .tv,body .player-one-strip{background-color:#f6f6f4!important;color:#202126!important}
-body .section h2,body .section h3,body .section p,body .tv h3,body .tv p,body .news h3{color:#202126!important}
-body .hero{background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.93) 36%,rgba(255,255,255,.15) 75%),url('assets/hero-dancehall.webp') center/cover!important;color:#17191d!important}
-body .hero h1,body .hero p{color:#17191d!important}
-body .hero .copy{background:transparent!important}
-body .hero .cta,body .hero .tag,body .category .tag{color:#fff!important}
-body .category h3,body .category p,body .category small{color:#fff!important}
-body .news small{color:#555!important}
-body .outline{border-color:#b21c30;color:#b21c30!important}
-body .bk-shared-shell,body .bk-shared-shell *,body header,body header *,body nav,body nav *{color:#fff}
-@media(max-width:700px){body .hero{background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.65)),url('assets/hero-dancehall.webp') 60% center/cover!important}}
+html:root body .skip:focus{background:#c51935!important;color:#fff!important}
