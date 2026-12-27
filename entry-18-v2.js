@@ -40,6 +40,34 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
   function cleanLocation(raw,originOnly=false){
     try{const u=new URL(raw,location.origin);return (u.protocol==='https:'||u.protocol==='http:')?(originOnly?u.origin+'/':u.origin+u.pathname):''}catch(e){return ''}
   }
+  // Only approved, non-identifying marketing labels may be sent to Analytics.
+  const campaignAllowlist={
+    utm_source:new Set(['youtube','facebook','instagram','tiktok','x','cry808','torontodancehall','babekilla','newsletter']),
+    utm_medium:new Set(['organic_social','referral','display','email']),
+    utm_campaign:new Set(['cadeaux_7j_202612','prospection_202612','magazine_jan2027','workout_launch','caribbean_launch','house_ads']),
+    utm_content:new Set(['channel_profile','channel_trailer','magazine_short','community_levelup','hiphop_pin','gouyad_pin','download_pin','carousel','teaser','homepage_custom','homepage_events','tv_custom','tv_events','article_custom','article_events','content_custom','content_events','magazine','level_up','two_gifts','test_assistant_20261227'])
+  };
+  function campaignAttribution(raw){
+    const fields={};
+    const cleaned=cleanLocation(raw);
+    try{
+      const url=new URL(raw,location.origin),safe=new URL(cleaned);
+      if(url.origin!==location.origin)return {page_location:cleaned};
+      const mapping={utm_source:'campaign_source',utm_medium:'campaign_medium',utm_campaign:'campaign_name',utm_content:'campaign_content'};
+      // Require an approved campaign, origin and medium; do not transmit unknown values or any other query.
+      for(const key of ['utm_source','utm_medium','utm_campaign']){
+        if(url.searchParams.getAll(key).length!==1||!campaignAllowlist[key].has(url.searchParams.get(key)))return {page_location:cleaned};
+      }
+      for(const key of Object.keys(mapping)){
+        const values=url.searchParams.getAll(key),value=values[0];
+        if(values.length===1&&campaignAllowlist[key].has(value)){
+          safe.searchParams.set(key,value);
+          fields[mapping[key]]=value;
+        }
+      }
+      return {page_location:safe.href,...fields};
+    }catch(e){return {page_location:cleaned}}
+  }
   function stopAnalytics(){
     window['ga-disable-'+measurementId]=true;
     // Remove this site's Analytics cookies when permission is withdrawn.
@@ -59,7 +87,7 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
     window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js',new Date());
     const ref=document.referrer?cleanLocation(document.referrer,true):'';
-    window.gtag('config',measurementId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:cleanLocation(location.href),page_referrer:ref});
+    window.gtag('config',measurementId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,...campaignAttribution(location.href),page_referrer:ref});
     const tag=document.createElement('script');
     tag.async=true;
     tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(measurementId);
@@ -67,7 +95,7 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
   }
   function eventMeasure(name,params){
     if(analyticsChoice==='yes'&&analyticsStarted&&typeof window.gtag==='function'){
-      window.gtag('event',name,{...params,send_to:measurementId,page_location:cleanLocation(location.href)});
+      window.gtag('event',name,{...params,send_to:measurementId,page_location:campaignAttribution(location.href).page_location});
     }
   }
   document.addEventListener('click',ev=>{
