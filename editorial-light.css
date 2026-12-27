@@ -61,7 +61,16 @@ html:root body :is(.filters button[aria-pressed="true"],.button.primary,.cta,.bp
 html:root body :is(.category .tag,.category h3,.category p,.category small,.bk-art span,.bk-art b,.bk-vitrine-mark,.bk-vitrine-mark small,.bk-home-photo-mark,.bk-home-photo-mark small,.bk-photo-brand,.bk-photo-brand small,.tv-poster .tv-logo,.tv-poster .tv-tag,.tv-playbtn,.bk-player .bk-play span,.bk-player .bk-play small){color:#fff!important}
 html:root body :is(.bk-vitrine-mark b,.bk-home-photo-mark b,.bk-photo-brand b,.bk-photo-brand span){color:#ff586f!important}
 html:root body :is(.tv-screen,.tv-poster,.tv-bar,.tv-now,.tv-fallback,.tv-ai,.tv-tracks,.dj-player-screen,.media-frame,.bk-player,.bk-player>div){/* existing video-player stage retains its contrast */}
-html:root body .tv-bar :is(small,span,strong,button),html:root body .tv-screen :is(p,h2,h3,small,strong),html:root body .tv-poster :is(p,h2,h3,small,strong){color:#fff!important}
+html:root body .tv-screen :is(p,h2,h3,small,strong),html:root body .tv-poster :is(p,h2,h3,small,strong){color:#fff!important}
+/* TV info bar is white in the light editorial theme; retain dark readable text and controls. */
+html:root body .tv-bar{background:#fff!important;color:#18191c!important;border-color:#d6d8dd!important}
+html:root body .tv-bar :is(.tv-now strong,.tv-now span){color:#18191c!important}
+html:root body .tv-bar :is(.tv-now small,.tv-badge,.tv-badge span){color:#45474d!important}
+html:root body .tv[data-state=playing] .tv-bar :is(.tv-badge,.tv-badge span){color:#ad1030!important;border-color:#ad1030!important}
+html:root body .tv-bar .tv-ctrl button{color:#18191c!important;background:#fff!important;border-color:#b7bbc4!important}
+html:root body .tv-bar .tv-ctrl button:hover,html:root body .tv-bar .tv-ctrl button:focus-visible{color:#ad1030!important;border-color:#ad1030!important;background:#fff5f7!important}
+html:root body .tv-bar .tv-ctrl button:focus-visible{outline:2px solid #ad1030!important;outline-offset:2px}
+
 html:root body .bk-read .bk-player figcaption{background:#fff!important;color:#34363b!important}
 html:root body #bk-cookie-banner{background:#fff!important;color:#18191c!important;border-color:#dddfe3!important}
 html:root body #bk-cookie-banner p{color:#18191c!important}
