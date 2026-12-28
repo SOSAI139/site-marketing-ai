@@ -523,3 +523,13 @@ body>nav:not(.menu)>a,.site-header .site-nav>a{display:inline-flex!important;fle
 /* Keep country and genre dropdown options readable on dark backgrounds. */
 .bk-news .bk-discover-filters select,
 .bk-news .bk-discover-filters select option{background-color:#100e18;color:#fff;color-scheme:dark}
+
+/* 2026-12-27 — editorial shop cards: white background and accessible contrast */
+html body main .bk-editorial-conversion,html body .bk-story .bk-editorial-conversion{background:#fff!important;color:#19191c!important;border-color:#d9d9df!important;border-left-color:#cb1632!important}
+html body main .bk-editorial-conversion h2,html body .bk-story .bk-editorial-conversion h2{color:#19191c!important}
+html body main .bk-editorial-conversion small,html body main .bk-editorial-conversion a{color:#a3112c!important}
+html body main .bk-editorial-conversion p,html body main .bk-editorial-conversion .bk-editorial-disclosure{color:#34343b!important}
+html body main .bk-editorial-conversion .bk-editorial-buttons a{background:#fff!important;border:1px solid #b41632!important;color:#a3112c!important}
+html body main .bk-editorial-conversion .bk-editorial-buttons .bk-editorial-buy{background:#b7162e!important;color:#fff!important;border-color:#b7162e!important}
+html body main .bk-editorial-conversion .bk-editorial-buttons a:focus-visible{outline:3px solid #1769ab!important;outline-offset:3px!important}
+html body main .bk-editorial-conversion .bk-editorial-product img{border-color:#dedee3!important}
