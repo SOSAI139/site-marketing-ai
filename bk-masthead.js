@@ -22,7 +22,6 @@ const primary=[
  ['music.html','MUSIQUE','MUSIC'],
  ['artistes.html','ARTISTES','ARTISTS'],
  ['dj.html','VIDÉOS','VIDEOS'],
- ['formation.html','FORMATION','TRAINING'],
  ['index.html#bk-shop-entry','BOUTIQUE','SHOP']
 ];
 const secondary=[
@@ -46,7 +45,6 @@ function syncLinks(container,items){
   const label=en?english:fr;if(a.textContent!==label)a.textContent=label;
   const u=new URL(href,location.href);let active=u.pathname===location.pathname&&(!u.hash||u.hash===location.hash);
   if(container===nav&&href==='blog.html'&&(document.querySelector('main.bk-read')&&!/\/(?:mixxx-|dj-basics-daily-training)/i.test(location.pathname)))active=true;
-  if(container===nav&&href==='formation.html'&&/\/(?:mixxx-|dj-basics-daily-training)/i.test(location.pathname))active=true;
   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
 }
