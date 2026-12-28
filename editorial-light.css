@@ -182,3 +182,6 @@ html:root body .bk-read .bk-editorial-media .bk-owned-video-figure iframe{width:
 
 /* 2026-12-28 — Formation retirée de la navigation publique; le contenu reste archivé. */
 html:root body :is(nav,#menu,.bk-shared-menu) a[href="formation.html"],html:root body :is(nav,#menu,.bk-shared-menu) a[href="./formation.html"],html:root body :is(nav,#menu,.bk-shared-menu) a[href="/formation.html"]{display:none!important}
+
+/* 2026-12-28 — Boutique fait partie de l’accueil, pas une rubrique séparée. */
+html:root body :is(nav,#menu,.bk-shared-menu) a[href="index.html#bk-shop-entry"],html:root body :is(nav,#menu,.bk-shared-menu) a[href="./index.html#bk-shop-entry"],html:root body :is(nav,#menu,.bk-shared-menu) a[href="/index.html#bk-shop-entry"],html:root body :is(nav,#menu,.bk-shared-menu) a[href="#bk-shop-entry"]{display:none!important}
