@@ -21,8 +21,7 @@ const primary=[
  ['blog.html','ACTUALITÉS','NEWS'],
  ['music.html','MUSIQUE','MUSIC'],
  ['artistes.html','ARTISTES','ARTISTS'],
- ['dj.html','VIDÉOS','VIDEOS'],
- ['index.html#bk-shop-entry','BOUTIQUE','SHOP']
+ ['dj.html','VIDÉOS','VIDEOS']
 ];
 const secondary=[
  ['index.html','Accueil','Home'],
