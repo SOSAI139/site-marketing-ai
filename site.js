@@ -102,7 +102,7 @@ if(topics&&queryField){
  let count=0;
  for(const card of cards){
   const text=norm(card.textContent);
-  const topicMatch=tab==='0'||card.dataset.topic===tab;
+  const topicMatch=tab==='0'?(card.dataset.topic!=='15'||country==='haiti'||terms.length>0||discoverTerms.length>0):card.dataset.topic===tab;
   const countryMatch=country==='all'||card.dataset.country===country;
   const genreText=norm((card.querySelector('.bk-desc small')?.textContent||'')+' '+(card.querySelector('.bk-desc h2')?.textContent||''));
   const genreMatch=genre==='all'||(genreTerms[genre]||[genre]).some(term=>genreText.includes(norm(term)));
