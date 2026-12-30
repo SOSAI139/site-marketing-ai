@@ -18,3 +18,20 @@ html[lang^="fr"] .mag-landing [lang="en"],html[lang^="en"] .mag-landing [lang="f
 .mag-last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;border:1px solid #e9d3df;border-radius:14px;padding:clamp(21px,4vw,35px);background:#f8e3eb!important}.mag-last .mag-reassure{margin-top:9px!important}
 @media(max-width:850px){.mag-hero{grid-template-columns:minmax(0,1.15fr) minmax(210px,.85fr);gap:20px}.mag-hero h1{font-size:clamp(34px,5vw,49px)!important}.mag-cta-row{gap:7px}.mag-download{flex:1 1 100%;min-height:56px!important}.mag-preview-grid{gap:10px}.mag-preview-copy{padding:13px}.mag-preview-copy h3{font-size:20px!important}}
 @media(max-width:600px){.mag-landing{padding:21px 14px 36px}.mag-hero{grid-template-columns:1fr;gap:22px;padding:22px 17px;border-radius:13px;margin-bottom:34px}.mag-hero h1{font-size:clamp(37px,10vw,50px)!important}.mag-hero .mag-cta-row{display:grid;grid-template-columns:1fr;gap:8px}.mag-download{width:100%;min-height:57px!important;padding:12px 14px!important}.mag-cover img{max-width:330px!important}.mag-preview-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:0;margin-right:0;padding-bottom:12px}.mag-preview-card{flex:0 0 min(82vw,300px);scroll-snap-align:start}.mag-preview-page{padding:14px}.mag-preview-copy h3{font-size:21px!important}.mag-included,.mag-last{grid-template-columns:1fr;gap:16px;padding:20px 16px}.mag-preview-grid::-webkit-scrollbar{height:6px}.mag-preview-grid::-webkit-scrollbar-thumb{background:#c594aa;border-radius:8px}}
+
+/* Keep the download labels legible; only this landing page is affected. */
+.mag-download.mag-primary,.mag-download.mag-primary *{color:#fff!important}
+.mag-download.mag-secondary,.mag-download.mag-secondary *{color:#a51d47!important}
+.mag-download.mag-secondary:hover,.mag-download.mag-secondary:hover *{color:#fff!important}
+.mag-download strong{font-size:15px!important;line-height:1.27!important;font-weight:800!important;white-space:normal!important}
+.mag-download small{font-size:12px!important;font-weight:650!important;opacity:1!important;letter-spacing:.01em!important}
+.mag-download{padding:14px 14px!important;transition:background-color .18s ease,border-color .18s ease}
+.mag-hero{padding:clamp(22px,3.2vw,38px)!important}
+.mag-hero h1{font-size:clamp(39px,4.7vw,58px)!important}
+.mag-hero .mag-edition{margin-bottom:13px}
+.mag-hero .mag-lead{font-size:clamp(16px,1.6vw,19px)!important;line-height:1.45!important;margin-bottom:15px!important}
+.mag-hero .mag-facts{margin-bottom:18px}
+.mag-cover img{width:min(100%,350px)!important}
+/* Preserve all consent choices, prevent the notice from hiding the desktop download buttons. */
+@media(min-width:900px){html:root body:has(.mag-landing) #bk-cookie-banner{left:auto!important;right:16px!important;bottom:16px!important;max-width:400px!important;width:min(400px,calc(100vw - 32px))!important;margin:0!important;font-size:13.5px!important;padding:14px!important}}
+@media(max-width:600px){html:root body:has(.mag-landing) #bk-cookie-banner{font-size:13px!important;padding:12px!important;max-width:calc(100vw - 24px)!important} .mag-hero h1{font-size:clamp(36px,9vw,46px)!important}.mag-cover img{width:min(100%,330px)!important}}
