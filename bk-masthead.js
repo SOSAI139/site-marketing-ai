@@ -28,7 +28,6 @@ const secondary=[
  ...primary.map(([href,fr,en])=>[href,fr[0]+fr.slice(1).toLowerCase(),en[0]+en.slice(1).toLowerCase()]),
  ['boutique.html','Boutique','Shop'],
  ['magazine-janvier-2027.html','Édition PDF','Digital issue'],
- ['musique-sur-mesure.html','Musique sur mesure','Custom music'],
  ['open-source.html','Outils et culture DJ','DJ tools and culture'],
  ['promotion-musicale.html','Promouvoir sa musique','Promote your music'],
  ['contact.html','Contact','Contact']
@@ -59,7 +58,7 @@ if(typeof ResizeObserver==='function'){const measure=()=>document.body.style.set
 const submit=document.createElement('a');submit.className='bk-masthead-submit';
 const full=document.createElement('span');full.className='bk-masthead-submit-full';const short=document.createElement('span');short.className='bk-masthead-submit-short';const plus=document.createElement('span');plus.className='bk-masthead-plus';plus.textContent='→';plus.setAttribute('aria-hidden','true');submit.append(full,short,plus);function icon(button,cls){const el=document.createElement('span');el.className=cls;el.setAttribute('aria-hidden','true');button.replaceChildren(el)}
 icon(search,'bk-masthead-search-icon');icon(hamb,'bk-masthead-menu-icon');
-header.insertBefore(nav,tools);tools.append(submit,hamb);
+header.insertBefore(nav,tools);tools.append(hamb);
 function render(){const en=document.documentElement.lang.toLowerCase().startsWith('en');full.textContent=en?'SHOP':'BOUTIQUE';short.textContent=en?'SHOP':'BOUTIQUE';submit.setAttribute('aria-label',en?'Listen for free and shop Babe Killa music':'Écouter gratuitement et acheter la musique de Babe Killa');submit.href='boutique.html';search.setAttribute('aria-label',en?'Search':'Rechercher');hamb.setAttribute('aria-label',en?'Open menu':'Ouvrir le menu');unifyNavigation();}
 render();document.addEventListener('bk:language',()=>queueMicrotask(render));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
