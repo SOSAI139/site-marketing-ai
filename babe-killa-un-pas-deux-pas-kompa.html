@@ -57,6 +57,14 @@ main.bk-read article .bk-article-inline-frame iframe{width:100%!important;height
 main.bk-read article .bk-original-editorial-scene{max-width:600px;margin:22px auto 30px;background:white}
 main.bk-read article .bk-original-editorial-scene img{width:100%!important;height:auto!important;object-fit:contain!important;margin:0!important;display:block}
 main.bk-read article .bk-original-editorial-scene small{display:block;color:#5b5357;padding:8px 0;font-size:.8rem}
+</style><style id="bk-article-play-visible-2027">
+main.bk-read article :is(#bk-video-cover,.bk-official-play){position:relative!important;isolation:isolate!important;cursor:pointer!important}
+main.bk-read article :is(#bk-video-cover,.bk-official-play) :is(.bk-cover-play,.bk-play-label){visibility:hidden!important}
+main.bk-read article :is(#bk-video-cover,.bk-official-play):not([hidden])::after{content:"▶  LIRE LA VIDÉO"!important;position:absolute!important;z-index:50!important;left:50%!important;top:66%!important;bottom:auto!important;right:auto!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:calc(100% - 24px)!important;min-height:48px!important;padding:12px 20px!important;box-sizing:border-box!important;border:2px solid #fff!important;border-radius:30px!important;background:#d71932!important;color:#fff!important;opacity:1!important;visibility:visible!important;font:800 clamp(12px,1.6vw,16px)/1.2 Arial,sans-serif!important;letter-spacing:.035em!important;white-space:nowrap!important;box-shadow:0 3px 18px #000b!important;pointer-events:none!important}
+html[lang^="en"] main.bk-read article :is(#bk-video-cover,.bk-official-play):not([hidden])::after{content:"▶  PLAY VIDEO"!important}
+main.bk-read article :is(#bk-video-cover,.bk-official-play):not([hidden]):hover::after{background:#a80c24!important}
+main.bk-read article :is(#bk-video-cover,.bk-official-play):focus-visible{outline:3px solid #d71932!important;outline-offset:4px!important}
+@media(max-width:640px){main.bk-read article :is(#bk-video-cover,.bk-official-play):not([hidden])::after{min-height:44px!important;padding:10px 16px!important;top:70%!important}}
 </style></head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
