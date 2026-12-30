@@ -110,7 +110,15 @@ const BK_OWN_VIDEO_IDS_RIGHTS=new Set(["0h6hemTSVcE","1BiQlHLn1ZA","3elQLWfJ33U"
         if(platform)eventMeasure('bk_stream_click',{platform});return;
       }
       const packs={'/b/skUDr':'complete','/b/M8E3P':'workout','/b/xnrd8':'caribbean','/BabeKilla':'shop','/b/AGTIV':'magazine_fr','/b/Ez8X5':'magazine_en','/b/qGp38':'level_up_free'};
-      const pack=packs[u.pathname.replace(/\/$/,'')];
+      const path=u.pathname.replace(/\/$/,'');
+      let pack=Object.prototype.hasOwnProperty.call(packs,path)?packs[path]:null;
+      const linkValues=u.searchParams.getAll('link');
+      if(!pack&&u.protocol==='https:'&&linkValues.length===1){
+        const link=linkValues[0];
+        if(path==='/order'&&link==='skUDr')pack='complete';
+        if(path==='/buy'&&link==='AGTIV')pack='magazine_fr';
+        if(path==='/buy'&&link==='Ez8X5')pack='magazine_en';
+      }
       if(pack)eventMeasure('bk_shop_click',{pack_key:pack});
     }catch(e){}
   },true);
