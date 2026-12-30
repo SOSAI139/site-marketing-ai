@@ -1,0 +1,7 @@
+(()=>{const main=document.querySelector('.mag-landing');if(!main)return;
+function meta(){const en=document.documentElement.lang.toLowerCase().startsWith('en');document.title=en?'Babe Killa Magazine — Free January 2027 issue | 28 pages':'Babe Killa Magazine — Janvier 2027 gratuit | 28 pages';const m=document.querySelector('meta[name="description"]');if(m)m.content=en?'Download the free 28-page Babe Killa Magazine. Caribbean music, profiles, real photography and DJ culture. English and French PDF; no sign-up.':'Téléchargez gratuitement Babe Killa Magazine : 28 pages de musique caribéenne, portraits, photos et culture DJ. PDF français et anglais, sans inscription.'}
+meta();document.addEventListener('bk:language',meta);new MutationObserver(meta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+main.addEventListener('click',event=>{const a=event.target instanceof Element?event.target.closest('a.mag-download,a[data-preview]'):null;if(!a)return;
+try{if(localStorage.getItem('bk-analytics-choice-v1')!=='yes'||typeof window.gtag!=='function'||window['ga-disable-G-M55QDE76MP']===true)return;const isDownload=a.classList.contains('mag-download');window.gtag('event',isDownload?'bk_magazine_download_click':'bk_magazine_preview_click',{edition:a.dataset.edition||a.dataset.preview,placement:a.dataset.placement||'preview',issue:'2027-01',send_to:'G-M55QDE76MP',page_location:location.origin+location.pathname,transport_type:'beacon'});}catch(e){}
+},true);
+})();
