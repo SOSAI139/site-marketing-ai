@@ -60,3 +60,11 @@ html.bk-expedia-rail-visible .bk-expedia-rail-disclosure{display:block!important
  .bk-expedia-article-top .bk-expedia-banner-cta{grid-column:2;grid-row:2;margin:0 9px 8px!important;width:auto!important;font-size:12px!important;padding:7px 6px!important}
  .bk-expedia-article-top .bk-expedia-ad-legal{font-size:10px!important}
 }
+
+/* Contextual offers: visible second travel link on desktop and mobile. */
+.bk-expedia-ad.bk-expedia-article-top .bk-expedia-ad-more>a.bk-expedia-secondary-link{display:inline-block!important;font:700 12px/1.35 Arial,sans-serif!important;color:#164d94!important;margin:0 5px 1px 0!important}
+.bk-expedia-city-tile{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(145deg,#191e3b 0%,#314f78 100%)!important;color:#fff!important;text-align:center!important;overflow:hidden!important;position:relative;box-sizing:border-box;border-radius:0!important;padding:10px 5px!important}
+.bk-expedia-city-tile>span{display:block!important;font:900 clamp(22px,4vw,52px)/.95 Arial,sans-serif!important;letter-spacing:-.08em;color:#ffde37!important}
+.bk-expedia-city-tile>small{display:block!important;font:700 9px/1.1 Arial,sans-serif!important;letter-spacing:.13em;color:white!important}
+.bk-expedia-rail-photo.bk-expedia-city-tile{height:100%!important}
+@media(max-width:760px){.bk-expedia-city-tile>span{font-size:30px!important}.bk-expedia-city-tile>small{font-size:7px!important;letter-spacing:.06em}.bk-expedia-ad.bk-expedia-article-top .bk-expedia-ad-more>a.bk-expedia-secondary-link{font-size:11px!important}}
