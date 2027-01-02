@@ -396,4 +396,4 @@ render();document.addEventListener('bk:language',render);new MutationObserver(re
 })();
 
 /* Expedia display placement; local static creative only, no external ad tracker. */
-(()=>{if(document.querySelector('script[src*="bk-expedia-display.js"]'))return;const s=document.createElement('script');s.src='bk-expedia-display.js?v=20270101-4';s.defer=true;document.head.append(s)})();
+(()=>{if(document.querySelector('script[src*="bk-expedia-display.js"]'))return;const s=document.createElement('script');s.src='bk-expedia-display.js?v=20270101-5';s.defer=true;document.head.append(s)})();

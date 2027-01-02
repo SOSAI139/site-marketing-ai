@@ -42,3 +42,21 @@ html.bk-expedia-rail-visible .bk-expedia-rail-photo{height:100%!important;min-he
 html.bk-expedia-rail-visible .bk-expedia-rail-copy{padding:12px 12px 8px!important}
 html.bk-expedia-rail-visible .bk-expedia-rail-cta{margin:0 12px 6px!important}
 html.bk-expedia-rail-visible .bk-expedia-rail-disclosure{display:block!important;font:500 10px/1.2 Arial,sans-serif!important;color:#555b66!important;padding:0 10px 9px!important;text-align:center!important;margin:0!important}
+
+/* Editorial top placement: a compact display banner, not another full-width content block. */
+.bk-expedia-ad.bk-expedia-article-top{width:100%!important;max-width:100%!important;margin:16px 0 22px!important}
+.bk-expedia-article-top .bk-expedia-ad-more{margin-top:5px}
+.bk-expedia-article-top .bk-expedia-ad-more>span:not(.bk-expedia-ad-legal),.bk-expedia-article-top .bk-expedia-ad-more>a{display:none!important}
+.bk-expedia-article-top .bk-expedia-banner{min-height:92px!important}
+.bk-expedia-article-top .bk-expedia-banner-photo{height:100%!important;min-height:92px!important;max-height:120px!important}
+@media(max-width:760px){
+ .bk-expedia-ad.bk-expedia-article-top{width:100%!important;max-width:100%!important;margin:12px 0 18px!important}
+ .bk-expedia-article-top .bk-expedia-banner{display:grid!important;grid-template-columns:100px minmax(0,1fr)!important;gap:0!important;max-width:none!important}
+ .bk-expedia-article-top .bk-expedia-banner-photo{grid-column:1;grid-row:1 / 3;height:100%!important;min-height:124px!important;max-height:none!important}
+ .bk-expedia-article-top .bk-expedia-banner-copy{grid-column:2;grid-row:1;padding:8px 9px 4px!important;gap:2px!important}
+ .bk-expedia-article-top .bk-expedia-brand{width:88px!important;margin-bottom:2px!important}
+ .bk-expedia-article-top .bk-expedia-banner-copy strong{font-size:15px!important;line-height:1.2!important}
+ .bk-expedia-article-top .bk-expedia-banner-detail{font-size:11px!important}
+ .bk-expedia-article-top .bk-expedia-banner-cta{grid-column:2;grid-row:2;margin:0 9px 8px!important;width:auto!important;font-size:12px!important;padding:7px 6px!important}
+ .bk-expedia-article-top .bk-expedia-ad-legal{font-size:10px!important}
+}
