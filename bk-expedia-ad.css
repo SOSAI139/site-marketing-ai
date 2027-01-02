@@ -31,3 +31,14 @@ html[lang^=fr] :is(.bk-expedia-ad,.bk-expedia-display-rail) [lang=en],html:not([
 
 /* Maintain the official white wordmark on its dark background. */
 .bk-expedia-rail-copy strong{ text-wrap:balance; }
+
+/* Symétrie des deux emplacements display : mêmes dimensions et axe vertical. */
+html.bk-expedia-rail-visible .bk-expedia-display-rail{width:var(--bk-display-width)!important;max-width:none!important;transform:translateY(calc(-50% + var(--bk-display-shift,0px)))!important}
+html.bk-expedia-rail-visible #bk-house-ad.bk-side-rail{width:var(--bk-display-width)!important;max-width:none!important;right:var(--bk-display-kandi-right)!important;transform:translateY(calc(-50% + var(--bk-display-shift,0px)))!important}
+html.bk-expedia-rail-visible .bk-expedia-rail-label,html.bk-expedia-rail-visible #bk-house-ad.bk-side-rail .ad-label{display:block!important;box-sizing:border-box!important;height:18px!important;line-height:14px!important;padding:0!important;margin:0!important;text-align:center!important;width:100%!important;font:700 10px/14px Arial,sans-serif!important}
+html.bk-expedia-rail-visible .bk-expedia-rail-card{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto!important;height:var(--bk-display-card-height)!important;min-height:0!important;gap:0!important;overflow:hidden!important}
+html.bk-expedia-rail-visible #bk-house-ad.bk-side-rail>a{height:var(--bk-display-card-height)!important;min-height:0!important;grid-template-rows:minmax(0,1fr) auto auto!important;overflow:hidden!important}
+html.bk-expedia-rail-visible .bk-expedia-rail-photo{height:100%!important;min-height:0!important;max-height:none!important;align-self:stretch;object-fit:cover!important}
+html.bk-expedia-rail-visible .bk-expedia-rail-copy{padding:12px 12px 8px!important}
+html.bk-expedia-rail-visible .bk-expedia-rail-cta{margin:0 12px 6px!important}
+html.bk-expedia-rail-visible .bk-expedia-rail-disclosure{display:block!important;font:500 10px/1.2 Arial,sans-serif!important;color:#555b66!important;padding:0 10px 9px!important;text-align:center!important;margin:0!important}
